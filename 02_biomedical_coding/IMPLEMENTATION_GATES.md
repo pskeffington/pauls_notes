@@ -30,6 +30,26 @@
 - Assess batch/condition confounding; correction can erase the scientific effect if the design is not identifiable.
 - Preserve sample-group order, readable labels, uncertainty, colour scales, and complete legends in heatmaps, violins, volcano/MA and other manuscript figures.
 
+## Public-source omics acquisition and R compilation
+
+Apply these study-neutral requirements when moving public molecular data into a reproducible analysis. Public catalog visibility is not proof of file-level access or permission to publish derivatives. Verify both before admission; restricted or unresolved files cannot enter a public-only workflow. Cite original study and data accession, release, applicable terms and modifications. Preserve raw inputs locally; do not redistribute participant-linked records or credentials.
+
+| Stage | R / data practice | Acceptance evidence |
+| --- | --- | --- |
+| Source admission | Pin file URL, accession, version, expected bytes and upstream checksum when provided; log local SHA-256 and retrieval date. Distinguish catalog, downloaded and admitted records. | File manifest, source terms, transfer log; no HTML error page mistaken for data. |
+| Import | Parameterize roots; use explicit parsers and types; check archive contents, key uniqueness, feature/barcode alignment and expected dimensions. | Schema and unmatched-key counts; fail closed on ambiguous identities. |
+| Measurement | Preserve original assay units and raw count layer separately from transformed layers; verify reference build, feature annotation and coordinate convention. | Nonnegative integral values for claimed count layers; no count-model use of log-normalized values. |
+| Memory | Prefer sparse Matrix or disk-backed Bioconductor objects; inspect H5/H5AD assay/layer semantics before import. Use SingleCellExperiment/SummarizedExperiment when suitable; avoid unbounded as.matrix() or dense copies. | Assay dimensions and storage class; peak memory check on pilot; no silent densification. |
+| Biological replication | Retain study, donor, specimen, library and cell keys separately. For condition-level scRNA-seq DE, aggregate validated counts by biological sample and cell type with donor-aware design (or justify another replicate-aware model). | Reconciled donor counts, per-group cell/sample counts, count-sum checks, paired/clustered design when required. |
+| Composition | Keep expression state separate from cell-type abundance; record selection, sorting and sampling. A missing compartment is not a measured zero-expression profile. | Denominators and exclusions, cell-type annotation provenance, appropriate composition model if testing fractions. |
+| Replication | Audit original versus derivative data, donor overlap and reused atlases before defining validation. Learn annotations, scores and transformations on discovery only unless using an independent frozen reference. | Source lineage map, fixed feature/score definition, independent evaluation partitions. |
+| Model | Predefine contrast, estimand, covariates, minimum usable donors, filtering and multiplicity family; verify design rank and sample-level variance. | Donor-level precision, effect/CI, model diagnostics and sensitivity analysis; no unsupported fit. |
+| Manuscript | Separate local ETL scripts and accepted analysis outputs from the R Markdown presentation layer. Use named chunks and computed tables/figures; refuse stale outputs with incompatible input/code versions. | Dependency lock, sessionInfo(), exact commands, input/output checksums, clean replay and visual acceptance. |
+
+For a pseudobulk analysis, use a grouping key that retains the relevant biological sample and cell type. Repeated specimens from the same donor are not new independent replicates; combine technical replicates only when justified, or account for donor in the model. Require a prespecified minimum cell count for each usable sample-cell-type combination, count eligible donors after exclusions, and validate aggregation against original count totals. Do not apply an arbitrary universal cell-count threshold. For normalized-only input, use an appropriate alternative estimand or block count-based analysis. Keep a separately frozen feature dictionary and record unmapped/duplicated features. Do not infer causation or longitudinal progression from a cross-sectional atlas or pseudotime.
+
+**Primary methodological evidence:** Squair et al. (2021), [Confronting false discoveries in single-cell differential expression](https://doi.org/10.1038/s41467-021-25960-2), demonstrates the importance of accounting for biological replicate variability. **Implementation reference:** [Bioconductor OSCA multi-sample comparisons, version 3.21, section 4.3](https://bioconductor.org/books/3.21/OSCA.multisample/multi-sample-comparisons.html) documents count aggregation by sample and cell type. Match actual package APIs and versions to the pinned environment; these references do not certify a new adapter or research result. These gates are requirements, not evidence of execution.
+
 ## Biomedical AI, models and RAG
 
 - Choose the independent unit of evaluation: **patient, donor, time, site, sequence family**, or another true independence level.
