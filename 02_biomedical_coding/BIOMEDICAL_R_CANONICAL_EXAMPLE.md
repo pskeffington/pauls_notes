@@ -24,7 +24,7 @@ For full R Markdown manuscripts, supplement these coding conventions with the [s
 
 ## Statistical convention audit — quantiles
 
-For descriptive percentile, quartile and IQR calculations, explicitly state the quantile algorithm. Existing Paul’s Notes examples use `stats::quantile(..., type=7)`. The eighth-edition source §2.4 demonstrates `type=2`, which differs numerically for some finite samples. The opt-in [Opt-in biostatistics descriptive contract](../06_RESOURCES/R/biostat_descriptive_contract.R) allows `method="biostat8"` (type 2) or `method="pauls_notes"` (type 7). Do not alter an existing analysis convention without a documented method decision and a comparison of changed results. See the [first-pass source audit](BIOSTAT_ALIGNMENT_FIRST_PASS_AUDIT.md). Keep full numerical precision until display.
+For descriptive percentile, quartile and IQR calculations, explicitly state the quantile algorithm. Coursework analyses use `stats::quantile(..., type=2)` for descriptive quartiles, IQR and matching boxplot hinges/whiskers. Existing general-purpose Paul’s Notes examples, including the historical synthetic example below, use `type=7`; preserve their outputs unless an explicit migration is authorized. The eighth-edition source §2.4 demonstrates `type=2`, which differs numerically for some finite samples. The opt-in [Opt-in biostatistics descriptive contract](../06_RESOURCES/R/biostat_descriptive_contract.R) allows `method="biostat8"` (type 2) or `method="pauls_notes"` (type 7). Do not alter an existing analysis convention without a documented method decision and a comparison of changed results. See the [first-pass source audit](BIOSTAT_ALIGNMENT_FIRST_PASS_AUDIT.md). Keep full numerical precision until display.
 
 ## Reusable section order
 
@@ -182,7 +182,7 @@ knitr::kable(descriptives, digits = 2,
 ## 05.01 Fixed seed makes display-only jitter reproducible
 plot_data <- study[!is.na(study$erbb2_expression), , drop = FALSE]
 p <- ggplot2::ggplot(
-  plot_data, ggplot2::aes(x = group, y = outcome, fill = group)
+  plot_data, ggplot2::aes(x = group, y = erbb2_expression, fill = group)
 ) +
   ggplot2::geom_boxplot(width = 0.45, outlier.shape = NA) +
   ggplot2::geom_point(
@@ -289,6 +289,8 @@ print(utils::sessionInfo())
 ~~~
 
 ## Changes required for a real study
+
+For public-source omics studies, apply the [public-source omics acquisition and R compilation gates](IMPLEMENTATION_GATES.md#public-source-omics-acquisition-and-r-compilation) before import and modeling. For large assays, separate reproducible ETL and analytical scripts from the canonical R Markdown report; load only compatible, checksum-linked accepted outputs rather than downloading or rebuilding an atlas while knitting. Maintain readable numbered section comments (for multi-script workflows, `# ================================================================` and `# NN | SECTION DESCRIPTION`), with named chunks in the manuscript.
 
 For an actual breast cancer expression analysis, confirm the assay/platform, transformation/normalization, specimen-to-patient mapping, subtype definition and whether subtype assignment is independent of the measured expression feature. Avoid deriving subtype from the same ERBB2 feature and then interpreting the comparison as independent evidence. Specify any batch, covariate, repeated-specimen or multiplicity controls needed before inference.
 
