@@ -128,7 +128,7 @@ stopifnot(
 ## freely estimated coefficient. The resulting exponentiated slopes
 ## are incidence rate ratios, not event probabilities.
 stopifnot(
-  any(grepl("offset", attr(stats::terms(e$pois_fit),"term.labels"), fixed=TRUE)),
+  length(attr(stats::terms(e$pois_fit), "offset")) == 1L,
   all(e$study$exposure_years > 0)
 )
 pois_coefficients <- stats::coef(e$pois_fit)
