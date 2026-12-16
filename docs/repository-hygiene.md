@@ -9,7 +9,7 @@ A fresh read-only GitHub branch/PR/settings inventory and Git ancestry compariso
 | Branch | Head at audit | Audit disposition | Consolidation action |
 | --- | --- | --- | --- |
 | `main` | `15234a4e63d30c33b6bc2f44e673c37bad3125a0` | `default_hold` | Preserve integration target. |
-| `codex/modernization-math-security-review` | `4b964d7d61cf7e185e1d8b09146519f86fe671a3` | `active_pr_hold` (#45) | Draft consolidation PR; keep separate from open PRs #42 and #44 pending all recorded acceptance gates. |
+| `codex/modernization-math-security-review` | `340f36937f1382a556d60e129a5c429446271672` | `active_pr_hold` (#45) | Draft consolidation PR; keep separate from open PRs #42 and #44 pending all recorded acceptance gates. |
 | `docs/data-science-narrative-intro` | `080e80aa18f2659129d67077553c4f199aa30b4c` | `active_pr_hold` (#42) | Preserve open draft PR. |
 | `docs/r-public-omics-practices-20261212` | `d7518770d71a677773764daec6b6d6b83e363439` | `active_pr_hold` (#44) | Preserve open draft PR. |
 | `docs/g4-frozen-synthetic-survival-protocol-20261017` | `94874cb9bbc1a7d427fa229870d7a4ca57e006e1` | `frozen_protocol_hold` (#18) | Preserve frozen protocol and downstream references. |
