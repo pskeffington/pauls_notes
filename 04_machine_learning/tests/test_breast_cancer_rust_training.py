@@ -22,6 +22,27 @@ def fixture():
         plans=[dict(name='outer_0',train=[0,1,2,3],assessment=[4,5,6,7])])
 
 
+class FrozenProtocolTests(unittest.TestCase):
+    def test_github_math_notation_preserves_frozen_protocol_content(self):
+        frozen = subprocess.check_output([
+            'git', 'show',
+            f'{rt.FREEZE}:04_machine_learning/rust-training-protocol.md',
+        ], cwd=rt.ROOT)
+        current = rt.PROTOCOL.read_bytes()
+        self.assertTrue(rt.frozen_protocol_matches(current, frozen))
+
+    def test_frozen_protocol_still_rejects_formula_and_threshold_changes(self):
+        frozen = subprocess.check_output([
+            'git', 'show',
+            f'{rt.FREEZE}:04_machine_learning/rust-training-protocol.md',
+        ], cwd=rt.ROOT)
+        current = rt.PROTOCOL.read_text(encoding='utf-8')
+        altered_formula = current.replace('J(w,b)=', 'J(w,b)=2*', 1)
+        altered_threshold = current.replace('10^{-5}', '10^{-4}', 1)
+        self.assertFalse(rt.frozen_protocol_matches(altered_formula.encode(), frozen))
+        self.assertFalse(rt.frozen_protocol_matches(altered_threshold.encode(), frozen))
+
+
 class NumericTests(unittest.TestCase):
     def test_known_objective_gradient_and_hessian(self):
         x=np.array([[-1.],[1.]]);y=np.array([0,1]);theta=np.zeros(2)

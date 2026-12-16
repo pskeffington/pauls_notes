@@ -67,11 +67,69 @@ def sources():
     return {str(p.relative_to(ROOT)): digest(p) for p in sorted(paths)}
 
 
+def frozen_protocol_matches(current: bytes, frozen: bytes) -> bool:
+    """Accept only the reviewed notation/rendering edits to the frozen Markdown.
+
+    Exact text outside this explicit whitelist remains byte-identical. This
+    preserves the frozen protocol while allowing GitHub-compatible math.
+    """
+    try:
+        text = current.decode('utf-8')
+        original = frozen.decode('utf-8')
+    except UnicodeDecodeError:
+        return False
+
+    notation = (
+        (r'$\alpha=1$', 'alpha=1'),
+        (r'$X^{\mathsf T}(p-y)+w$', 'Xᵀ(p−y)+w'),
+        (r'$\sum_i(p_i-y_i)$', 'sum(p−y)'),
+        (r'**$C=1/\alpha=1$**', '**C=1/alpha=1**'),
+        (r'**gradient infinity norm $\leq 10^{-6}$**',
+         '**gradient infinity norm ≤1e-6**'),
+        (r'**$\leq 10^{-5}$**', '**≤1e-5**'),
+        (r'**$\leq 10^{-8}$**', '**≤1e-8**'),
+    )
+    for rendered, frozen_form in notation:
+        text = text.replace(rendered, frozen_form, 1)
+
+    lines = []
+    display = False
+    fence = None
+    for line in text.splitlines(keepends=True):
+        content = line.rstrip('\r\n')
+        stripped = content.lstrip()
+        if fence is not None:
+            marker, width = fence
+            run = len(stripped) - len(stripped.lstrip(marker))
+            if run >= width and not stripped[run:].strip():
+                fence = None
+            lines.append(line)
+            continue
+        if stripped.startswith('```') or stripped.startswith('~~~'):
+            marker = stripped[0]
+            width = len(stripped) - len(stripped.lstrip(marker))
+            fence = (marker, width)
+            lines.append(line)
+            continue
+        if content.strip() == '$$':
+            newline = line[len(content):]
+            indent = content[:len(content) - len(stripped)]
+            lines.append(indent + (r'\]' if display else r'\[') + newline)
+            display = not display
+        else:
+            lines.append(line)
+    if display:
+        return False
+    return ''.join(lines) == original
+
+
 def freeze_check():
     for path, commit in ((PROTOCOL,FREEZE),(CONTRACT,FREEZE),(ADDENDUM,SOURCE_FREEZE)):
         original = subprocess.check_output(['git','show',f'{commit}:{path.relative_to(ROOT)}'], cwd=ROOT)
-        if path.read_bytes() != original:
-            raise ValueError('Frozen protocol/contract bytes changed')
+        matches = (frozen_protocol_matches(path.read_bytes(), original)
+                   if path == PROTOCOL else path.read_bytes() == original)
+        if not matches:
+            raise ValueError('Frozen scientific protocol content changed')
     subprocess.run(['git','merge-base','--is-ancestor',SOURCE_FREEZE,'HEAD'],cwd=ROOT,check=True)
     source_hashes = sources()
     status = subprocess.check_output(['git','status','--porcelain','--',*source_hashes],cwd=ROOT,text=True)
