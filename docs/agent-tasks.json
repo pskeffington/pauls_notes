@@ -146,14 +146,15 @@
     {
       "id": "QA-01",
       "priority": "P1",
-      "state": "in_progress",
+      "state": "verified",
       "depends_on": [],
       "summary": "Chapter citation and numerical regressions",
       "acceptance_source": "docs/agent-tasking.md",
       "evidence": [
         "oncology/evidence/chapter-evidence-report-2026-12-16.json",
         "scripts/report_chapter_evidence.py",
-        "scripts/tests/test_report_chapter_evidence.py"
+        "scripts/tests/test_report_chapter_evidence.py",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49910333292"
       ]
     },
     {
