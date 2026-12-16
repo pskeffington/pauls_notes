@@ -12,7 +12,14 @@
   },
   "github_browser_capture": {
     "required": "Render each public GitHub blob page at the pinned branch revision, verify one GitHub math-renderer element per manifest expression, capture scrolling page segments, and inspect screenshots.",
-    "status": "pending"
+    "status": "passed",
+    "capture_commit": "1451eb26a63c5ad210548ccdceb89b892a34100b",
+    "workflow_run_id": 49924002440,
+    "artifact_id": 17056344328,
+    "pages_visually_reviewed": 9,
+    "expressions_verified": 317,
+    "segments_captured": 77,
+    "visual_review": "passed; corrected binomial and matrix expressions inspected on their affected pages"
   },
   "math_documents": [
     {
