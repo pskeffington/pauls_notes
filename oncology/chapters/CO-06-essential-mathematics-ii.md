@@ -67,7 +67,9 @@ For example, the toy logistic function $p(z)=1/(1+e^{-z})$ has derivative $p'(z)
 
 A model may depend on more than one parameter. For $f(a,b)=a^2+3b^2$, the **partial derivative** with respect to $a$ is $2a$ while holding $b$ fixed; the derivative with respect to $b$ is $6b$ holding $a$ fixed. The **gradient** combines them:
 
-$$\nabla f(a,b)=\begin{bmatrix}2a\\6b\end{bmatrix}.$$
+```math
+\nabla f(a,b)=\begin{bmatrix}2a\\6b\end{bmatrix}.
+```
 
 At $(a,b)=(1,2)$ the gradient is $(2,12)$. It describes the local direction of steepest increase under the usual Euclidean geometry, while its negative points toward local decrease. In two or more dimensions the size and interpretation of a gradient also depend on parameter scale and units, which is why normalization matters in numerical optimization.
 
@@ -91,15 +93,19 @@ A dot product requires **matching component lengths**. If gene coordinates or co
 
 A matrix is a rectangular array. In many genomics workflows, an assay matrix uses **rows for genes/features and columns for specimens**, as described in the [Bioconductor SummarizedExperiment vignette](https://bioconductor.org/packages/release/bioc/vignettes/SummarizedExperiment/inst/doc/SummarizedExperiment.html). Consider this invented matrix:
 
-$$A=\begin{bmatrix}10&20\\30&40\\50&60\end{bmatrix}.$$
+```math
+A=\begin{bmatrix}10&20\\30&40\\50&60\end{bmatrix}.
+```
 
 It has **3 feature rows and 2 specimen columns**. The columns do **not** automatically represent two independent patients; specimen-to-person metadata must be checked.
 
 In a conventional linear regression, the design matrix $X$ instead uses **rows for observational units and columns for predictors** (including an intercept if fitted). Our separate four-person teaching example is:
 
-$$X=\begin{bmatrix}1&0\\1&1\\1&2\\1&3\end{bmatrix},\quad
+```math
+X=\begin{bmatrix}1&0\\1&1\\1&2\\1&3\end{bmatrix},\quad
 \boldsymbol\beta=\begin{bmatrix}\beta_0\\\beta_1\end{bmatrix},\quad
-\hat{\mathbf y}=X\boldsymbol\beta.$$
+\hat{\mathbf y}=X\boldsymbol\beta.
+```
 
 This $X$ has dimension $4\times2$; $\boldsymbol\beta$ is $2\times1$, so the predicted outcome is $4\times1$. Matrix multiplication fails if inner dimensions disagree. Never silently transpose a matrix solely to satisfy software; justify orientation by its scientific units.
 
@@ -109,8 +115,10 @@ This $X$ has dimension $4\times2$; $\boldsymbol\beta$ is $2\times1$, so the pred
 
 Matrix multiplication combines rows and columns through dot products. With our four-row design, the cross-product matrices are:
 
-$$X^{T}X=\begin{bmatrix}4&6\\6&14\end{bmatrix},\qquad
-X^{T}\mathbf y=\begin{bmatrix}11\\22\end{bmatrix}.$$
+```math
+X^{T}X=\begin{bmatrix}4&6\\6&14\end{bmatrix},\qquad
+X^{T}\mathbf y=\begin{bmatrix}11\\22\end{bmatrix}.
+```
 
 The algebraic least-squares solution to the **full-rank** normal equations is $(X^{T}X)\hat{\boldsymbol\beta}=X^{T}\mathbf y$. But a design in which every predictor value is the same cannot separately identify an intercept and that predictor's coefficient; the two columns lack independent information. That is **rank deficiency**.
 

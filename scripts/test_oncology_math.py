@@ -47,7 +47,7 @@ def _strip_inline_code(text):
 
 
 def _strip_fenced_code(text):
-    """Blank Markdown fenced code while retaining non-code prose."""
+    """Blank fenced code but expose GitHub math fences as display math."""
     tick = chr(96)
     visible = []
     fence = None
@@ -57,11 +57,19 @@ def _strip_fenced_code(text):
         if marker:
             width = len(stripped) - len(stripped.lstrip(marker))
             if fence is None:
-                fence = (marker, width)
+                info = stripped[width:].strip().split(maxsplit=1)
+                is_math = bool(info and info[0].lower() == "math")
+                fence = (marker, width, is_math)
+                if is_math:
+                    visible.append("$$")
             elif marker == fence[0] and width >= fence[1]:
+                if fence[2]:
+                    visible.append("$$")
                 fence = None
             continue
         if fence is None:
+            visible.append(line)
+        elif fence[2]:
             visible.append(line)
     return "\n".join(visible)
 
