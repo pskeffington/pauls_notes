@@ -11,7 +11,7 @@
     }
   },
   "github_browser_capture": {
-    "required": "Render each public GitHub blob page at the pinned branch revision, capture page segments, compare rendered MathML-node counts with this manifest, and inspect screenshots.",
+    "required": "Render each public GitHub blob page at the pinned branch revision, verify one GitHub math-renderer element per manifest expression, capture scrolling page segments, and inspect screenshots.",
     "status": "pending"
   },
   "math_documents": [

@@ -60,21 +60,21 @@ def main():
             state = None
             while time.monotonic() < deadline:
                 state = value(request_json(base + "/execute/sync", {
-                    "script": "return {ready: document.readyState, count: document.querySelectorAll('.markdown-body math').length};",
+                    "script": "return {ready: document.readyState, count: document.querySelectorAll('.markdown-body math-renderer').length};",
                     "args": [],
                 }))
                 if state and state["ready"] == "complete" and state["count"] == record["mathml_nodes"]:
                     break
                 time.sleep(1)
             if not state or state["ready"] != "complete" or state["count"] != record["mathml_nodes"]:
-                raise RuntimeError(f"GitHub math render mismatch for {record['path']}: expected {record['mathml_nodes']}, got {state}")
+                raise RuntimeError(f"GitHub math-renderer mismatch for {record['path']}: expected {record['mathml_nodes']} expressions, got {state}")
 
             visible = value(request_json(base + "/execute/sync", {
-                "script": "return [...document.querySelectorAll('.markdown-body math')].filter(e => e.getClientRects().length).length;",
+                "script": "return [...document.querySelectorAll('.markdown-body math-renderer')].filter(e => e.getClientRects().length).length;",
                 "args": [],
             }))
             if visible != record["mathml_nodes"]:
-                raise RuntimeError(f"Hidden GitHub MathML in {record['path']}: {visible}/{record['mathml_nodes']} visible")
+                raise RuntimeError(f"Hidden GitHub math-renderer elements in {record['path']}: {visible}/{record['mathml_nodes']} visible")
 
             metrics = value(request_json(base + "/execute/sync", {
                 "script": "return {height: document.documentElement.scrollHeight, viewport: window.innerHeight};",
@@ -85,7 +85,7 @@ def main():
             segment = 0
             while True:
                 value(request_json(base + "/execute/sync", {"script": "window.scrollTo(0, arguments[0]); return window.scrollY;", "args": [y]}))
-                time.sleep(0.15)
+                time.sleep(0.4)
                 shot = value(request_json(base + "/screenshot"))
                 file_name = f"{Path(record['path']).stem}-{segment:03d}.png"
                 (args.output / file_name).write_bytes(base64.b64decode(shot))
@@ -94,10 +94,10 @@ def main():
                     break
                 y += step
             report["pages"].append({"path": record["path"], "url": url,
-                                    "expected_mathml_nodes": record["mathml_nodes"],
-                                    "observed_mathml_nodes": state["count"], "visible_mathml_nodes": visible,
+                                    "expected_expressions": record["mathml_nodes"],
+                                    "observed_github_math_renderers": state["count"], "visible_renderers": visible,
                                     "segments": segment})
-            print(f"Captured {record['path']}: {visible} MathML nodes, {segment} segments")
+            print(f"Captured {record['path']}: {visible} GitHub math-renderer elements, {segment} segments")
     finally:
         request_json(base, method="DELETE")
 
