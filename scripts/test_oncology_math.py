@@ -107,8 +107,10 @@ class OncologyMathTests(unittest.TestCase):
         self.assertNotIn("P(X>=10)", foundations)
         self.assertIn(r"p_A=\frac{18}{60}=0.30", co05)
         self.assertIn("This is a response proportion of 30%.", co05)
+        self.assertNotIn(r"\%", co05)
         self.assertIn(r"p'(z)=p(z)\,\left(1-p(z)\right)", co06)
         self.assertNotIn(r"p(z)\{1-p(z)\}", co06)
+        self.assertNotIn(r"\%", co07)
 
         displays = re.findall(r"(?<!\\)\$\$(.*?)(?<!\\)\$\$", co07, flags=re.DOTALL)
         ppv = [index for index, expression in enumerate(displays) if r"\mathrm{PPV}" in expression]

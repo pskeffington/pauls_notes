@@ -1,6 +1,6 @@
 # CO-07 local validation record — 2026-12-16
 
-**Validation basis:** source, code and documentation at the current local branch revision on `codex/modernization-math-security-review`, based on public `main` `15234a4e63d30c33b6bc2f44e673c37bad3125a0`. CO-07 source SHA-256 is `a499e6cbec3c3474ed39034f67c4fd3bd31af44d6d618cc12a376d3c99508925`; this differs from the committed branch version because the display-only PPV and NPV separation is now included. The follow-up hosted GitHub math capture is pending.
+**Validation basis:** source, code and documentation at the current local branch revision on `codex/modernization-math-security-review`, based on public `main` `15234a4e63d30c33b6bc2f44e673c37bad3125a0`. Current CO-07 source SHA-256 is `c3e51dd2d02cbb257e12605201e67dc1375846c062ae1fd35e3bc8c25a87863c`; the branch's hosted capture at `2f1a794` predates the current percentage-format corrections. A fresh hosted capture and visual review are pending.
 
 **Scope and data class:** source, citations, arithmetic, executable teaching examples and mathematical rendering for [CO-07](../chapters/CO-07-randomness-and-probability.md). The example uses invented population and test-performance assumptions only; no patient, specimen, controlled-access or clinical data were used. This is a local technical check, not chapter peer review, clinical validation or publication acceptance.
 

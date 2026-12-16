@@ -60,7 +60,7 @@ $$p_A=\frac{18}{60}=0.30$$
 
 This is a response proportion of 30%.
 
-The denominator is the number of eligible **people**, not the number of scans or biopsies. If Group B contains 12 responders out of 60 eligible people, then $p_B=12/60=0.20=20\%$. The bare number “18 responders” cannot support a meaningful proportion without knowing who was eligible, how response was defined, and whether response status was ascertained.
+The denominator is the number of eligible **people**, not the number of scans or biopsies. If Group B contains 12 responders out of 60 eligible people, then $p_B=12/60=0.20$, or 20%. The bare number “18 responders” cannot support a meaningful proportion without knowing who was eligible, how response was defined, and whether response status was ascertained.
 
 The CDC distinguishes ratios and proportions precisely; clinical response definitions should be obtained from the relevant protocol rather than inferred from arithmetic.
 
@@ -223,7 +223,7 @@ Work each question on paper, state its *unit*, and then reproduce it in either l
 ## 13. Answer key, interpretation and common failures
 
 1. $E=45\times40{,}000/100{,}000=\mathbf{18}$ implied events; the numerator and denominator must describe the same population and period.
-2. $21/70=0.30=\mathbf{30\%}$.
+2. $21/70=0.30$, or **30%**.
 3. $14/70=0.20$, so the difference is **10 percentage points** and $0.30/0.20=\mathbf{1.5}$. Without a valid comparative design, these are descriptive associations.
 4. $8/320\times1{,}000=\mathbf{25}$ events per 1,000 person-years; time at risk rather than one-time eligible people is the denominator.
 5. $1.8\text{ cm}\times 10=\mathbf{18\text{ mm}}$; do not invent more precise measurement digits.

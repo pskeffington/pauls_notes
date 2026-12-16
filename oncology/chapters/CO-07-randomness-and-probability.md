@@ -114,14 +114,18 @@ Assume, solely for arithmetic, a population of 10,000, prevalence $P(D)=0.01$, s
 These are **expected counts under the hypothetical probability model**, not an observed cohort. The test is positive for 585 people in expectation, 90 of whom belong to the target-condition group. Consequently:
 
 $$
-\mathrm{PPV}=P(D\mid T^+)=\frac{90}{90+495}=15.38\%.
+\mathrm{PPV}=P(D\mid T^+)=\frac{90}{90+495}=0.1538.
 $$
 
+This predictive value is 15.38%.
+
 $$
-\mathrm{NPV}=P(D^c\mid T^-)=\frac{9{,}405}{9{,}405+10}=99.89\%.
+\mathrm{NPV}=P(D^c\mid T^-)=\frac{9{,}405}{9{,}405+10}=0.9989.
 $$
 
-Sensitivity is 90%, but only about 15% of positive results correspond to the condition under these specific assumptions. The statements differ because they condition on different events. The same sensitivity and specificity at a hypothetical 5% prevalence yield $450$ expected true positives and $475$ expected false positives per 10,000; PPV is $450/(450+475)=48.65\%$. The prevalence changed; the assumed test characteristics did not.
+This predictive value is 99.89%.
+
+Sensitivity is 90%, but only about 15% of positive results correspond to the condition under these specific assumptions. The statements differ because they condition on different events. The same sensitivity and specificity at a hypothetical 5% prevalence yield $450$ expected true positives and $475$ expected false positives per 10,000; PPV is $450/(450+475)=0.4865$, or 48.65%. The prevalence changed; the assumed test characteristics did not.
 
 FDA guidance describes sensitivity and specificity together and calls for studies representative of the test's intended-use population and comparison to an appropriate reference standard. Predictive values calculated from assumed population prevalence cannot repair biased sampling, an unsuitable reference standard, or test-performance estimates that fail to transport to the target setting. Neither this synthetic example nor a high NPV demonstrates clinical benefit.
 
@@ -131,7 +135,7 @@ FDA guidance describes sensitivity and specificity together and calls for studie
 
 When sensitivity and specificity are strictly between zero and one, a positive likelihood ratio is $LR^+=\mathrm{sensitivity}/(1-\mathrm{specificity})$ and a negative likelihood ratio is $LR^-=(1-\mathrm{sensitivity})/\mathrm{specificity}$. In the synthetic example, $LR^+=18$ and $LR^-=0.1053$. These ratios describe how the test result changes the relative odds under the assumed test properties; they are not probabilities of disease and do not eliminate the need for a starting probability.
 
-For prior odds $P(D)/P(D^c)$, the posterior odds after a positive test are the prior odds multiplied by $LR^+$. At 1% prevalence the prior odds are $1/99$; multiplying by 18 gives posterior odds $18/99$, equivalent to posterior probability $18/(18+99)=15.38\%$.
+For prior odds $P(D)/P(D^c)$, the posterior odds after a positive test are the prior odds multiplied by $LR^+$. At 1% prevalence the prior odds are $1/99$; multiplying by 18 gives posterior odds $18/99$, equivalent to posterior probability $18/(18+99)=0.1538$, or 15.38%.
 
 For two sequential tests, multiplying likelihood ratios requires conditional independence of the test results within both condition groups, or another justified joint model. Repeated assays can share cross-reactivity, specimen handling, readers or biological signal. The [CDC historical HIV sequential-testing exercise](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf) explicitly poses independence as an assumption, not an automatic property.
 
@@ -183,7 +187,7 @@ Use only the definitions in each problem. Do not treat the numbers as clinical e
 
 **B:** Expected true positives are 90 and expected false positives are 495. Sensitivity conditions on $D$; PPV conditions on $T^+$. With a low prevalence, the non-condition group is large enough that its 5% false-positive fraction contributes many positive results.
 
-**C:** Expected true positives are $10{,}000(0.05)(0.90)=450$. Expected false positives are $10{,}000(0.95)(0.05)=475$. PPV is $450/925=48.65\%$.
+**C:** Expected true positives are $10{,}000(0.05)(0.90)=450$. Expected false positives are $10{,}000(0.95)(0.05)=475$. PPV is $450/925=0.4865$, or 48.65%.
 
 **D:** The events are independent because $P(A)P(B)=0.05=P(A\cap B)$. They are not mutually exclusive because their intersection has positive probability.
 
