@@ -157,9 +157,9 @@ biostat_graph_box <- function(data, value, group, unit,
     ggplot2::labs(title = title, x = group,
       y = paste0(value, " (", unit, ")"),
       caption = paste0(
-        "Box: Q1–Q3 (quantile type 2); line: median; +: mean; ",
-        "whiskers: observed values within 1.5×IQR; ",
-        "○: 1.5–3×IQR outlier; *: >3×IQR extreme. ",
+        "Box: Q1 to Q3 (quantile type 2); line: median; +: mean.\n",
+        "Whiskers: observed values within 1.5 times IQR; open circle: ",
+        "1.5 to 3 times IQR outlier; *: over 3 times IQR extreme.\n",
         "Whiskers and boxes are not confidence intervals."
       )) +
     ggplot2::theme_classic(base_size = 12) +

@@ -27,7 +27,9 @@ outlier_stat <- biostat_graph_box_stats(outlier_data,"measure","group")
 stopifnot(outlier_stat$n_outlying==1L,outlier_stat$n_extreme==1L)
 p_outliers <- biostat_graph_box(outlier_data,"measure","group",unit="score")
 stopifnot(inherits(p_outliers,"ggplot"),
-          length(ggplot2::ggplot_build(p_outliers)$data)>=9L)
+          length(ggplot2::ggplot_build(p_outliers)$data)>=9L,
+          grepl("open circle",p_outliers$labels$caption,fixed=TRUE),
+          grepl("\n",p_outliers$labels$caption,fixed=TRUE))
 p_box <- biostat_graph_box(d,"measure","group",unit="synthetic units")
 stopifnot(inherits(p_box,"ggplot"),nrow(attr(p_box,"figure_statistics"))==2L)
 stopifnot(length(ggplot2::ggplot_build(p_box)$data)>=7L)
