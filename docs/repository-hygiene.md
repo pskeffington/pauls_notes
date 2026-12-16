@@ -4,12 +4,12 @@
 
 ## Current branch inventory — refreshed 2026-12-16
 
-A fresh read-only GitHub branch/PR/settings inventory and Git ancestry comparison was run against public `main` at `15234a4e63d30c33b6bc2f44e673c37bad3125a0`. The repository has nine named branch heads. The full-tree source-scan result recorded below remains from the prior audit; it was not rerun in this refresh. Current heads and dispositions are:
+A fresh read-only GitHub branch/PR inventory and Git ancestry audit was run against public `main` at `15234a4e63d30c33b6bc2f44e673c37bad3125a0`. The exact default-branch tree scan skipped zero tracked text files. The repository has nine named branch heads. Current heads and dispositions are:
 
 | Branch | Head at audit | Audit disposition | Consolidation action |
 | --- | --- | --- | --- |
 | `main` | `15234a4e63d30c33b6bc2f44e673c37bad3125a0` | `default_hold` | Preserve integration target. |
-| `codex/modernization-math-security-review` | `13e05e5a162d1448825779a24bbc1545b2e2c977` | `active_pr_hold` (#45) | Draft consolidation PR; keep separate from open PRs #42 and #44 pending all recorded acceptance gates. |
+| `codex/modernization-math-security-review` | `41d389aac508027837ce69e08f042e310f5a1027` | `active_pr_hold` (#45) | Draft consolidation PR; keep separate from open PRs #42 and #44 pending all recorded acceptance gates. |
 | `docs/data-science-narrative-intro` | `080e80aa18f2659129d67077553c4f199aa30b4c` | `active_pr_hold` (#42) | Preserve open draft PR. |
 | `docs/r-public-omics-practices-20261212` | `d7518770d71a677773764daec6b6d6b83e363439` | `active_pr_hold` (#44) | Preserve open draft PR. |
 | `docs/g4-frozen-synthetic-survival-protocol-20261017` | `94874cb9bbc1a7d427fa229870d7a4ca57e006e1` | `frozen_protocol_hold` (#18) | Preserve frozen protocol and downstream references. |
@@ -18,9 +18,9 @@ A fresh read-only GitHub branch/PR/settings inventory and Git ancestry compariso
 | `work/biomedical-learning` | `f0f884df6d337ea74c886ea4022a946bee43be46` | `legacy_work_hold` | Its head is contained in `main`; retain pending reference/owner review. |
 | `work/learning-check-coverage` | `f6ca7be8362882ae61d1f4a667b7ba4cdc4f5686` | `legacy_work_hold` | Five branch-only commits remain divergent; reconcile before any retirement decision. |
 
-The refreshed comparison confirms disposition counts: `active_pr_hold: 3`, `default_hold: 1`, `frozen_protocol_hold: 1`, `legacy_work_hold: 2`, and `unresolved_hold: 2`. PRs #42, #44 and #45 are open drafts. GitHub reports `main` unprotected and zero repository rulesets. The branch heads for closed unresolved PRs #7 and #19 remain available and are retained. Ancestry comparison confirms `work/biomedical-learning` is contained in current `main`, while `work/learning-check-coverage` has five branch-only commits. No remote branch was deleted, merged, or rewritten. Existing limited branch-qualified link review was not repeated, so external bookmarks, comments, forks, and other repositories remain outside this refresh; branch-only commit counts do not establish that changes are safe to discard.
+The refreshed comparison confirms disposition counts: `active_pr_hold: 3`, `default_hold: 1`, `frozen_protocol_hold: 1`, `legacy_work_hold: 2`, and `unresolved_hold: 2`. PRs #42, #44 and #45 are open drafts. The source scan and current PR-body scan found zero branch-qualified links matching any non-default branch head. GitHub reports `main` unprotected and zero repository rulesets. The branch heads for closed unresolved PRs #7 and #19 remain available and are retained. Ancestry comparison confirms `work/biomedical-learning` is contained in current `main`, while `work/learning-check-coverage` has five branch-only commits. No remote branch was deleted, merged, or rewritten. The audit does not inspect issues/comments, external bookmarks, forks, or other repositories; branch-only commit counts do not establish that changes are safe to discard.
 
-**Follow-on head update (2026-12-16):** The math-render consolidation branch advanced to `3431fbb9936d347a48ae0bc444a73470d6a521b6` under draft PR #45. This records only that branch's current head; it does not refresh the other eight branch refs or repeat the branch-qualified-link review above. No branch was merged, deleted or rewritten.
+**Follow-on head update (2026-12-16):** The branch advanced to `41d389aac508027837ce69e08f042e310f5a1027` under draft PR #45. The read-only audit was rerun against all nine current branch heads and all PR bodies from an exact `main` checkout with zero skipped tracked text files. No branch was merged, deleted or rewritten.
 
 The modernization branch is pushed and tracked by draft PR #45, not merged into `main`. Keep it in draft while the documented math-render, security and scientific review gates remain open. Do not merge draft PRs #42/#44 or closed, unresolved historical work as part of general cleanup.
 
