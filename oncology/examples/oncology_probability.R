@@ -46,10 +46,10 @@ screening_probabilities <- function(prevalence,sensitivity,specificity) {
 expected_screening_counts <- function(n,prevalence,sensitivity,specificity) {
   n<-positive_size(n)
   p<-screening_probabilities(prevalence,sensitivity,specificity)
-  round(n*c(expected_true_positive=p$p_true_positive,
+  n*c(expected_true_positive=p$p_true_positive,
             expected_false_positive=p$p_false_positive,
             expected_false_negative=p$p_false_negative,
-            expected_true_negative=p$p_true_negative),12L)
+            expected_true_negative=p$p_true_negative)
 }
 
 probabilities_from_table <- function(tp,fp,fn,tn) {
@@ -109,6 +109,9 @@ if(sys.nframe()==0L) {
   expect_error(union(.2,.2,.3))
   expect_error(screening_probabilities(0,1,1))
   expect_error(expected_screening_counts(0,.01,.9,.95))
+  tiny<-expected_screening_counts(1,1e-13,.9,.95)
+  stopifnot(tiny[["expected_true_positive"]]>0,
+            isTRUE(all.equal(tiny[["expected_true_positive"]],9e-14)))
   expect_error(probabilities_from_table(0,0,0,0))
   expect_error(simulate_screening(10,.1,.9,.9,seed=TRUE))
   print(a)

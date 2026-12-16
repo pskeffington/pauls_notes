@@ -74,7 +74,7 @@ def expected_screening_counts(n: int, prevalence: float, sensitivity: float, spe
     """Expected, possibly fractional cell counts in a hypothetical population."""
     size = positive_size(n)
     probs = screening_probabilities(prevalence, sensitivity, specificity)
-    return {key.replace("p_", "expected_", 1): round(size * probs[key], 12)
+    return {key.replace("p_", "expected_", 1): size * probs[key]
             for key in ("p_true_positive", "p_false_positive", "p_false_negative", "p_true_negative")}
 
 

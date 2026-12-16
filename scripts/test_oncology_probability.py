@@ -22,6 +22,11 @@ class ProbabilityTests(unittest.TestCase):
             self.assertAlmostEqual(counts[k], n)
         self.assertAlmostEqual(sum(counts.values()), 10000)
 
+    def test_expected_counts_preserve_small_fractional_expectations(self):
+        counts = mod.expected_screening_counts(1, 1e-13, 0.9, 0.95)
+        self.assertGreater(counts["expected_true_positive"], 0)
+        self.assertAlmostEqual(counts["expected_true_positive"], 9e-14)
+
     def test_base_rate_shift_not_assay_shift(self):
         low = mod.screening_probabilities(.01, .9, .95)
         high = mod.screening_probabilities(.05, .9, .95)
