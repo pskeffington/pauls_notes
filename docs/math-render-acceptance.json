@@ -1,0 +1,118 @@
+{
+  "alternate_renderers": {
+    "html": {
+      "pandoc_version": "3.11",
+      "renderer": "Pandoc GFM to standalone MathML HTML"
+    },
+    "pdf": {
+      "pandoc_version": "3.11",
+      "renderer": "Pandoc GFM to XeLaTeX PDF",
+      "xelatex_version": "XeTeX 3.141592653-2.6-0.999997 (TeX Live 2025)"
+    }
+  },
+  "github_browser_capture": {
+    "required": "Render each public GitHub blob page at the pinned branch revision, capture page segments, compare rendered MathML-node counts with this manifest, and inspect screenshots.",
+    "status": "pending"
+  },
+  "math_documents": [
+    {
+      "html_sha256": "2ccee3ba2e6726084620c97ecc886500fc9dcdd98b40878a65e9f014aabfeed2",
+      "mathml_nodes": 24,
+      "path": "03_learning/bio_stats/BREAST_CANCER_NUMERICAL_VALIDATION.md",
+      "pdf_pages": 4,
+      "pdf_sha256": "c0e9a23d6806159a3c8602b466e7e2b2ad4e454ca6af21280537e9f3406f161e",
+      "pdf_visual_review": "passed",
+      "source_sha256": "eb97c292c6a3858f3c72b424f4bc78c94b57528cb075b0cf3d5aa121e0da1a6e"
+    },
+    {
+      "html_sha256": "a9f2cf87eb0d33f57d5aa3e5d1b6de2d7487d1fded79fe94c14e17e6fd8f8fd6",
+      "mathml_nodes": 4,
+      "path": "03_learning/bio_stats/BREAST_CANCER_STATISTICS_FOUNDATIONS.md",
+      "pdf_pages": 3,
+      "pdf_sha256": "d558a3a93128bfa837a9de54e5b34debfc645e203ed5b1aa4808304f7df1d6b0",
+      "pdf_visual_review": "passed",
+      "source_sha256": "29fc79e8727210f647e8e5f564d8be0cc4b96183802f3659f151ddc2ae770fac"
+    },
+    {
+      "html_sha256": "704577defc572d91aad820bfe213103455e4e05333c1d609478bf90cee65208f",
+      "mathml_nodes": 7,
+      "path": "03_learning/bio_stats/CANCER_STUDY_DESIGN.md",
+      "pdf_pages": 6,
+      "pdf_sha256": "15938a0ae529a63a32a1f8239d57047302c5359815d1443ba794898aa7dab647",
+      "pdf_visual_review": "passed",
+      "source_sha256": "9bb53f2da7248200873e2ad1dcfc1ec1675a02e1a5ce8db5d1ecf5246226cbc4"
+    },
+    {
+      "html_sha256": "e510d08a4ccf060c5f2308d537a4610e540c76789de17d124ab6975f6cfe5873",
+      "mathml_nodes": 5,
+      "path": "03_learning/researcher-analysis-checklist.md",
+      "pdf_pages": 12,
+      "pdf_sha256": "91ea9fa1b48a7227d7ecf5b034c783085eab145a67f1f84c3ccaab9e45a7440f",
+      "pdf_visual_review": "passed",
+      "source_sha256": "ba7293befee3b53448d2fff8063756af1c4deb230805bb5ac09bb6a39538cadc"
+    },
+    {
+      "html_sha256": "f1471cea9b645fe74c47066e160ac918b306ab84e79643c758d529d4c1fa2db7",
+      "mathml_nodes": 3,
+      "path": "03_learning/study-designs-and-published-examples.md",
+      "pdf_pages": 6,
+      "pdf_sha256": "93eeead8e6e20a7303faf180f363d44bf05b94ba8104be169f9d43c9fcfd3610",
+      "pdf_visual_review": "passed",
+      "source_sha256": "8b7aa8ffe0c3ccc2709a5db84530bc2431682deed5676c25fc5e11f2913771eb"
+    },
+    {
+      "html_sha256": "03fc04d0f55d368e3bebcc4abfdd8b1743b7d606ce0790717a85fbc27f56cd5d",
+      "mathml_nodes": 8,
+      "path": "04_machine_learning/rust-training-protocol.md",
+      "pdf_pages": 2,
+      "pdf_sha256": "181e4b53a4452db2d8377fdbea82b28e97384867889c7ba1134c192a8afae413",
+      "pdf_visual_review": "passed",
+      "source_sha256": "2302e7ec9d36db2547284131f615c7ef4be06e247382ed02917afa0727cd83cf"
+    },
+    {
+      "html_sha256": "c38c6563b83fad2b768843a897c5b10b13da2d95caa970a01edc21ce8442e659",
+      "mathml_nodes": 66,
+      "path": "oncology/chapters/CO-05-essential-mathematics-i.md",
+      "pdf_pages": 7,
+      "pdf_sha256": "826ec5426cb19a2fbae8272b94af06eec5b8014d546f1e65ed39c7e6f55ad3d4",
+      "pdf_visual_review": "passed",
+      "source_sha256": "a13e76f36409b9a8cd98678be5739a08f854a80422ada248c93721435a5449ce"
+    },
+    {
+      "html_sha256": "8cebe60f13e6d793286fec31ecb057942567deb8afcebd1345431b8d62df6173",
+      "mathml_nodes": 124,
+      "path": "oncology/chapters/CO-06-essential-mathematics-ii.md",
+      "pdf_pages": 8,
+      "pdf_sha256": "6d372fc463ecfa74cf5aea74954c50df9be1600537974f1d868bd85b612e0ba7",
+      "pdf_visual_review": "passed",
+      "source_sha256": "4e2c7596a0a67aa7fbc006c661ebfc26550d237f5c1d3597fbaf8ebca02715f7"
+    },
+    {
+      "html_sha256": "c42853148c71a268d2e717018bbc3acf470bc109f66d3196f24123e3ba59d100",
+      "mathml_nodes": 76,
+      "path": "oncology/chapters/CO-07-randomness-and-probability.md",
+      "pdf_pages": 5,
+      "pdf_sha256": "37afcff7845fbb89dd63a5af9884df83150474275269749b1d2b56468e8dcdfb",
+      "pdf_visual_review": "passed",
+      "source_sha256": "57238d2233bae108cadd2cb4f01bbcb9baa1a45e94cea64ed7df2720bd008240"
+    }
+  ],
+  "purpose": "Source-bound visual acceptance evidence for prose math in Markdown-family documentation.",
+  "schema_version": 1,
+  "source_inventory": {
+    "extensions": {
+      ".markdown": 0,
+      ".md": 166,
+      ".qmd": 0,
+      ".rmd": 3,
+      ".tex": 1
+    },
+    "file_count": 170,
+    "source_inspection": "All enumerated Markdown, R Markdown, Quarto, and TeX files passed control-byte checks; Markdown-family sources passed GitHub delimiter and brace regression checks. Code fences and inline code are excluded from the prose-math census."
+  },
+  "summary": {
+    "math_bearing_markdown_files": 9,
+    "mathml_nodes": 317,
+    "pdf_pages_visually_reviewed": 53
+  }
+}

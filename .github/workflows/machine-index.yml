@@ -14,12 +14,14 @@ on:
       - 'scripts/test_research_method_registry.py'
       - 'docs/research-method-map.json'
       - 'docs/agent-tasks.json'
+      - 'docs/math-render-acceptance.json'
       - 'llms.txt'
       - 'oncology/**'
       - 'scripts/validate_oncology_book.py'
       - 'scripts/validate_oncology_citations.py'
       - 'scripts/test_oncology_citations.py'
       - 'scripts/test_oncology_math.py'
+      - 'scripts/capture_github_math_render.py'
       - 'scripts/test_oncology_calculus.py'
       - 'scripts/test_oncology_book.py'
       - 'scripts/test_machine_index.py'
@@ -36,6 +38,7 @@ on:
       - 'oncology/**'
       - 'scripts/**'
       - 'docs/agent-tasks.json'
+      - 'docs/math-render-acceptance.json'
       - 'llms.txt'
       - '.github/workflows/machine-index.yml'
   workflow_dispatch:
@@ -127,3 +130,27 @@ jobs:
           assert len(keys) == len(set(keys)), 'Duplicate section IDs'
           print(f'Validated {len(records)} indexed sections')
           PY
+      - name: Capture GitHub rendered mathematical documentation
+        env:
+          CAPTURE_OUTPUT: ${{ runner.temp }}/github-math-render
+          CAPTURE_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          CAPTURE_REF: ${{ github.event.pull_request.head.ref || github.ref_name }}
+        run: |
+          google-chrome --version
+          chromedriver --version
+          chromedriver --port=9515 > "$RUNNER_TEMP/chromedriver.log" 2>&1 &
+          driver_pid=$!
+          trap 'kill "$driver_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:9515/status >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:9515/status >/dev/null
+          python3 scripts/capture_github_math_render.py --repo "$CAPTURE_REPO" --ref "$CAPTURE_REF" --output "$CAPTURE_OUTPUT"
+      - name: Preserve GitHub math screenshots for visual acceptance
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: github-math-render-${{ github.run_id }}
+          path: ${{ runner.temp }}/github-math-render
+          if-no-files-found: error
+          retention-days: 7

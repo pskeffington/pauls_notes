@@ -1,5 +1,7 @@
 """Independent arithmetic regression and negative-case checks for CO-05."""
 import importlib.util
+import hashlib
+import json
 import math
 from pathlib import Path
 import re
@@ -44,16 +46,51 @@ def _strip_inline_code(text):
     return "".join(result)
 
 
+def _strip_fenced_code(text):
+    """Blank Markdown fenced code while retaining non-code prose."""
+    tick = chr(96)
+    visible = []
+    fence = None
+    for line in text.splitlines():
+        stripped = line.lstrip()
+        marker = tick if stripped.startswith(tick * 3) else "~" if stripped.startswith("~~~") else None
+        if marker:
+            width = len(stripped) - len(stripped.lstrip(marker))
+            if fence is None:
+                fence = (marker, width)
+            elif marker == fence[0] and width >= fence[1]:
+                fence = None
+            continue
+        if fence is None:
+            visible.append(line)
+    return "\n".join(visible)
+
+
+def _documentation_sources(root):
+    suffixes = {".md", ".markdown", ".rmd", ".qmd", ".tex"}
+    ignored = {".git", "node_modules", "target", ".venv", "venv"}
+    return [
+        path for path in root.rglob("*")
+        if path.is_file() and path.suffix.lower() in suffixes
+        and not ignored.intersection(path.parts)
+    ]
+
+
+def _prose_math_files(root):
+    suffixes = {".md", ".markdown", ".rmd", ".qmd"}
+    marker = re.compile(r"(?<!\\)\$\$|(?<!\\)\$(?!\$)")
+    return {
+        path.relative_to(root).as_posix()
+        for path in _documentation_sources(root)
+        if path.suffix.lower() in suffixes
+        and marker.search(_strip_inline_code(_strip_fenced_code(path.read_text(encoding="utf-8"))))
+    }
+
+
 class OncologyMathTests(unittest.TestCase):
     def test_documentation_sources_have_no_ascii_control_characters(self):
         root = Path(__file__).resolve().parents[1]
-        suffixes = {".md", ".markdown", ".rmd", ".qmd", ".tex"}
-        ignored = {".git", "node_modules", "target", ".venv", "venv"}
-        sources = [
-            path for path in root.rglob("*")
-            if path.is_file() and path.suffix.lower() in suffixes
-            and not ignored.intersection(path.parts)
-        ]
+        sources = _documentation_sources(root)
         self.assertTrue(sources, "documentation source inventory is empty")
         for path in sources:
             data = path.read_bytes()
@@ -62,14 +99,10 @@ class OncologyMathTests(unittest.TestCase):
 
     def test_markdown_math_uses_github_delimiters_and_balanced_braces(self):
         root = Path(__file__).resolve().parents[1]
-        suffixes = {".md", ".markdown", ".rmd", ".qmd"}
         tick = chr(96)
-        sources = [
-            path for path in root.rglob("*")
-            if path.is_file() and path.suffix.lower() in suffixes
-            and not {".git", "node_modules", "target", ".venv", "venv"}.intersection(path.parts)
-        ]
-        for path in sources:
+        for path in _documentation_sources(root):
+            if path.suffix.lower() not in {".md", ".markdown", ".rmd", ".qmd"}:
+                continue
             lines = path.read_text(encoding="utf-8").splitlines()
             visible = []
             fence = None
@@ -111,6 +144,39 @@ class OncologyMathTests(unittest.TestCase):
                     self._assert_balanced_math_braces(
                         line[opening.end():closing.start()], f"{rel}:{line_number}"
                     )
+
+    def test_math_render_evidence_covers_current_sources(self):
+        root = Path(__file__).resolve().parents[1]
+        evidence_path = root / "docs/math-render-acceptance.json"
+        evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+        self.assertEqual(evidence.get("schema_version"), 1)
+        expected_inventory = evidence["source_inventory"]
+        sources = _documentation_sources(root)
+        suffix_counts = {".md": 0, ".markdown": 0, ".rmd": 0, ".qmd": 0, ".tex": 0}
+        for path in sources:
+            suffix_counts[path.suffix.lower()] += 1
+        self.assertEqual(len(sources), expected_inventory["file_count"])
+        self.assertEqual(suffix_counts, expected_inventory["extensions"])
+
+        documents = evidence.get("math_documents")
+        self.assertIsInstance(documents, list)
+        recorded = {item["path"]: item for item in documents}
+        self.assertEqual(len(recorded), len(documents), "duplicate math evidence path")
+        self.assertEqual(set(recorded), _prose_math_files(root))
+        for relative, item in recorded.items():
+            path = (root / relative).resolve()
+            self.assertTrue(path.is_relative_to(root.resolve()), f"unsafe evidence path: {relative}")
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), item["source_sha256"],
+                             f"stale render evidence for {relative}; rerender and reinspect it")
+            for key in ("html_sha256", "pdf_sha256"):
+                self.assertRegex(item[key], r"^[0-9a-f]{64}$", f"invalid {key} for {relative}")
+            self.assertGreater(item["mathml_nodes"], 0)
+            self.assertGreater(item["pdf_pages"], 0)
+            self.assertEqual(item["pdf_visual_review"], "passed")
+        self.assertEqual(sum(item["mathml_nodes"] for item in documents),
+                         evidence["summary"]["mathml_nodes"])
+        self.assertEqual(sum(item["pdf_pages"] for item in documents),
+                         evidence["summary"]["pdf_pages_visually_reviewed"])
 
     def _assert_balanced_math_braces(self, expression, location):
         depth = 0
