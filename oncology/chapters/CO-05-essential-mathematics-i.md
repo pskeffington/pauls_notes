@@ -171,11 +171,9 @@ For expression matrices and multi-feature modeling, see the [existing visual ML 
 
 A fictional oncology research program reports three pieces of information:
 
-| Question | Numerator | Denominator | Correct arithmetic |
-| --- | ---: | ---: | --- |
-| How many new cancers per 100,000 population in one year? | 24 diagnoses | 80,000 eligible population | 30 per 100,000 population in that year |
-| What was the observed first-recurrence rate during follow-up? | 12 events | 600 at-risk person-years | 20 per 1,000 person-years |
-| What fraction of people in a separate response cohort met a response definition? | 18 responders | 60 eligible people | 30% |
+- New cancers per 100,000 population in one year: $24/80{,}000\times100{,}000=30$ per 100,000 population during that year.
+- First-recurrence rate during follow-up: $12/600=0.02$ events/person-year, or 20 per 1,000 person-years.
+- Responders in a separate cohort: $18/60=0.30=30\%$ of eligible people.
 
 The calculations are numerically straightforward. Their **scientific interpretations differ**: new cancer incidence, event density during follow-up, and a descriptive proportion of eligible responders are not interchangeable quantities. This is why every analysis record must include the endpoint, unit, numerator, denominator, source, ascertainment period and relevant sampling restrictions.
 

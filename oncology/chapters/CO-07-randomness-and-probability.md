@@ -11,7 +11,7 @@ This chapter uses a **hypothetical test in a wholly synthetic population**. Its 
 
 **Guiding question:** When a result is observed, how should a prior event probability and the test's error rates combine—and what assumptions are needed before the resulting probability means anything useful?
 
-**Section references:** [OpenStax: Two Basic Rules of Probability](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability) · [OpenStax: Probability Theory and Bayes' Theorem](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory) · [FDA: Statistical Guidance for Diagnostic Tests](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda)
+**Section references:** [OpenStax: Two Basic Rules of Probability](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability) · [OpenStax: Probability Theory and Bayes' Theorem](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory) · [FDA: Statistical Guidance on Reporting Diagnostic Test Results (2007)](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda)
 
 ## Learning outcomes and prerequisites
 
@@ -74,7 +74,7 @@ $$
 
 This denominator is essential in Bayes' theorem. A test-positive probability includes both pathways; it is not the sensitivity alone. For multiple strata, the partition must include every mutually exclusive group relevant to the target population, with probabilities that sum to one.
 
-**Section references:** [OpenStax: Probability Theory and Bayes' Theorem](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory) · [CDC: Screening Test Measures and Predictive Values](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf)
+**Section references:** [OpenStax: Probability Theory and Bayes' Theorem](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory) · [CDC-EIS: HIV Antibody Screening Case Study 871-703 (2003 guide)](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf)
 
 ## 5. Bayes' theorem updates a conditional probability
 
@@ -96,9 +96,9 @@ P(D\mid T^-)=
 {P(T^-\mid D)P(D)+P(T^-\mid D^c)P(D^c)}.
 $$
 
-The negative predictive value is its complement, $P(D^c\mid T^-)=1-P(D\mid T^-)$. The [OpenStax derivation](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory) and [CDC screening exercise](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf) show how base frequency and test characteristics enter the calculation.
+The negative predictive value is its complement, $P(D^c\mid T^-)=1-P(D\mid T^-)$. The [OpenStax derivation](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory) and [CDC historical HIV screening exercise](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf) show how base frequency and test characteristics enter the calculation.
 
-**Section references:** [OpenStax: Probability Theory and Bayes' Theorem](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory) · [CDC: Screening Test Measures and Predictive Values](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf)
+**Section references:** [OpenStax: Probability Theory and Bayes' Theorem](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory) · [CDC-EIS: HIV Antibody Screening Case Study 871-703 (2003 guide)](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf)
 
 ## 6. A hypothetical screening table and the base-rate effect
 
@@ -122,7 +122,7 @@ Sensitivity is 90%, but only about 15% of positive results correspond to the con
 
 FDA guidance describes sensitivity and specificity together and calls for studies representative of the test's intended-use population and comparison to an appropriate reference standard. Predictive values calculated from assumed population prevalence cannot repair biased sampling, an unsuitable reference standard, or test-performance estimates that fail to transport to the target setting. Neither this synthetic example nor a high NPV demonstrates clinical benefit.
 
-**Section references:** [FDA: Statistical Guidance for Diagnostic Tests](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda) · [CDC: Screening Test Measures and Predictive Values](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf)
+**Section references:** [FDA: Statistical Guidance on Reporting Diagnostic Test Results (2007)](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda) · [CDC-EIS: HIV Antibody Screening Case Study 871-703 (2003 guide)](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf)
 
 ## 7. Likelihood ratios and sequential evidence
 
@@ -130,9 +130,9 @@ When sensitivity and specificity are strictly between zero and one, a positive l
 
 For prior odds $P(D)/P(D^c)$, the posterior odds after a positive test are the prior odds multiplied by $LR^+$. At 1% prevalence the prior odds are $1/99$; multiplying by 18 gives posterior odds $18/99$, equivalent to posterior probability $18/(18+99)=15.38\%$.
 
-For two sequential tests, multiplying likelihood ratios requires conditional independence of the test results within both condition groups, or another justified joint model. Repeated assays can share cross-reactivity, specimen handling, readers or biological signal. The [CDC sequential-testing exercise](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf) explicitly poses independence as an assumption, not an automatic property.
+For two sequential tests, multiplying likelihood ratios requires conditional independence of the test results within both condition groups, or another justified joint model. Repeated assays can share cross-reactivity, specimen handling, readers or biological signal. The [CDC historical HIV sequential-testing exercise](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf) explicitly poses independence as an assumption, not an automatic property.
 
-**Section references:** [OpenStax: Probability Theory and Bayes' Theorem](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory) · [CDC: Screening Test Measures and Predictive Values](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf) · [FDA: Statistical Guidance for Diagnostic Tests](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda)
+**Section references:** [OpenStax: Probability Theory and Bayes' Theorem](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory) · [CDC-EIS: HIV Antibody Screening Case Study 871-703 (2003 guide)](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf) · [FDA: Statistical Guidance on Reporting Diagnostic Test Results (2007)](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda)
 
 ## 8. From a model probability to a scientific claim
 
@@ -140,7 +140,7 @@ Probability calculations depend on the defined population, event, time window, s
 
 For a real diagnostic-accuracy study, define the intended use, participant-level unit, reference standard, threshold, enrollment/sampling procedure and handling of indeterminate results. Report the two-by-two table and uncertainty, not just a single accuracy number. Distinguish diagnostic performance from clinical utility and decisions. The [FDA guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda) discusses representative study populations and reference standards; the synthetic code here validates arithmetic only.
 
-**Section references:** [FDA: Statistical Guidance for Diagnostic Tests](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda) · [CDC: Screening Test Measures and Predictive Values](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf)
+**Section references:** [FDA: Statistical Guidance on Reporting Diagnostic Test Results (2007)](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda) · [CDC-EIS: HIV Antibody Screening Case Study 871-703 (2003 guide)](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf)
 
 ## 9. Reproducible laboratory
 
@@ -172,7 +172,7 @@ Use only the definitions in each problem. Do not treat the numbers as clinical e
 
 **E. Sequential tests.** What extra condition is needed before multiplying likelihood ratios from two tests? Give one reason repeated assays might violate it.
 
-**Section references:** [OpenStax: Two Basic Rules of Probability](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability) · [CDC: Screening Test Measures and Predictive Values](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf)
+**Section references:** [OpenStax: Two Basic Rules of Probability](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability) · [CDC-EIS: HIV Antibody Screening Case Study 871-703 (2003 guide)](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf)
 
 ## 11. Worked answers and mastery gate
 
@@ -192,4 +192,4 @@ A learner should be able to define the conditioning population, derive Bayes' ru
 
 [Return to the book](../README.md) · [Inspect cited source register](../evidence/SOURCES.md) · [Continue via roadmap](../ROADMAP.md)
 
-**Section references:** [OpenStax: Probability Theory and Bayes' Theorem](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory) · [FDA: Statistical Guidance for Diagnostic Tests](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda)
+**Section references:** [OpenStax: Probability Theory and Bayes' Theorem](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory) · [FDA: Statistical Guidance on Reporting Diagnostic Test Results (2007)](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda)

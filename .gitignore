@@ -23,6 +23,7 @@ Rplots.pdf
 *.synctex.gz
 
 # Rust build artifacts
+03_learning/rust/lab/target/
 04_machine_learning/rust/target/
 
 # Local credentials and private-key material. A force-added file can bypass

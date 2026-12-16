@@ -31,6 +31,8 @@ jobs:
           python3 scripts/check_documentation.py
           Rscript --vanilla 04_machine_learning/tests/test_caret_case.R
           Rscript --vanilla 04_machine_learning/tests/test_research_methods.R
+          Rscript --vanilla 04_machine_learning/tests/test_g4_survival.R
+          python3 -m unittest scripts.tests.test_g4_survival_output -v
       - name: Run the documented command
         run: |
           Rscript --vanilla 04_machine_learning/examples/caret_case.R "$RUNNER_TEMP/caret analysis"

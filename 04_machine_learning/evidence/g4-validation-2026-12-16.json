@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "oncology-synthetic-survival-g4-v1",
+  "status": "implemented_locally_validated; hosted_ci_pending",
+  "scope": "One frozen synthetic survival assessment; no real cancer data and no clinical inference.",
+  "protocol_freeze_commit": "d53de90837342d661e5528e8d7c15995e5bccd01",
+  "protocol_sha256": "c6e56d3a0c9054d1c8e5ab712f46d0aff3db46d67489960425b6f200169e2370",
+  "contract_sha256": "117cc9cf78065960c711aa778658fb2a8774ad3fb95a4c5ba6621a1aa8efdc81",
+  "implementation_path": "04_machine_learning/validation/run_g4_survival.R",
+  "implementation_sha256": "0315f83e108c6a34e5c771c81be501ec9129e38d17d3a3b3ff9bee8eae765263",
+  "environment": {
+    "R": "4.4.3",
+    "survival": "3.8.6",
+    "jsonlite": "2.0.0",
+    "python_reference": "Python standard library"
+  },
+  "generator": {
+    "RNG": ["Mersenne-Twister", "Inversion", "Rejection"],
+    "seeds": {"cohort": 26102401, "reserve": 26102402, "folds": 26102403},
+    "draw_order": "age_years, marker, U_event, censor_time; vectorized per field",
+    "people": 240,
+    "events": 130,
+    "right_censored": 110,
+    "development_people": 180,
+    "protected_reserve_people": 60
+  },
+  "external_output_sha256": {
+    "synthetic_input_csv": "c451ccb47434b7599d349d0a5a8e40c0d69448e2ef81679871e2910d100b03b6",
+    "person_allocation_json": "e8ece687e9223cf4d07fbdde464a2beea3040085e378b64a8f1dcbb11d91268e",
+    "out_of_fold_predictions_csv": "48bf508383550c2bb8071f8e0ad85c8aa9af626e3ce4f55db1561c8c8d10ecda",
+    "assessment_summary_json": "26a29c4adf303f265efccc33a7d9aa87bcf8804694cf1a1c1c3258797dbfdd10"
+  },
+  "primary_results": {
+    "pooled_out_of_fold_ipcw_brier_24_cox": 0.19056244051435398,
+    "pooled_out_of_fold_ipcw_brier_24_km_null": 0.25157690415610556,
+    "cox_minus_null": -0.06101446364175159,
+    "interpretation": "Descriptive result under one prespecified invented generator; negative contrast favors Cox for this software assessment only."
+  },
+  "fold_gates": [
+    {"fold": 1, "train_people": 120, "test_people": 60, "train_events": 68, "test_events": 29, "test_events_by_24_months": 24, "early_censoring": 13, "Ghat_24": 0.6555957057594944},
+    {"fold": 2, "train_people": 120, "test_people": 60, "train_events": 62, "test_events": 35, "test_events_by_24_months": 31, "early_censoring": 10, "Ghat_24": 0.6495674103015938},
+    {"fold": 3, "train_people": 120, "test_people": 60, "train_events": 64, "test_events": 33, "test_events_by_24_months": 25, "early_censoring": 14, "Ghat_24": 0.6727512965053957}
+  ],
+  "replay": {
+    "runs": 2,
+    "same_sha256": ["synthetic_input_csv", "person_allocation_json", "out_of_fold_predictions_csv", "assessment_summary_json"],
+    "verified": true
+  },
+  "independent_numerical_audit": {
+    "verifier": "04_machine_learning/validation/validate_g4_survival_output.py",
+    "method": "Python standard-library Kaplan-Meier implementation independently recomputed training-fold reverse-KM Ghat(24), Ghat(t-), null survival probabilities, each held-out Brier contribution and pooled contrasts.",
+    "maximum_absolute_person_contribution_difference": 3.9968028886505635e-15,
+    "run_and_replay_passed": true
+  },
+  "independent_code_review": {
+    "reviewer": "independent patch review agent",
+    "scope": "Static comparison of generator, allocation, train-only fits, IPCW, feasibility, calibration and output boundaries against frozen protocol.",
+    "result": "No concrete defect found; this was not an independent scientific peer review or model execution."
+  },
+  "validation_commands": [
+    "Rscript --vanilla 04_machine_learning/tests/test_g4_survival.R",
+    "python3 -m unittest scripts.tests.test_g4_survival_output -v",
+    "python3 04_machine_learning/validation/validate_g4_survival_output.py <external-run-directory>",
+    "Rscript --vanilla 04_machine_learning/validation/run_g4_survival.R <new-external-directory>"
+  ],
+  "limitations": [
+    "One deterministic synthetic cohort generated under a correctly specified exponential proportional-hazards mechanism; no robustness, real-cohort, clinical, treatment, subgroup, calibration-validation or external-validity claim.",
+    "No inferential p-value threshold, uncertainty interval, full-procedure bootstrap or external validation was authorized by protocol v1.",
+    "Cox proportional-hazards diagnostics are descriptive and training-fold-only; the implementation records their tables and warnings without refitting or selecting a model.",
+    "Local replay used the same R 4.4.3/survival 3.8.6 environment; hosted CI and independent biostatistical/editorial peer review remain pending.",
+    "All row-level synthetic inputs, allocations and predictions remain outside Git under /private/tmp; they are not CI artifacts."
+  ],
+  "clinical_use_authorized": false,
+  "disclaimer": "SYNTHETIC RESEARCH AND EDUCATIONAL USE ONLY — NOT FOR CLINICAL USE"
+}

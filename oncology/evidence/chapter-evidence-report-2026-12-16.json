@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "scope": "manifest-declared nonplanned chapters; citation mapping and exercise artifact inventory only",
+  "limitations": [
+    "Section-level citation mapping does not establish claim-level support, source correctness, scientific review, or evidence quality.",
+    "Exercise-heading matches are candidates only; prose is not assumed to be an executable exercise.",
+    "Only manifest-declared lab and test paths are counted as executable artifacts.",
+    "The report does not change chapter status or authorize clinical use."
+  ],
+  "summary": {
+    "chapters_in_scope": 7,
+    "chapters_with_manuscripts": 7,
+    "chapters_with_all_h2_h3_mapped": 7,
+    "chapters_with_manifested_labs": 3,
+    "chapters_with_manifested_tests": 3,
+    "chapters_with_validation_records": 2
+  },
+  "chapters": [
+    {
+      "id": "CO-01",
+      "status": "draft",
+      "chapter_path": "oncology/chapters/CO-01-cancer-biology.md",
+      "chapter_exists": true,
+      "h2_h3_sections": 14,
+      "duplicate_headings": [],
+      "citation_mapped_sections": 14,
+      "unmapped_sections": [],
+      "stale_citation_mappings": [],
+      "exercise_heading_candidates": [
+        "Small quantitative exercise"
+      ],
+      "manifested_lab_paths": [],
+      "existing_lab_paths": [],
+      "invalid_manifested_lab_paths": [],
+      "manifested_test_paths": [],
+      "existing_test_paths": [],
+      "invalid_manifested_test_paths": [],
+      "validation_record": null,
+      "validation_record_exists": false,
+      "execution_status": "not_recorded",
+      "evidence_status": "section-linked-unreviewed"
+    },
+    {
+      "id": "CO-02",
+      "status": "draft",
+      "chapter_path": "oncology/chapters/CO-02-clinical-oncology-data.md",
+      "chapter_exists": true,
+      "h2_h3_sections": 13,
+      "duplicate_headings": [],
+      "citation_mapped_sections": 13,
+      "unmapped_sections": [],
+      "stale_citation_mappings": [],
+      "exercise_heading_candidates": [
+        "7. Worked example: a teaching extract with related records",
+        "9. Competency exercises and answer checks"
+      ],
+      "manifested_lab_paths": [],
+      "existing_lab_paths": [],
+      "invalid_manifested_lab_paths": [],
+      "manifested_test_paths": [],
+      "existing_test_paths": [],
+      "invalid_manifested_test_paths": [],
+      "validation_record": null,
+      "validation_record_exists": false,
+      "execution_status": "not_recorded",
+      "evidence_status": "section-linked-unreviewed"
+    },
+    {
+      "id": "CO-03",
+      "status": "draft",
+      "chapter_path": "oncology/chapters/CO-03-molecular-foundations.md",
+      "chapter_exists": true,
+      "h2_h3_sections": 13,
+      "duplicate_headings": [],
+      "citation_mapped_sections": 13,
+      "unmapped_sections": [],
+      "stale_citation_mappings": [],
+      "exercise_heading_candidates": [
+        "Executable base-R thought experiment",
+        "9. Research exercises with answer guidance"
+      ],
+      "manifested_lab_paths": [],
+      "existing_lab_paths": [],
+      "invalid_manifested_lab_paths": [],
+      "manifested_test_paths": [],
+      "existing_test_paths": [],
+      "invalid_manifested_test_paths": [],
+      "validation_record": null,
+      "validation_record_exists": false,
+      "execution_status": "not_recorded",
+      "evidence_status": "section-linked-unreviewed"
+    },
+    {
+      "id": "CO-04",
+      "status": "draft",
+      "chapter_path": "oncology/chapters/CO-04-data-literacy.md",
+      "chapter_exists": true,
+      "h2_h3_sections": 14,
+      "duplicate_headings": [],
+      "citation_mapped_sections": 14,
+      "unmapped_sections": [],
+      "stale_citation_mappings": [],
+      "exercise_heading_candidates": [
+        "10. Mastery exercises and answer guide"
+      ],
+      "manifested_lab_paths": [],
+      "existing_lab_paths": [],
+      "invalid_manifested_lab_paths": [],
+      "manifested_test_paths": [],
+      "existing_test_paths": [],
+      "invalid_manifested_test_paths": [],
+      "validation_record": null,
+      "validation_record_exists": false,
+      "execution_status": "not_recorded",
+      "evidence_status": "section-linked-unreviewed"
+    },
+    {
+      "id": "CO-05",
+      "status": "draft",
+      "chapter_path": "oncology/chapters/CO-05-essential-mathematics-i.md",
+      "chapter_exists": true,
+      "h2_h3_sections": 16,
+      "duplicate_headings": [],
+      "citation_mapped_sections": 16,
+      "unmapped_sections": [],
+      "stale_citation_mappings": [],
+      "exercise_heading_candidates": [
+        "11. Reproducible exercises in Python and R",
+        "12. Original mastery exercises"
+      ],
+      "manifested_lab_paths": [
+        "oncology/examples/oncology_math.py",
+        "oncology/examples/oncology_math.R"
+      ],
+      "existing_lab_paths": [
+        "oncology/examples/oncology_math.py",
+        "oncology/examples/oncology_math.R"
+      ],
+      "invalid_manifested_lab_paths": [],
+      "manifested_test_paths": [
+        "scripts/test_oncology_math.py"
+      ],
+      "existing_test_paths": [
+        "scripts/test_oncology_math.py"
+      ],
+      "invalid_manifested_test_paths": [],
+      "validation_record": null,
+      "validation_record_exists": false,
+      "execution_status": "checks-authored-awaiting-ci-confirmation",
+      "evidence_status": "section-linked-unreviewed"
+    },
+    {
+      "id": "CO-06",
+      "status": "draft",
+      "chapter_path": "oncology/chapters/CO-06-essential-mathematics-ii.md",
+      "chapter_exists": true,
+      "h2_h3_sections": 18,
+      "duplicate_headings": [],
+      "citation_mapped_sections": 18,
+      "unmapped_sections": [],
+      "stale_citation_mappings": [],
+      "exercise_heading_candidates": [],
+      "manifested_lab_paths": [
+        "oncology/examples/oncology_calculus.py",
+        "oncology/examples/oncology_calculus.R"
+      ],
+      "existing_lab_paths": [
+        "oncology/examples/oncology_calculus.py",
+        "oncology/examples/oncology_calculus.R"
+      ],
+      "invalid_manifested_lab_paths": [],
+      "manifested_test_paths": [
+        "scripts/test_oncology_calculus.py"
+      ],
+      "existing_test_paths": [
+        "scripts/test_oncology_calculus.py"
+      ],
+      "invalid_manifested_test_paths": [],
+      "validation_record": "oncology/evidence/CO-06-VALIDATION-2026-10-27.md",
+      "validation_record_exists": true,
+      "execution_status": "python-hash-matched-local-replay-5-tests-passed-r-and-ci-unverified",
+      "evidence_status": "section-linked-unreviewed"
+    },
+    {
+      "id": "CO-07",
+      "status": "draft",
+      "chapter_path": "oncology/chapters/CO-07-randomness-and-probability.md",
+      "chapter_exists": true,
+      "h2_h3_sections": 13,
+      "duplicate_headings": [],
+      "citation_mapped_sections": 13,
+      "unmapped_sections": [],
+      "stale_citation_mappings": [],
+      "exercise_heading_candidates": [],
+      "manifested_lab_paths": [
+        "oncology/examples/oncology_probability.py",
+        "oncology/examples/oncology_probability.R"
+      ],
+      "existing_lab_paths": [
+        "oncology/examples/oncology_probability.py",
+        "oncology/examples/oncology_probability.R"
+      ],
+      "invalid_manifested_lab_paths": [],
+      "manifested_test_paths": [
+        "scripts/test_oncology_probability.py"
+      ],
+      "existing_test_paths": [
+        "scripts/test_oncology_probability.py"
+      ],
+      "invalid_manifested_test_paths": [],
+      "validation_record": "oncology/evidence/CO-07-VALIDATION-2026-12-16.md",
+      "validation_record_exists": true,
+      "execution_status": "local-python-and-r-checks-passed;rendered-and-visually-inspected;ci-independent-review-pending",
+      "evidence_status": "section-linked-unreviewed"
+    }
+  ]
+}

@@ -111,11 +111,17 @@
     {
       "id": "G4-01",
       "priority": "P1",
-      "state": "planned",
+      "state": "in_progress",
       "depends_on": [],
       "summary": "Synthetic survival validation against frozen protocol",
       "acceptance_source": "docs/agent-tasking.md",
-      "evidence": []
+      "evidence": [
+        "04_machine_learning/validation/run_g4_survival.R",
+        "04_machine_learning/validation/validate_g4_survival_output.py",
+        "04_machine_learning/tests/test_g4_survival.R",
+        "scripts/tests/test_g4_survival_output.py",
+        "04_machine_learning/evidence/g4-validation-2026-12-16.json"
+      ]
     },
     {
       "id": "G5-01",
@@ -140,11 +146,15 @@
     {
       "id": "QA-01",
       "priority": "P1",
-      "state": "ready",
+      "state": "in_progress",
       "depends_on": [],
       "summary": "Chapter citation and numerical regressions",
       "acceptance_source": "docs/agent-tasking.md",
-      "evidence": []
+      "evidence": [
+        "oncology/evidence/chapter-evidence-report-2026-12-16.json",
+        "scripts/report_chapter_evidence.py",
+        "scripts/tests/test_report_chapter_evidence.py"
+      ]
     },
     {
       "id": "REL-01",

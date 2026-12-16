@@ -295,41 +295,58 @@
       "id": "OS-PROB",
       "title": "OpenStax: Probability Theory and Bayes' Theorem",
       "url": "https://openstax.org/books/principles-data-science/pages/3-4-probability-theory",
+      "authors": "Shaun V. Ault, Soohyun Nam Liao, Larry Musolino",
+      "publication_date": "2025-01-24",
+      "container": "Principles of Data Science, section 3.4, OpenStax",
       "kind": "open-textbook",
       "supports": "Probability foundations, conditional probability, Bayes theorem and computational interpretation",
-      "verification": "Source URL and topical relevance inspected 2026-10-27; chapter-level scientific review pending"
+      "verification": "Official page title, authors, publication date, Bayes formula and cancer-screening example checked 2026-12-16; no source wording reproduced; chapter-level scientific review pending"
     },
     {
       "id": "OS-PROB-RULES",
       "title": "OpenStax: Two Basic Rules of Probability",
       "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability",
+      "authors": "Barbara Illowsky, Susan Dean",
+      "publication_date": "2023-12-13",
+      "container": "Introductory Statistics 2e, section 3.3, OpenStax",
       "kind": "open-textbook",
       "supports": "Addition and multiplication rules, independence and mutually exclusive events",
-      "verification": "Source URL and topical relevance inspected 2026-10-27; chapter-level scientific review pending"
+      "verification": "Official page title, authors, publication date and event-rule definitions checked 2026-12-16; no source wording reproduced; chapter-level scientific review pending"
     },
     {
       "id": "OS-PROB-TERMS",
       "title": "OpenStax: Introductory Statistics Probability Terminology",
       "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-key-terms",
+      "authors": "Barbara Illowsky, Susan Dean",
+      "publication_date": "2023-12-13",
+      "container": "Introductory Statistics 2e, chapter 3 key terms, OpenStax",
       "kind": "open-textbook",
       "supports": "Sample spaces, events, complements, conditional probability and independence",
-      "verification": "Source URL and topical relevance inspected 2026-10-27; chapter-level scientific review pending"
+      "verification": "Official page title, authors, publication date and probability definitions checked 2026-12-16; no source wording reproduced; chapter-level scientific review pending"
     },
     {
       "id": "CDC-SCREEN",
-      "title": "CDC: Screening Test Measures and Predictive Values",
+      "title": "CDC-EIS: HIV Antibody Screening Case Study 871-703 (2003 guide)",
+      "work_title": "Screening for Antibody to the Human Immunodeficiency Virus: Student's Guide",
       "url": "https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf",
+      "authors": "Lyle Peterson, Guthrie Birkhead, Richard Dicker (case study developers)",
+      "publication_date": "1987 (case developed); 2003 (CDC-EIS student guide copy)",
+      "container": "CDC-EIS Case Studies in Applied Epidemiology, 871-703",
       "kind": "public-health-training-guide",
       "supports": "Two-by-two screening tables, Bayes predictive-value equations, base-rate examples and explicit sequential-test independence assumptions",
-      "verification": "Official CDC training PDF inspected December 2026; HIV exercise is used only for general arithmetic and does not establish cancer-test performance"
+      "verification": "Cover, case-development attribution, 2003 guide label, predictive-value definitions and explicit conditional-independence prompt checked 2026-12-16; HIV exercise is used only for general arithmetic and does not establish cancer-test performance"
     },
     {
       "id": "FDA-DIAG",
-      "title": "FDA: Statistical Guidance for Diagnostic Tests",
+      "title": "FDA: Statistical Guidance on Reporting Diagnostic Test Results (2007)",
+      "work_title": "Statistical Guidance on Reporting Results from Studies Evaluating Diagnostic Tests",
       "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda",
+      "authors": "U.S. Food and Drug Administration, Center for Devices and Radiological Health",
+      "publication_date": "2007-03-13",
+      "container": "Statistical Guidance on Reporting Results from Studies Evaluating Diagnostic Tests; final, nonbinding guidance",
       "kind": "regulatory-guidance",
       "supports": "Diagnostic test study design, sensitivity/specificity, intended-use population and reference standard",
-      "verification": "Official FDA guidance page inspected December 2026; claim-specific independent review pending"
+      "verification": "Official page confirms exact title, issuing office, issue date, nonbinding status, intended-use population and reference-standard recommendations; checked 2026-12-16; claim-specific independent review pending"
     },
     {
       "id": "NCI-SCREEN-HCP",

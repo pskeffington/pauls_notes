@@ -111,12 +111,12 @@ The following records support foundational probability and diagnostic-method exp
 
 | Reference ID | Direct linked source | Relevance |
 | --- | --- | --- |
-| `OS-PROB` | [OpenStax: Probability Theory and Bayes' Theorem](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory) | Probability foundations, conditional probability, Bayes theorem and computational interpretation |
-| `OS-PROB-RULES` | [OpenStax: Two Basic Rules of Probability](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability) | Addition and multiplication rules, independence and mutually exclusive events |
-| `OS-PROB-TERMS` | [OpenStax: Introductory Statistics Probability Terminology](https://openstax.org/books/introductory-statistics-2e/pages/3-key-terms) | Sample spaces, events, complements, conditional probability and independence |
+| `OS-PROB` | [OpenStax: Probability Theory and Bayes' Theorem](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory) | Ault, Liao & Musolino (2025), *Principles of Data Science*, §3.4: probability foundations, conditional probability and Bayes theorem |
+| `OS-PROB-RULES` | [OpenStax: Two Basic Rules of Probability](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability) | Illowsky & Dean (2023), *Introductory Statistics 2e*, §3.3: addition/multiplication rules, independence and mutually exclusive events |
+| `OS-PROB-TERMS` | [OpenStax: Introductory Statistics Probability Terminology](https://openstax.org/books/introductory-statistics-2e/pages/3-key-terms) | Illowsky & Dean (2023), *Introductory Statistics 2e*, ch. 3: sample spaces, events, complements, conditional probability and independence |
 
-| `CDC-SCREEN` | [CDC: Screening Test Measures and Predictive Values](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf) | Two-by-two table, Bayes predictive values, base-rate example and conditional-independence assumption in an HIV training exercise; not cancer evidence |
-| `FDA-DIAG` | [FDA: Statistical Guidance for Diagnostic Tests](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda) | Diagnostic study design, intended-use population, reference standard, sensitivity and specificity |
+| `CDC-SCREEN` | [CDC-EIS: HIV Antibody Screening Case Study 871-703 (2003 guide)](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf) | Developed by Lyle Peterson, Guthrie Birkhead and Richard Dicker (1987); CDC-EIS student guide copy labeled 2003. Two-by-two tables, predictive values and explicit conditional-independence assumption in a historical HIV exercise; arithmetic instruction only, not current HIV guidance or cancer evidence |
+| `FDA-DIAG` | [FDA: Statistical Guidance on Reporting Diagnostic Test Results (2007)](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda) | FDA CDRH final, nonbinding guidance issued March 13, 2007, on intended-use population, reference standards, sensitivity and specificity |
 
 ## Cancer screening and diagnostic evidence
 
