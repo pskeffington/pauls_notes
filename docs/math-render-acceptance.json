@@ -13,21 +13,13 @@
   "github_browser_capture": {
     "required": "Render each public GitHub blob page at the pinned branch revision, verify one GitHub math-renderer element per manifest expression, capture scrolling page segments, and inspect screenshots.",
     "status": "passed",
-    "capture_commit": "1451eb26a63c5ad210548ccdceb89b892a34100b",
-    "workflow_run_id": 49924002440,
-    "artifact_id": 17056344328,
+    "capture_commit": "38f10ff6d6f1ddfabebdd0533d3b68ce5a2246f0",
+    "workflow_run_id": 49931922887,
+    "artifact_id": 17059678123,
     "pages_visually_reviewed": 9,
-    "expressions_verified": 317,
-    "segments_captured": 77,
-    "visual_review": "Historical capture at 1451eb2 passed. Five current source pages have since been edited; fresh hosted capture at the current source revision is pending visual review.",
-    "current_source_status": "pending",
-    "current_source_pending_pages": [
-      "03_learning/bio_stats/BREAST_CANCER_STATISTICS_FOUNDATIONS.md",
-      "03_learning/bio_stats/CANCER_STUDY_DESIGN.md",
-      "oncology/chapters/CO-05-essential-mathematics-i.md",
-      "oncology/chapters/CO-06-essential-mathematics-ii.md",
-      "oncology/chapters/CO-07-randomness-and-probability.md"
-    ]
+    "expressions_verified": 391,
+    "segments_captured": 78,
+    "visual_review": "All nine current-source GitHub blob pages and 78 scrolling screenshot segments were inspected; all 391 manifested expressions render visibly, including the corrected percentage prose, separated PPV and NPV displays, CO-06 matrices and derivatives. No clipping or renderer fallback observed."
   },
   "math_documents": [
     {

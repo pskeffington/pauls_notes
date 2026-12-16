@@ -22,9 +22,10 @@ The 5% prevalence comparison yields TP 450 and FP 475 per 10,000, with PPV 48.65
 
 - Source inspection and `scripts/test_oncology_math.py` passed; the regression suite now reports 9 tests. The full scan found no ASCII control characters and accepted GitHub `$...$` / `$$...$$` delimiters and balanced math braces.
 - Pandoc parsed 77 mathematical nodes in CO-07. The standalone HTML used the local math renderer. The generated HTML is a local GFM-compatible rendering check, not a browser inspection of GitHub's production renderer.
+- GitHub production-renderer review: current source commit `38f10ff6d6f1ddfabebdd0533d3b68ce5a2246f0`, workflow run [49931922887](https://github.com/pskeffington/pauls_notes/actions/runs/49931922887), artifact `17059678123`. All five CO-07 screenshot segments were inspected within the nine-page, 391-expression capture; the PPV and NPV displays and adjacent prose percentages render visibly without clipping or fallback.
 - XeLaTeX generated a six-page letter-size PDF. All six pages were visually inspected; displayed and inline equations, the expected-count table, percentages, likelihood ratios and posterior-odds calculation were legible without math clipping.
 - Rendered files were created outside the repository under `/private/tmp/pauls-notes-render-current/co07/`; no generated PDF or page image is a source deliverable.
-- Hosted GitHub math-render capture [run 49924002440](https://github.com/pskeffington/pauls_notes/actions/runs/49924002440) passed on `1451eb2`, with 317/317 expected math-renderer wrappers across nine source pages and 77 screenshot segments. Review of all segments found formatting corrections for CO-05, CO-06 and CO-07; a fresh capture after those changes is pending. The checked source and capture commits are explicitly recorded in `docs/math-render-acceptance.json`.
+- Historical hosted capture [run 49924002440](https://github.com/pskeffington/pauls_notes/actions/runs/49924002440) passed on `1451eb2`, with 317/317 expected math-renderer wrappers across nine source pages and 77 screenshot segments. Review of all segments found formatting corrections for CO-05, CO-06 and CO-07. The superseding current-source capture and its visual acceptance are recorded above and in `docs/math-render-acceptance.json`.
 
 ## Scientific and review boundary
 
