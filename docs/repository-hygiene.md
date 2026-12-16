@@ -20,6 +20,8 @@ A fresh read-only GitHub branch/PR/settings inventory and Git ancestry compariso
 
 The refreshed comparison confirms disposition counts: `active_pr_hold: 3`, `default_hold: 1`, `frozen_protocol_hold: 1`, `legacy_work_hold: 2`, and `unresolved_hold: 2`. PRs #42, #44 and #45 are open drafts. GitHub reports `main` unprotected and zero repository rulesets. The branch heads for closed unresolved PRs #7 and #19 remain available and are retained. Ancestry comparison confirms `work/biomedical-learning` is contained in current `main`, while `work/learning-check-coverage` has five branch-only commits. No remote branch was deleted, merged, or rewritten. Existing limited branch-qualified link review was not repeated, so external bookmarks, comments, forks, and other repositories remain outside this refresh; branch-only commit counts do not establish that changes are safe to discard.
 
+**Follow-on head update (2026-12-16):** The math-render consolidation branch advanced to `3431fbb9936d347a48ae0bc444a73470d6a521b6` under draft PR #45. This records only that branch's current head; it does not refresh the other eight branch refs or repeat the branch-qualified-link review above. No branch was merged, deleted or rewritten.
+
 The modernization branch is pushed and tracked by draft PR #45, not merged into `main`. Keep it in draft while the documented math-render, security and scientific review gates remain open. Do not merge draft PRs #42/#44 or closed, unresolved historical work as part of general cleanup.
 
 ## Initial branch audit — 2026-11-09 15:55 UTC
