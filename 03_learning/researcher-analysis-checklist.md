@@ -194,10 +194,10 @@ Consider a hypothetical study in which each patient contributes one tumor specim
 
 For patient i, subtract the normal-tissue value from the tumor value:
 
-\[
+$$
 D_i=Y_{i,\mathrm{tumor}}-Y_{i,\mathrm{normal}},\qquad
 \Delta=E(D_i).
-\]
+$$
 
 Here D_i is one patient's difference, and Delta is the population mean difference being estimated. When patients are independent and the differences support the intended inference, a paired t-test is a candidate analysis. The report gives the number of complete pairs, the mean difference, and its confidence interval. A positive difference means a higher average value in tumor tissue on the specified scale. It does not establish a treatment benefit. [5](#ref-5)
 
@@ -207,12 +207,12 @@ If the input instead consists of raw RNA-seq counts for thousands of genes, the 
 
 Suppose that 80 independent participants are assessed for a binary response at a common endpoint. Under a specified model in which every participant has response probability 0.35, the number of responses X follows a binomial distribution. The probability of observing at least 36 responses is given by the binomial upper tail. [21](#ref-21)
 
-\[
+$$
 X\sim\operatorname{Binomial}(80,0.35),\qquad
 P(X\ge36)=\sum_{x=36}^{80}\binom{80}{x}(0.35)^x(0.65)^{80-x}.
-\]
+$$
 
-The corresponding R expression is `pbinom(35, size = 80, prob = 0.35, lower.tail = FALSE)`. The argument 35 is required because the upper-tail convention calculates P(X > 35), which equals P(X ≥ 36) for an integer-valued variable. This is a documented reference expression; no numerical execution is claimed in this chapter. [21](#ref-21)
+The corresponding R expression is `pbinom(35, size = 80, prob = 0.35, lower.tail = FALSE)`. The argument 35 is required because the upper-tail convention calculates $P(X > 35)$, which equals $P(X \geq 36)$ for an integer-valued variable. This is a documented reference expression; no numerical execution is claimed in this chapter. [21](#ref-21)
 
 This calculation answers a probability question under a stipulated model. Under a prespecified one-sided test of the simple null p = 0.35 against p > 0.35, the same upper tail supplies the p-value. [21](#ref-21) Estimation of the response probability is a separate task requiring an estimate and interval. If the reference probability was estimated from another sample, its uncertainty also requires consideration. Incomplete follow-up, dependence, or unequal response probabilities can invalidate the simple binomial specification. An observed response count in a single treatment group does not by itself establish efficacy against an unobserved control. [2](#ref-2)
 
@@ -253,11 +253,11 @@ The clinical idea is to separate an immediate change in the visit rate from a ch
 
 For a sufficiently informative single-jurisdiction monthly series, let Y_t denote crash-related ED encounters, E_t a positive exposure denominator, and t elapsed months. Let I_t equal one from the prespecified implementation month onward and zero beforehand; let S_t equal zero before implementation and count months since implementation, beginning at zero in the first intervention month. A candidate segmented count-model mean specification is
 
-\[
+$$
 \log(\mu_t)=\log(E_t)+\beta_0+\beta_1t+\beta_2I_t
 +\beta_3S_t+f_{\mathrm{season}}(t)+\boldsymbol{\gamma}^{\mathsf T}\mathbf Z_t,
 \qquad \mu_t=E(Y_t).
-\]
+$$
 
 The exposure offset represents the chosen denominator. The three main terms answer distinct questions:
 

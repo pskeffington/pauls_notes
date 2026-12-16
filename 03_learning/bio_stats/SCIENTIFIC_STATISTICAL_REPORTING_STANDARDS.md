@@ -1,6 +1,6 @@
 # Scientific statistical reporting standards: methods, results, tables, and figures
 
-**Scope.** Applied biomedical and breast-cancer research, including coursework, reproducible reports, and manuscript drafts. This is the central *reporting* companion to the [method-selection matrix](BIOMEDICAL_DECISION_MATRIX_V2.md), not a replacement for statistical design or the [R Markdown rendering acceptance guide](../../02_biomedical_coding/RMARKDOWN_PDF_PRESENTATION_ACCEPTANCE.md). Published standards describe required transparency; local rules below specify consistent presentation. **No example values are actual patient findings.** Rosner, *Fundamentals of Biostatistics*, provides the conceptual statistics sequence; verify edition-specific chapter/page references before citing pages.
+**Scope.** Applied biomedical and breast-cancer research, including coursework, reproducible reports, and manuscript drafts. This is the central *reporting* companion to the [method-selection matrix](BIOMEDICAL_DECISION_MATRIX_V2.md), not a replacement for statistical design or the [R Markdown rendering acceptance guide](../../02_biomedical_coding/RMARKDOWN_PDF_PRESENTATION_ACCEPTANCE.md). Published standards describe required transparency; local rules below specify consistent presentation. **No example values are actual patient findings.** Verify edition-specific chapter/page references against the source bibliography before citing pages.
 
 ## 1 | What every quantitative result must communicate
 
@@ -83,13 +83,13 @@ These numbers are notation demonstrations and **not estimates from any actual cl
 Use inline math for symbolic definitions, display math for longer estimators and line breaks. For example:
 
 ```latex
-The primary estimand was the mean difference, \(\Delta=\mu_A-\mu_B\).
+The primary estimand was the mean difference, $\Delta=\mu_A-\mu_B$.
 
-\[
+$$
 \widehat{\Delta} = \bar{x}_A-\bar{x}_B,\qquad
 \mathrm{CI}_{95\%} =
 \widehat{\Delta}\pm t_{0.975,\nu}\operatorname{SE}(\widehat{\Delta}).
-\]
+$$
 ```
 
 For a quantitative Results sentence computed from R, keep the *calculation* in R and the math/typographic wrapper in R Markdown. For example, `r sprintf("%.2f", estimate)` inserts an estimate inside `$\\widehat{\\Delta} = ...$`; it does not alter the estimator. If converting an R text reporter to TeX, escape literal percent signs and model variable labels appropriately; test HTML and PDF separately. Preserve the established searchable section boundaries in R source.
@@ -148,7 +148,7 @@ Each row identifies a *minimum results payload*, not a claim that each test requ
 
 | Report type | Required structure | Governing reporting framework |
 | --- | --- | --- |
-| Coursework R Markdown | Question/hypothesis; study design; variable dictionary; preparation; descriptive table; diagnostics; test and CI; 1–2 sentence interpretation; references; reproducible code | Rosner methods + explicit rubric + this house guide; no assumption that a journal checklist supersedes coursework rubric |
+| Coursework R Markdown | Question/hypothesis; study design; variable dictionary; preparation; descriptive table; diagnostics; test and CI; 1–2 sentence interpretation; references; reproducible code | methods cited in the bibliography + explicit rubric + this house guide; no assumption that a journal checklist supersedes coursework rubric |
 | Randomized trial | Structured abstract; registration/protocol; participant flow; assignment; arm baseline table; estimands/outcomes; effect and CI; harms; missingness; analyses | **CONSORT 2025**, plus relevant extension |
 | Observational cohort, case-control, cross-sectional | Eligibility and flow; design/sampling; confounders; missingness; descriptive estimates; adjusted effects/CI; sensitivity | **STROBE**; RECORD when routinely collected data |
 | Diagnostic accuracy | Intended use, target condition, reference standard, test threshold, participant flow, indeterminates, TP/FP/FN/TN; accuracy with CI | **STARD 2015** and relevant extensions |

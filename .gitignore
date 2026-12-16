@@ -24,3 +24,23 @@ Rplots.pdf
 
 # Rust build artifacts
 04_machine_learning/rust/target/
+
+# Local credentials and private-key material. A force-added file can bypass
+# ignore rules, so repository and history secret scans remain necessary.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+*.jks
+*.keystore
+*.jceks
+*.asc
+*.gpg
+*.private
+id_rsa
+id_ecdsa
+id_ed25519

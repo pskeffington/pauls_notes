@@ -302,7 +302,7 @@
     {
       "id": "OS-PROB-RULES",
       "title": "OpenStax: Two Basic Rules of Probability",
-      "url": "https://openstax.org/books/introductory-statistics/pages/3-3-two-basic-rules-of-probability",
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability",
       "kind": "open-textbook",
       "supports": "Addition and multiplication rules, independence and mutually exclusive events",
       "verification": "Source URL and topical relevance inspected 2026-10-27; chapter-level scientific review pending"
@@ -314,6 +314,22 @@
       "kind": "open-textbook",
       "supports": "Sample spaces, events, complements, conditional probability and independence",
       "verification": "Source URL and topical relevance inspected 2026-10-27; chapter-level scientific review pending"
+    },
+    {
+      "id": "CDC-SCREEN",
+      "title": "CDC: Screening Test Measures and Predictive Values",
+      "url": "https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf",
+      "kind": "public-health-training-guide",
+      "supports": "Two-by-two screening tables, Bayes predictive-value equations, base-rate examples and explicit sequential-test independence assumptions",
+      "verification": "Official CDC training PDF inspected December 2026; HIV exercise is used only for general arithmetic and does not establish cancer-test performance"
+    },
+    {
+      "id": "FDA-DIAG",
+      "title": "FDA: Statistical Guidance for Diagnostic Tests",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda",
+      "kind": "regulatory-guidance",
+      "supports": "Diagnostic test study design, sensitivity/specificity, intended-use population and reference standard",
+      "verification": "Official FDA guidance page inspected December 2026; claim-specific independent review pending"
     },
     {
       "id": "NCI-SCREEN-HCP",

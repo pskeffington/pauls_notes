@@ -32,7 +32,7 @@ Record the source revision, output file checksum, execution environment, and exp
 
 Write a notation key before hypothesis blocks, defining population parameters, observed statistics, indices, outcomes, time points, and contrast directions. Each inferential question should distinguish a null hypothesis, an alternative hypothesis, the estimand, two-sided versus directional testing, and the multiplicity family. Do not invent a null test for a descriptive research question.
 
-- Put long definitions and multiple hypotheses into `\[ ... \]` display blocks instead of crowding inline prose.
+- Put long definitions and multiple hypotheses into `$$ ... $$` display blocks instead of crowding inline prose.
 - Use `\begin{aligned} ... \end{aligned}` to align operators; use line breaks and modest row spacing (for example, `\\[4pt]`) when legibility improves.
 - Break broad formulas into separate lines for the estimator, standard error, test statistic, degrees of freedom, and confidence interval.
 - Use `\frac{...}{...}` for important ratios and `\left(...\right)` for grouped terms where needed. Avoid unnecessarily wide, single-line expressions.

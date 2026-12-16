@@ -21,6 +21,34 @@ class TestBiomedicalMatrix(unittest.TestCase):
         self.assertEqual(result["gates"], 25)
         self.assertGreater(result["reviewed_gate_links"], 100)
 
+    def test_empty_chapters_only_for_extension_or_design_gate(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="biostat-matrix-") as tmp:
+            temp = Path(tmp)
+            base = temp / "03_learning/bio_stats"
+            base.mkdir(parents=True)
+            for name in (
+                "biomedical_decision_matrix.csv",
+                "biomedical_gate_dictionary.csv",
+                "biostat_method_registry.csv",
+            ):
+                shutil.copyfile(ROOT / "03_learning/bio_stats" / name, base / name)
+            selector = temp / "06_RESOURCES/R/biomedical_test_selector.R"
+            selector.parent.mkdir(parents=True)
+            shutil.copyfile(ROOT / "06_RESOURCES/R/biomedical_test_selector.R", selector)
+            registry = base / "biostat_method_registry.csv"
+            with registry.open(newline="", encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+            for row in rows:
+                if row["coverage"] == "textbook":
+                    row["biostat_chapters"] = ""
+                    break
+            with registry.open("w", newline="", encoding="utf-8") as f:
+                writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows)
+            with self.assertRaisesRegex(MatrixValidationError, "Missing/empty values"):
+                validate_matrix(temp)
+
     def mutate_matrix(self, mutate) -> None:
         with tempfile.TemporaryDirectory(prefix="biostat-matrix-") as tmp:
             temp = Path(tmp)

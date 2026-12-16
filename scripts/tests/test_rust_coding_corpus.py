@@ -101,6 +101,8 @@ class RustCodingCorpusTests(unittest.TestCase):
             manifest = dest / "Cargo.toml"
             manifest.write_text(manifest.read_text().replace('edition = "2021"', 'edition = "2024"'))
             self.assertTrue(any("edition" in s for s in check.inspect_rust_baseline(root)))
+            manifest.write_text(manifest.read_text().replace('version = "=1.0.157"', 'version = "=1.0.154"'))
+            self.assertTrue(any("serde_json" in s for s in check.inspect_rust_baseline(root)))
 
 
 if __name__ == "__main__":

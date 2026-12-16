@@ -2,6 +2,7 @@
 import importlib.util
 import math
 from pathlib import Path
+import re
 import unittest
 
 SOURCE = Path(__file__).resolve().parents[1] / "oncology/examples/oncology_math.py"
@@ -10,7 +11,117 @@ lab = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(lab)
 
 
+def _strip_inline_code(text):
+    """Blank CommonMark code spans while preserving source offsets/newlines."""
+    tick = chr(96)
+    result = []
+    i = 0
+    while i < len(text):
+        if text[i] != tick:
+            result.append(text[i])
+            i += 1
+            continue
+        end = i
+        while end < len(text) and text[end] == tick:
+            end += 1
+        width = end - i
+        search = end
+        while True:
+            close = text.find(tick * width, search)
+            if close < 0:
+                result.append(text[i:end])
+                i = end
+                break
+            exact = ((close == 0 or text[close - 1] != tick)
+                     and (close + width == len(text)
+                          or text[close + width] != tick))
+            if exact:
+                result.extend("\n" if char == "\n" else " "
+                              for char in text[i:close + width])
+                i = close + width
+                break
+            search = close + width
+    return "".join(result)
+
+
 class OncologyMathTests(unittest.TestCase):
+    def test_documentation_sources_have_no_ascii_control_characters(self):
+        root = Path(__file__).resolve().parents[1]
+        suffixes = {".md", ".markdown", ".rmd", ".qmd", ".tex"}
+        ignored = {".git", "node_modules", "target", ".venv", "venv"}
+        sources = [
+            path for path in root.rglob("*")
+            if path.is_file() and path.suffix.lower() in suffixes
+            and not ignored.intersection(path.parts)
+        ]
+        self.assertTrue(sources, "documentation source inventory is empty")
+        for path in sources:
+            data = path.read_bytes()
+            controls = [byte for byte in data if byte < 32 and byte not in (9, 10, 13)]
+            self.assertEqual(controls, [], f"ASCII control character in {path.relative_to(root)}")
+
+    def test_markdown_math_uses_github_delimiters_and_balanced_braces(self):
+        root = Path(__file__).resolve().parents[1]
+        suffixes = {".md", ".markdown", ".rmd", ".qmd"}
+        tick = chr(96)
+        sources = [
+            path for path in root.rglob("*")
+            if path.is_file() and path.suffix.lower() in suffixes
+            and not {".git", "node_modules", "target", ".venv", "venv"}.intersection(path.parts)
+        ]
+        for path in sources:
+            lines = path.read_text(encoding="utf-8").splitlines()
+            visible = []
+            fence = None
+            for line in lines:
+                stripped = line.lstrip()
+                marker = tick if stripped.startswith(tick * 3) else "~" if stripped.startswith("~~~") else None
+                if marker:
+                    char = marker
+                    width = len(stripped) - len(stripped.lstrip(char))
+                    if fence is None:
+                        fence = (char, width)
+                    elif char == fence[0] and width >= fence[1]:
+                        fence = None
+                    continue
+                if fence is None:
+                    visible.append(line)
+            body = "\n".join(visible)
+            body = _strip_inline_code(body)
+            rel = path.relative_to(root)
+            for legacy in (r"\[", r"\]", r"\(", r"\)"):
+                self.assertNotIn(legacy, body, f"non-GitHub math delimiter {legacy} in {rel}")
+            markers = list(re.finditer(r"(?<!\\)\$\$", body))
+            self.assertEqual(len(markers) % 2, 0, f"unpaired display-math delimiter in {rel}")
+            display_ranges = []
+            for opening, closing in zip(markers[::2], markers[1::2]):
+                expression = body[opening.end():closing.start()]
+                display_ranges.append((opening.start(), closing.end()))
+                self._assert_balanced_math_braces(expression, rel)
+            remaining = list(body)
+            for start, end in reversed(display_ranges):
+                for index in range(start, end):
+                    if remaining[index] != "\n":
+                        remaining[index] = " "
+            for line_number, line in enumerate("".join(remaining).splitlines(), 1):
+                inline = list(re.finditer(r"(?<!\\)\$(?!\$)", line))
+                self.assertEqual(len(inline) % 2, 0,
+                                 f"unpaired inline-math delimiter in {rel}:{line_number}")
+                for opening, closing in zip(inline[::2], inline[1::2]):
+                    self._assert_balanced_math_braces(
+                        line[opening.end():closing.start()], f"{rel}:{line_number}"
+                    )
+
+    def _assert_balanced_math_braces(self, expression, location):
+        depth = 0
+        for char in expression:
+            if char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+                self.assertGreaterEqual(depth, 0, f"unbalanced math braces in {location}")
+        self.assertEqual(depth, 0, f"unbalanced math braces in {location}")
+
     def test_exact_teaching_expectations(self):
         expected = {
             "population_incidence_per_100k": 30,

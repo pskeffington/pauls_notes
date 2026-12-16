@@ -22,6 +22,10 @@ Start with the [statistical method decision matrix](03_learning/bio_stats/BIOMED
 
 The [Computational Oncology: A Clinician–Scientist's Guide](oncology/README.md) is a developing **ten-part, 60-chapter ebook** with six drafted chapters, a [publication roadmap](oncology/ROADMAP.md), [machine-readable chapter manifest](oncology/book-manifest.json), and [section-linked reference registry](oncology/evidence/source-registry.json). The full manuscript remains in development and has not undergone peer review.
 
+## Historical breast cancer detection
+
+[A narrated history of breast cancer detection](history_of_breast_cancer_detection/README.md) traces selected imaging and screening milestones. Its teaching note distinguishes historical evidence from the hypothetical examples and limits of each study.
+
 ## Start here
 
 Choose the route that matches what you need; no weekly sequence is required. Each topic can be used on its own, and the final column gives optional next steps.
@@ -183,4 +187,4 @@ Use the [study protocol](templates/study-protocol.md) to plan a study, the [data
 
 ---
 
-[All resources](06_RESOURCES/README.md) · [Contributing and validation](CONTRIBUTING.md) · [License](LICENSE)
+[All resources](06_RESOURCES/README.md) · [Contributing and validation](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [License](LICENSE)

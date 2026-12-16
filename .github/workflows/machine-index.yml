@@ -4,6 +4,9 @@ on:
     paths:
       - '**/*.md'
       - '**/*.markdown'
+      - '**/*.Rmd'
+      - '**/*.qmd'
+      - '**/*.tex'
       - 'scripts/build_machine_index.py'
       - 'scripts/enrich_machine_index.py'
       - 'scripts/test_enrich_machine_index.py'
@@ -27,6 +30,9 @@ on:
     paths:
       - '**/*.md'
       - '**/*.markdown'
+      - '**/*.Rmd'
+      - '**/*.qmd'
+      - '**/*.tex'
       - 'oncology/**'
       - 'scripts/**'
       - 'docs/agent-tasks.json'
@@ -82,6 +88,12 @@ jobs:
           python3 -m unittest discover -s scripts -p 'test_oncology_calculus.py' -v
       - name: Verify CO-06 calculus and linear algebra (base R)
         run: Rscript --vanilla oncology/examples/oncology_calculus.R
+      - name: Verify CO-07 probability (Python)
+        run: |
+          python3 oncology/examples/oncology_probability.py
+          python3 -m unittest discover -s scripts -p 'test_oncology_probability.py' -v
+      - name: Verify CO-07 probability (base R)
+        run: Rscript --vanilla oncology/examples/oncology_probability.R
       - name: Generate index
         run: python3 scripts/build_machine_index.py --output /tmp/pauls-notes-index.jsonl
       - name: Enrich and verify retrieval metadata

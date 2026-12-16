@@ -13,5 +13,6 @@
 | [Synthetic volcano plot guide](VOLCANO_PLOT_GUIDE.md) | Reproducible ggplot2 walkthrough, multiline captions, validation and research boundaries |
 | [One-call plots](ONE_CALL_PLOTS.md) | Small plotting examples |
 | [Plot annotations](PLOT_ANNOTATIONS.md) | Captions, counts and statistical labels |
+| [Quantile and Q–Q reporting](QUANTILE_QQ_REPORTING_BEST_PRACTICES.md) | Descriptive quartiles, Q–Q interpretation, type-2 coursework contract and rendered-figure acceptance |
 | [Specialist visualizations](SPECIALIST_VISUALIZATIONS.md) | Paired measurements, calibration, cell-level context and uncertainty |
 

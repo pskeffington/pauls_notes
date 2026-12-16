@@ -422,6 +422,64 @@
           "NIST-OLS"
         ]
       }
+    },
+    {
+      "path": "oncology/chapters/CO-07-randomness-and-probability.md",
+      "citations": {
+        "Why probability belongs in cancer research": [
+          "OS-PROB-RULES",
+          "OS-PROB",
+          "FDA-DIAG"
+        ],
+        "Learning outcomes and prerequisites": [
+          "OS-PROB-TERMS",
+          "OS-PROB"
+        ],
+        "1. Events, complements and probability": [
+          "OS-PROB-TERMS",
+          "OS-PROB"
+        ],
+        "2. Joint, union and independent events": [
+          "OS-PROB-RULES"
+        ],
+        "3. Conditional probability": [
+          "OS-PROB-RULES",
+          "OS-PROB-TERMS"
+        ],
+        "4. Partitions and the law of total probability": [
+          "OS-PROB",
+          "CDC-SCREEN"
+        ],
+        "5. Bayes' theorem updates a conditional probability": [
+          "OS-PROB",
+          "CDC-SCREEN"
+        ],
+        "6. A hypothetical screening table and the base-rate effect": [
+          "FDA-DIAG",
+          "CDC-SCREEN"
+        ],
+        "7. Likelihood ratios and sequential evidence": [
+          "OS-PROB",
+          "CDC-SCREEN",
+          "FDA-DIAG"
+        ],
+        "8. From a model probability to a scientific claim": [
+          "FDA-DIAG",
+          "CDC-SCREEN"
+        ],
+        "9. Reproducible laboratory": [
+          "OS-PROB-RULES",
+          "OS-PROB"
+        ],
+        "10. Original practice problems": [
+          "OS-PROB-RULES",
+          "CDC-SCREEN"
+        ],
+        "11. Worked answers and mastery gate": [
+          "OS-PROB",
+          "FDA-DIAG"
+        ]
+      }
     }
   ]
 }

@@ -105,15 +105,18 @@ This bibliography groups registered external scientific and technical references
 | `NCI-TME` | [Tumor Biology and Microenvironment Research — NCI](https://www.cancer.gov/about-nci/organization/dcb/research-portfolio/tbmr) | Interactions between malignant cells, immune cells, stromal cells and tumor microenvironment |
 
 
-The following records are in the source registry for foundational probability and future textbook cases. Listing them does not establish that a future chapter has been authored or its claims scientifically reviewed.
+The following records support foundational probability and diagnostic-method explanations. Registry inclusion and link checking do not establish that a chapter has been independently scientifically reviewed.
 
 ## Probability and computational foundations
 
 | Reference ID | Direct linked source | Relevance |
 | --- | --- | --- |
 | `OS-PROB` | [OpenStax: Probability Theory and Bayes' Theorem](https://openstax.org/books/principles-data-science/pages/3-4-probability-theory) | Probability foundations, conditional probability, Bayes theorem and computational interpretation |
-| `OS-PROB-RULES` | [OpenStax: Two Basic Rules of Probability](https://openstax.org/books/introductory-statistics/pages/3-3-two-basic-rules-of-probability) | Addition and multiplication rules, independence and mutually exclusive events |
+| `OS-PROB-RULES` | [OpenStax: Two Basic Rules of Probability](https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability) | Addition and multiplication rules, independence and mutually exclusive events |
 | `OS-PROB-TERMS` | [OpenStax: Introductory Statistics Probability Terminology](https://openstax.org/books/introductory-statistics-2e/pages/3-key-terms) | Sample spaces, events, complements, conditional probability and independence |
+
+| `CDC-SCREEN` | [CDC: Screening Test Measures and Predictive Values](https://www.cdc.gov/eis/downloads/xscreening-hiv-student-871-703.pdf) | Two-by-two table, Bayes predictive values, base-rate example and conditional-independence assumption in an HIV training exercise; not cancer evidence |
+| `FDA-DIAG` | [FDA: Statistical Guidance for Diagnostic Tests](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda) | Diagnostic study design, intended-use population, reference standard, sensitivity and specificity |
 
 ## Cancer screening and diagnostic evidence
 

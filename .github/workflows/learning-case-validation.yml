@@ -17,6 +17,7 @@ on:
       - "scripts/check_biostat_8e_alignment.py"
       - "scripts/tests/test_biostat_8e_alignment.py"
       - "scripts/check_methodology_attribution.py"
+      - "scripts/tests/test_methodology_attribution.py"
       - "02_biomedical_coding/**"
       - "oncology/BIOSTAT_BREAST_CANCER_BIOSTATS_ALIGNMENT_ROADMAP.md"
       - "scripts/tests/test_biostatistics_matrix.py"
@@ -58,6 +59,7 @@ on:
       - "docs/NAVIGATION.md"
       - "02_biomedical_coding/METHODOLOGY_SOURCE_REFERENCES.md"
       - "scripts/check_methodology_attribution.py"
+      - "scripts/tests/test_methodology_attribution.py"
       - "scripts/check_notes_docs_hygiene.py"
       - "scripts/tests/test_notes_docs_hygiene.py"
       - ".github/workflows/learning-case-validation.yml"
@@ -80,6 +82,7 @@ jobs:
           python3 scripts/check_biostat_8e_alignment.py
           python3 -m unittest discover -s scripts/tests -p 'test_biostat_8e_alignment.py' -v
           python3 scripts/check_methodology_attribution.py
+          python3 -m unittest discover -s scripts/tests -p 'test_methodology_attribution.py' -v
           python3 scripts/check_notes_docs_hygiene.py
           python3 -m unittest discover -s scripts/tests -p "test_notes_docs_hygiene.py" -v
           python3 scripts/check_navigation_routes.py
@@ -162,6 +165,7 @@ jobs:
           python3 scripts/check_biostat_8e_alignment.py
           python3 -m unittest discover -s scripts/tests -p 'test_biostat_8e_alignment.py' -v
           python3 scripts/check_methodology_attribution.py
+          python3 -m unittest discover -s scripts/tests -p 'test_methodology_attribution.py' -v
           python3 scripts/check_notes_docs_hygiene.py
           python3 -m unittest discover -s scripts/tests -p "test_notes_docs_hygiene.py" -v
           python3 scripts/check_navigation_routes.py

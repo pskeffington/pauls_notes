@@ -36,6 +36,7 @@ Stable route manifest: https://github.com/pskeffington/pauls_notes/blob/main/doc
 - [CO-04 data literacy](https://github.com/pskeffington/pauls_notes/blob/main/oncology/chapters/CO-04-data-literacy.md): draft observation grains and leakage controls
 - [CO-05 mathematics](https://github.com/pskeffington/pauls_notes/blob/main/oncology/chapters/CO-05-essential-mathematics-i.md): ratios, oncology rates, unit conversion, log2 fold change and reproducible numerical examples
 - [CO-06 calculus and matrices](https://github.com/pskeffington/pauls_notes/blob/main/oncology/chapters/CO-06-essential-mathematics-ii.md): derivatives, gene matrices, least squares and gradient descent
+- [CO-07 randomness and probability](https://github.com/pskeffington/pauls_notes/blob/main/oncology/chapters/CO-07-randomness-and-probability.md): conditional probability, Bayes' theorem and hypothetical diagnostic-test arithmetic
 - [CO-06 validation record](https://github.com/pskeffington/pauls_notes/blob/main/oncology/evidence/CO-06-VALIDATION-2026-10-27.md): hash-matched Python replay; R/CI pending
 - [Oncology teaching labs](https://github.com/pskeffington/pauls_notes/blob/main/oncology/examples/README.md): synthetic Python and R exercises
 - [Readable source bibliography](https://github.com/pskeffington/pauls_notes/blob/main/oncology/evidence/SOURCES.md): verified reference links by subject
@@ -65,6 +66,8 @@ Stable route manifest: https://github.com/pskeffington/pauls_notes/blob/main/doc
 - [Biomedical coding](https://github.com/pskeffington/pauls_notes/blob/main/02_biomedical_coding/README.md): research software methods
 - [Genomics resources](https://github.com/pskeffington/pauls_notes/blob/main/06_RESOURCES/Genomics/README.md): gene biology and current worked example
 - [Literature resources](https://github.com/pskeffington/pauls_notes/blob/main/06_RESOURCES/Literature/README.md): evidence and literature review entrypoint
+- [Quantile and Q–Q reporting guidance](https://github.com/pskeffington/pauls_notes/blob/main/06_RESOURCES/QUANTILE_QQ_REPORTING_BEST_PRACTICES.md): quartile conventions, Q–Q plot interpretation, and rendered-figure acceptance
+- [History of breast cancer detection](https://github.com/pskeffington/pauls_notes/blob/main/history_of_breast_cancer_detection/README.md): narrated, source-linked historical teaching storyboard with study-specific limits
 - [Research milestones](https://github.com/pskeffington/pauls_notes/blob/main/docs/roadmap-gates.md): implementation gates and evidence
 - [Machine-readable milestone ledger](https://github.com/pskeffington/pauls_notes/blob/main/docs/milestone-evidence.toml): authoritative structured status; verify current text and evidence
 

@@ -36,7 +36,14 @@ def read_rows(path: Path, expected_columns: tuple[str, ...]) -> list[dict[str, s
     if not rows:
         raise MatrixValidationError(f"Empty registry: {path}")
     for i, row in enumerate(rows, start=2):
-        if None in row or any(v is None or not v.strip() for v in row.values()):
+        if None in row or any(
+            v is None or (not v.strip() and not (
+                expected_columns == BIOSTAT_COLUMNS
+                and row.get("coverage") in {"extension", "design_gate"}
+                and key == "biostat_chapters"
+            ))
+            for key, v in row.items()
+        ):
             raise MatrixValidationError(f"Missing/empty values in {path}:{i}")
     return rows
 
@@ -62,6 +69,18 @@ def validate_matrix(root: Path = ROOT) -> dict[str, int]:
             f"Route coverage differs from Biomedical methods crosswalk: "
             f"missing={sorted(biostat_ids - ids)}, extra={sorted(ids - biostat_ids)}"
         )
+    for row in biostat:
+        chapters = row["biostat_chapters"].strip()
+        if not chapters:
+            if row["coverage"] not in {"extension", "design_gate"}:
+                raise MatrixValidationError(
+                    f"{row['method_id']}: textbook method requires chapter coverage"
+                )
+            continue
+        if any(not chapter.isdecimal() or int(chapter) < 1 for chapter in chapters.split(";")):
+            raise MatrixValidationError(
+                f"{row['method_id']}: invalid biostat chapter coverage"
+            )
     if len(ids) != 27:
         raise MatrixValidationError(f"Expected 27 selector routes, found {len(ids)}")
 

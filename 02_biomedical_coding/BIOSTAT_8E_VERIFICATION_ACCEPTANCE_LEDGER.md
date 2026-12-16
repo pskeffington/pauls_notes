@@ -37,7 +37,7 @@ Run at repository root in a clean R-enabled machine:
 python3 scripts/check_biostat_8e_alignment.py
 Rscript --vanilla 06_RESOURCES/tests/test_biostat_descriptive_contract.R
 Rscript --vanilla 02_biomedical_coding/tests/test_full_study_execution.R
-Rscript --vanilla 03_learning/tests/test_biostat_method_crosswalk.R
+Rscript --vanilla 06_RESOURCES/tests/test_biostat_method_crosswalk.R
 Rscript --vanilla 03_learning/tests/test_breast_cancer_test_atlas.R
 Rscript --vanilla -e 'rmarkdown::render("02_biomedical_coding/examples/SYNTHETIC_BREAST_CANCER_FULL_STUDY.Rmd", output_format="html_document", quiet=TRUE)'
 ```
@@ -77,7 +77,7 @@ For acceptance, record exit codes, R and package versions, CI job URL/commit SHA
 
 **CI evidence:** GitHub combined-status response exposed zero status entries; the commit-associated workflow lookup (which filters to PR-triggered runs) exposed zero runs. Neither is evidence of successful or failed main-branch Actions execution. R execution, knitted HTML visual review, independent statistical review and publication readiness remain **pending**.
 
-**Source policy:** Educational assets use methodology-first names; bibliography-only author attribution is checked by `scripts/check_methodology_attribution.py`. Maintain scholarly source credits in `METHODOLOGY_SOURCE_REFERENCES.md` when specific claims need them, without branding the internal analysis, function names or examples.
+**Source policy:** Educational assets use methodology-first names. The attribution check permits scholarly attribution in designated source-specific guides while keeping internal analysis, function names and examples author-neutral. Maintain authoritative source details in `METHODOLOGY_SOURCE_REFERENCES.md` and cite edition/section provenance where a specific claim requires it.
 
 
 ## Acceptance continuation — CI preflight and independent inference checks (2026-11-15)

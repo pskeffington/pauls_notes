@@ -1,6 +1,6 @@
 # Categorical outcomes, effect measures, and ROC reporting
 
-This chapter follows the breast-cancer research narrative from a two-by-two table through comparative effects to diagnostic discrimination. It synthesizes standard reporting practice consistent with Bernard Rosner, *Fundamentals of Biostatistics*; verify section/page references against the edition assigned in class. Worked counts below are **synthetic teaching data**, not observed patients.
+This chapter follows the breast-cancer research narrative from a two-by-two table through comparative effects to diagnostic discrimination. It synthesizes standard reporting practice using source-linked claims and an edition-specific bibliography. Worked counts below are **synthetic teaching data**, not observed patients.
 
 For the shared structure of Methods, Results, tables, plots, precision, and report-type guidelines, see [Scientific statistical reporting standards](SCIENTIFIC_STATISTICAL_REPORTING_STANDARDS.md). The following worked example supplies the underlying 2×2 and ROC mechanics.
 
@@ -50,7 +50,7 @@ Report the positive outcome definition, score direction, threshold and how it wa
 
 **Results template:** “On the prespecified held-out patient set (N = [N], [events] pCR events), the [model/biomarker] yielded an AUC of [estimate] (95% CI [lower–upper], [method]). At the development-selected threshold of [value], sensitivity was [x]% ([TP]/[TP+FN]) and specificity was [y]% ([TN]/[TN+FP]).”
 
-## 3A. Empirical ROC graph coding standard (Rosner-aligned)
+## 3A. Empirical ROC graph coding standard
 
 **Source and scope.** Rosner, *Fundamentals of Biostatistics*, 8th ed., section 3.9 and Figure 3.7 (printed p. 63) establishes the threshold-coordinate geometry: x = 1 - specificity (false-positive rate) and y = sensitivity (true-positive rate). It does not prescribe R software syntax. The implementation rules below follow the official [pROC ROC documentation](https://search.r-project.org/CRAN/refmans/pROC/help/roc_.html), [plot documentation](https://cran.r-project.org/web/packages/pROC/refman/pROC.html), [axis FAQ](https://cran.r-project.org/web/packages/pROC/vignettes/FAQ.html), and [STARD 2015 diagnostic-accuracy reporting guidance](https://pmc.ncbi.nlm.nih.gov/articles/PMC5128957/). No copyrighted figure is copied.
 

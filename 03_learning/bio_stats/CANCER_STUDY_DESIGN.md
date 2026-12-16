@@ -96,22 +96,24 @@ A well-documented plan specifies the primary effect size deemed clinically meani
 
 For equal allocation under a common **planning SD** sigma and a normal approximation, a rough sample size per group is
 
-[
-n_{mathrm{per group}}approxrac{2(z_{1-alpha/2}+z_{1-eta})^2sigma^2}{Delta^2}.
-]
+$$
+n_{\mathrm{per\ group}}\approx
+\frac{2(z_{1-\alpha/2}+z_{1-\beta})^2\sigma^2}{\Delta^2}.
+$$
 
 For a hypothetical **5-unit clinically meaningful score difference**, planning SD=12, two-sided alpha=.05 and power=.80, calculate in R with `stats::power.t.test(delta=5,sd=12,sig.level=.05,power=.80,type="two.sample",alternative="two.sided")`. **Round up** the unrounded per-arm n. The t-test routine differs slightly from the normal approximation; the formula and implementation must be labeled accordingly. The assumption of equal *planning* variance for sample-size calculations does not require using pooled Student t at analysis; an unequal-variance sensitivity scenario should be investigated for planned Welch inference.
 
 For allocation `r=n_treatment/n_control` and equal planning SD, an approximate control-arm size is
 
-[
-n_Capprox(z_{1-alpha/2}+z_{1-eta})^2,rac{sigma^2}{Delta^2}(1+1/r),
-quad n_Tapprox r n_C.
-]
+$$
+n_C\approx (z_{1-\alpha/2}+z_{1-\beta})^2
+\frac{\sigma^2}{\Delta^2}\left(1+\frac{1}{r}\right),
+\qquad n_T\approx r n_C.
+$$
 
 An unequal ratio usually increases total n for a fixed target contrast under equal variances. Compare scenarios and clinical feasibility rather than optimizing n alone.
 
-**Independent numerical teaching reference:** For the hypothetical Δ=5, σ=12, α=.05 and power=.80, the **normal-approximation** equal-arm calculation is **91 analyzable participants per arm** (rounded up). Assuming 10% missing primary endpoints gives **102 enrolled per arm** under the simple inflation rule. These are not the exact t-test requirements; the R companion also calculates `power.t.test()`, which must be reported separately after execution. For the hypothetical HR=.75 and balanced allocation, the asymptotic Schoenfeld expression gives approximately **380 observed events**; this is not 380 recruited patients.
+**Independent numerical teaching reference:** For the hypothetical $\Delta=5$, $\sigma=12$, $\alpha=.05$ and power=.80, the **normal-approximation** equal-arm calculation is **91 analyzable participants per arm** (rounded up). Assuming 10% missing primary endpoints gives **102 enrolled per arm** under the simple inflation rule. These are not the exact t-test requirements; the R companion also calculates `power.t.test()`, which must be reported separately after execution. For the hypothetical HR=.75 and balanced allocation, the asymptotic Schoenfeld expression gives approximately **380 observed events**; this is not 380 recruited patients.
 
 ### 6.2 Binary response endpoint
 
@@ -121,9 +123,10 @@ Let the *hypothetical planning* control pCR probability be 0.30 and intervention
 
 If `n_analyzable` is needed and a hypothetical fraction `loss=.10` is expected not to supply analyzable endpoint data, naive inflation is
 
-[
-n_{mathrm{enroll}}=leftlceilrac{n_{mathrm{analyzable}}}{1-mathrm{loss}}ightceil.
-]
+$$
+n_{\mathrm{enroll}}=
+\left\lceil\frac{n_{\mathrm{analyzable}}}{1-\mathrm{loss}}\right\rceil.
+$$
 
 **This is only a planning heuristic.** It neither handles MNAR mechanisms nor guarantees valid analysis after discontinuation, death or missing surgery. Actual missing-outcome procedures and intercurrent-event strategies must be prespecified separately.
 
@@ -135,9 +138,11 @@ For m=4 approximately equal observations per cluster and intraclass correlation 
 
 For two-group log-rank/Cox planning under a proportional-hazards approximation, target hazard ratio HR=.75, balanced allocation p=.5 and two-sided alpha=.05, power=.80:
 
-[
-Dapproxrac{(z_{1-alpha/2}+z_{1-eta})^2}{p(1-p)(log HR)^2}.
-]
+$$
+D\approx
+\frac{(z_{1-\alpha/2}+z_{1-\beta})^2}
+{p(1-p)(\log HR)^2}.
+$$
 
 D is an **approximate number of observed events**, not enrolled patients. Translate events to participant recruitment only after specifying accrual rate, entry times, follow-up, baseline survival/hazard, dropout and competing events. This formula relies on proportional-hazards and other asymptotic assumptions; consider simulation for nonproportional hazards or unequal follow-up. In particular, **do not convert D into n with a guessed fixed event proportion and label it a validated clinical design**.
 

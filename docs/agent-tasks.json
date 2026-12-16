@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot_date": "2026-10-30",
+  "snapshot_date": "2026-12-16",
   "source": "docs/agent-tasking.md",
   "states": [
     "ready",
@@ -14,7 +14,7 @@
     "P1",
     "P2"
   ],
-  "notes": "Bounded index coverage, orphan navigation and task-registry graph checks were observed passing at commit b8a9d1cf210ba77b5860a62cf91d688a45f7326a. This does not assert latest-head CI or scientific/clinical validation.",
+  "notes": "IDX-01/IDX-02 have bounded historic evidence at commit b8a9d1cf210ba77b5860a62cf91d688a45f7326a. DOC-01 structural navigation evidence is recorded at current main review commit d6e257e. This does not assert hosted CI, peer review, clinical validation or publication readiness.",
   "tasks": [
     {
       "id": "IDX-01",
@@ -43,20 +43,35 @@
     {
       "id": "DOC-01",
       "priority": "P0",
-      "state": "ready",
+      "state": "verified",
       "depends_on": [],
       "summary": "Chapter manifest and navigation reconciliation",
       "acceptance_source": "docs/agent-tasking.md",
-      "evidence": []
+      "evidence": [
+        "docs/agent-tasking.md#2026-12-16-current-main-documentation-and-typesetting-checkpoint"
+      ]
+    },
+    {
+      "id": "SEC-01",
+      "priority": "P0",
+      "state": "in_progress",
+      "depends_on": [],
+      "summary": "Public repository private-key controls and bounded history review",
+      "acceptance_source": "docs/agent-tasking.md",
+      "evidence": [
+        "docs/agent-tasking.md#2026-12-16-securitykey-material-checkpoint-sec-01"
+      ]
     },
     {
       "id": "CO-07",
       "priority": "P1",
-      "state": "ready",
+      "state": "in_progress",
       "depends_on": [],
-      "summary": "Probability and Bayesian oncology chapter",
+      "summary": "Probability and Bayesian oncology chapter draft",
       "acceptance_source": "docs/agent-tasking.md",
-      "evidence": []
+      "evidence": [
+        "oncology/chapters/CO-07-randomness-and-probability.md"
+      ]
     },
     {
       "id": "CO-08",

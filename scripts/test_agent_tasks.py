@@ -22,6 +22,7 @@ class AgentTaskRegistryTests(unittest.TestCase):
         ids = {task["id"] for task in self.registry["tasks"]}
         self.assertIn("G4-01", ids)
         self.assertIn("G5-01", ids)
+        self.assertIn("SEC-01", ids)
 
     def test_cycle_rejected(self):
         registry = copy.deepcopy(self.registry)
