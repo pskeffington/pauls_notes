@@ -123,12 +123,17 @@ def frozen_protocol_matches(current: bytes, frozen: bytes) -> bool:
     return ''.join(lines) == original
 
 
+def frozen_file_matches(path: Path, current: bytes, frozen: bytes) -> bool:
+    """Permit the renderer-only protocol whitelist; lock all other files exactly."""
+    if path == PROTOCOL:
+        return frozen_protocol_matches(current, frozen)
+    return current == frozen
+
+
 def freeze_check():
     for path, commit in ((PROTOCOL,FREEZE),(CONTRACT,FREEZE),(ADDENDUM,SOURCE_FREEZE)):
         original = subprocess.check_output(['git','show',f'{commit}:{path.relative_to(ROOT)}'], cwd=ROOT)
-        matches = (frozen_protocol_matches(path.read_bytes(), original)
-                   if path == PROTOCOL else path.read_bytes() == original)
-        if not matches:
+        if not frozen_file_matches(path, path.read_bytes(), original):
             raise ValueError('Frozen scientific protocol content changed')
     subprocess.run(['git','merge-base','--is-ancestor',SOURCE_FREEZE,'HEAD'],cwd=ROOT,check=True)
     source_hashes = sources()
@@ -369,7 +374,8 @@ def audit(output):
     if report['status']!='complete' or report['provenance']['source_sha256']!=sources():raise ValueError('Status/source mismatch')
     for path,commit in ((PROTOCOL,FREEZE),(CONTRACT,FREEZE),(ADDENDUM,SOURCE_FREEZE)):
         frozen=subprocess.check_output(['git','show',f'{commit}:{path.relative_to(ROOT)}'],cwd=ROOT)
-        if path.read_bytes()!=frozen:raise ValueError('Frozen bytes changed')
+        if not frozen_file_matches(path, path.read_bytes(), frozen):
+            raise ValueError('Frozen scientific protocol content changed')
     for path,expected_hash in report['provenance']['source_sha256'].items():
         committed=subprocess.check_output(['git','show',f"{report['provenance']['commit']}:{path}"],cwd=ROOT)
         if hashlib.sha256(committed).hexdigest()!=expected_hash:raise ValueError('Execution commit source mismatch')

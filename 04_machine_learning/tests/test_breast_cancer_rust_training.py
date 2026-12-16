@@ -31,6 +31,15 @@ class FrozenProtocolTests(unittest.TestCase):
         current = rt.PROTOCOL.read_bytes()
         self.assertTrue(rt.frozen_protocol_matches(current, frozen))
 
+    def test_frozen_contract_remains_byte_exact(self):
+        frozen = subprocess.check_output([
+            'git', 'show',
+            f'{rt.FREEZE}:04_machine_learning/evidence/rust-training-contract-v1.json',
+        ], cwd=rt.ROOT)
+        current = rt.CONTRACT.read_bytes()
+        self.assertTrue(rt.frozen_file_matches(rt.CONTRACT, current, frozen))
+        self.assertFalse(rt.frozen_file_matches(rt.CONTRACT, current + b" ", frozen))
+
     def test_frozen_protocol_still_rejects_formula_and_threshold_changes(self):
         frozen = subprocess.check_output([
             'git', 'show',
