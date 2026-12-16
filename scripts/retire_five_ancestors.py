@@ -32,9 +32,11 @@ def assert_context(environ):
         environ.get("GITHUB_REPOSITORY") != REPOSITORY
         or environ.get("GITHUB_ACTOR") != OWNER
         or environ.get("GITHUB_REF") != "refs/heads/main"
-        or environ.get("GITHUB_EVENT_NAME") != "push"
+        or environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch"
     ):
-        raise ValueError("No retirement outside owner-authored main push")
+        raise ValueError("No retirement outside owner-authored manual main dispatch")
+    if environ.get("CONFIRMATION") != "DELETE FIVE MERGED ANCESTOR BRANCHES":
+        raise ValueError("Exact cleanup confirmation is required")
     if not environ.get("GITHUB_TOKEN"):
         raise ValueError("GITHUB_TOKEN required")
     if not environ.get("GITHUB_SHA"):

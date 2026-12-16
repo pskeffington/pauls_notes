@@ -180,15 +180,17 @@ class SquashEquivalentRetirementTests(unittest.TestCase):
         git.return_value = MAIN_SHA
         env = {
             "GITHUB_REPOSITORY": REPO, "GITHUB_ACTOR": ACTOR,
-            "GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "push",
+            "GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "workflow_dispatch",
             "GITHUB_TOKEN": "test-only-not-a-real-credential",
             "GITHUB_SHA": MAIN_SHA,
+            "CONFIRMATION": "DELETE 18 SNAPSHOT-EQUIVALENT BRANCHES",
         }
         checked_context(env)
         for key, value in [("GITHUB_REF", "refs/heads/feat/example"),
                            ("GITHUB_ACTOR", "other-user"),
                            ("GITHUB_REPOSITORY", "somewhere/else"),
-                           ("GITHUB_EVENT_NAME", "pull_request")]:
+                           ("GITHUB_EVENT_NAME", "push"),
+                           ("CONFIRMATION", "wrong confirmation")]:
             wrong = dict(env, **{key: value})
             with self.assertRaises(ValueError):
                 checked_context(wrong)
