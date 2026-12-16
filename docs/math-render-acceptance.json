@@ -16,13 +16,13 @@
   },
   "math_documents": [
     {
-      "html_sha256": "2ccee3ba2e6726084620c97ecc886500fc9dcdd98b40878a65e9f014aabfeed2",
+      "html_sha256": "07316545a2d484f7287c77cb26d31ab65a76ac037ac3b988185e8703de78dee6",
       "mathml_nodes": 24,
       "path": "03_learning/bio_stats/BREAST_CANCER_NUMERICAL_VALIDATION.md",
-      "pdf_pages": 4,
-      "pdf_sha256": "c0e9a23d6806159a3c8602b466e7e2b2ad4e454ca6af21280537e9f3406f161e",
+      "pdf_pages": 5,
+      "pdf_sha256": "8323575e51a3ca90ae5a0e406beb4424787e5da621bea28a2e0d214e0fdcf059",
       "pdf_visual_review": "passed",
-      "source_sha256": "eb97c292c6a3858f3c72b424f4bc78c94b57528cb075b0cf3d5aa121e0da1a6e"
+      "source_sha256": "163d89eed42f719a8fb405752bcd7c2b4c4a7ecc7762c3970dd77f5b6e385ef7"
     },
     {
       "html_sha256": "a9f2cf87eb0d33f57d5aa3e5d1b6de2d7487d1fded79fe94c14e17e6fd8f8fd6",
@@ -43,13 +43,13 @@
       "source_sha256": "9bb53f2da7248200873e2ad1dcfc1ec1675a02e1a5ce8db5d1ecf5246226cbc4"
     },
     {
-      "html_sha256": "e510d08a4ccf060c5f2308d537a4610e540c76789de17d124ab6975f6cfe5873",
+      "html_sha256": "ee05a70d12739dcfb4e424e64ae3457e5c421045ba1c8f0d0e057a07e1f35dce",
       "mathml_nodes": 5,
       "path": "03_learning/researcher-analysis-checklist.md",
-      "pdf_pages": 12,
-      "pdf_sha256": "91ea9fa1b48a7227d7ecf5b034c783085eab145a67f1f84c3ccaab9e45a7440f",
+      "pdf_pages": 17,
+      "pdf_sha256": "47e5422f1478089551b102ba73fb8d9130c86d18d5ad729c020f17d605b56f3a",
       "pdf_visual_review": "passed",
-      "source_sha256": "ba7293befee3b53448d2fff8063756af1c4deb230805bb5ac09bb6a39538cadc"
+      "source_sha256": "6999fb5e42ca50c654edd586d451f1857092bb17d35fbd9308ca912f2125faed"
     },
     {
       "html_sha256": "f1471cea9b645fe74c47066e160ac918b306ab84e79643c758d529d4c1fa2db7",
@@ -79,13 +79,13 @@
       "source_sha256": "a13e76f36409b9a8cd98678be5739a08f854a80422ada248c93721435a5449ce"
     },
     {
-      "html_sha256": "8cebe60f13e6d793286fec31ecb057942567deb8afcebd1345431b8d62df6173",
+      "html_sha256": "f9b5989f9d5e04e961f4fa47cdda7f8eb06d1ee2f8da8f845150ddc0d2090ff2",
       "mathml_nodes": 124,
       "path": "oncology/chapters/CO-06-essential-mathematics-ii.md",
-      "pdf_pages": 8,
-      "pdf_sha256": "6d372fc463ecfa74cf5aea74954c50df9be1600537974f1d868bd85b612e0ba7",
+      "pdf_pages": 10,
+      "pdf_sha256": "c7fa7390cb60038992a064b08b928b8d242ad3d0ca70978d14bbbdfb70560146",
       "pdf_visual_review": "passed",
-      "source_sha256": "4e2c7596a0a67aa7fbc006c661ebfc26550d237f5c1d3597fbaf8ebca02715f7"
+      "source_sha256": "0558ea94decd75a41b3975b024cb029eeba0fc026213809b0430c46df582d665"
     },
     {
       "html_sha256": "c42853148c71a268d2e717018bbc3acf470bc109f66d3196f24123e3ba59d100",
@@ -113,6 +113,6 @@
   "summary": {
     "math_bearing_markdown_files": 9,
     "mathml_nodes": 317,
-    "pdf_pages_visually_reviewed": 53
+    "pdf_pages_visually_reviewed": 61
   }
 }

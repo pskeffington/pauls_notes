@@ -131,11 +131,11 @@ Our fully invented teaching cohort contains four **independent conceptual units*
 
 A straight-line model predicts $\hat y_i=\beta_0+\beta_1x_i$. The ordinary least-squares criterion is the sum of squared residuals:
 
-$$\operatorname{SSE}(\beta_0,\beta_1)=\sum_{i=1}^{4}(y_i-\beta_0-\beta_1x_i)^2.$$
+$$\mathrm{SSE}(\beta_0,\beta_1)=\sum_{i=1}^{4}(y_i-\beta_0-\beta_1x_i)^2.$$
 
 Here $\bar x=1.5$, $\bar y=2.75$, $\sum(x_i-\bar x)^2=5$, and $\sum(x_i-\bar x)(y_i-\bar y)=5.5$. Thus $\hat\beta_1=5.5/5=\mathbf{1.1}$ and $\hat\beta_0=2.75-1.1(1.5)=\mathbf{1.1}$.
 
-Predictions are $(1.1,2.2,3.3,4.4)$; residuals $y_i-\hat y_i$ are $(-0.1,-0.2,0.7,-0.4)$; therefore $\operatorname{SSE}=\mathbf{0.7}$.
+Predictions are $(1.1,2.2,3.3,4.4)$; residuals $y_i-\hat y_i$ are $(-0.1,-0.2,0.7,-0.4)$; therefore $\mathrm{SSE}=\mathbf{0.7}$.
 
 This demonstrates regression arithmetic, **not** valid inference, causality or generalization. Four synthetic observations do not justify clinical interpretation, and the term “independent” is a design assumption, not something we learn from the algebra.
 
@@ -174,7 +174,7 @@ In actual cancer prediction, a modeled probability requires a defined **outcome*
 
 An integral can summarize a quantity accumulated over an interval. When we observe a small number of measurements at times $t_0<t_1<\dots<t_k$, we may approximate the area under an interpolated curve using trapezoids:
 
-$$\operatorname{AUC}_{\mathrm{trap}}=\sum_{j=0}^{k-1}(t_{j+1}-t_j)\frac{m_j+m_{j+1}}{2}.$$
+$$\mathrm{AUC}_{\mathrm{trap}}=\sum_{j=0}^{k-1}(t_{j+1}-t_j)\frac{m_j+m_{j+1}}{2}.$$
 
 For an **invented continuous index** with times $(0,1,2)$ weeks and values $(1,3,3)$ arbitrary units, the two trapezoids contribute $(1+3)/2=2$ and $(3+3)/2=3$, giving an approximate area of **5 index-unit weeks**.
 

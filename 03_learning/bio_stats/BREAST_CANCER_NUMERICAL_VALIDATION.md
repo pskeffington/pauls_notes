@@ -98,7 +98,7 @@ stats::t.test(delta, mu = 0)
 **Question.** Given exactly $n=80$ independent eligible hypothetical patients and $k=36$ recorded responses, how compatible is this with a fixed baseline response probability $p_0=0.35$, for prespecified alternative $p>0.35$?
 
 $$
-X\sim\operatorname{Binomial}(80,0.35),\quad
+X\sim\mathrm{Binomial}(80,0.35),\quad
 \hat p=36/80=0.45.
 $$
 $$

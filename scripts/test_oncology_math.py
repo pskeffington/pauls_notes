@@ -103,7 +103,10 @@ class OncologyMathTests(unittest.TestCase):
         for path in _documentation_sources(root):
             if path.suffix.lower() not in {".md", ".markdown", ".rmd", ".qmd"}:
                 continue
-            lines = path.read_text(encoding="utf-8").splitlines()
+            prose = _strip_inline_code(_strip_fenced_code(path.read_text(encoding="utf-8")))
+            self.assertNotRegex(prose, r"\\operatorname",
+                                f"GitHub rejects the \\operatorname macro in {path.relative_to(root)}")
+            lines = prose.splitlines()
             visible = []
             fence = None
             for line in lines:

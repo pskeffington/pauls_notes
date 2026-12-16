@@ -208,7 +208,7 @@ If the input instead consists of raw RNA-seq counts for thousands of genes, the 
 Suppose that 80 independent participants are assessed for a binary response at a common endpoint. Under a specified model in which every participant has response probability 0.35, the number of responses X follows a binomial distribution. The probability of observing at least 36 responses is given by the binomial upper tail. [21](#ref-21)
 
 $$
-X\sim\operatorname{Binomial}(80,0.35),\qquad
+X\sim\mathrm{Binomial}(80,0.35),\qquad
 P(X\ge36)=\sum_{x=36}^{80}\binom{80}{x}(0.35)^x(0.65)^{80-x}.
 $$
 
