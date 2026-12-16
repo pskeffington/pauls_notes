@@ -60,14 +60,14 @@ This bibliography groups registered external scientific and technical references
 
 | Reference ID | Direct linked source | Relevance |
 | --- | --- | --- |
-| `HALLMARKS` | [Hallmarks of Cancer: New Dimensions (2022)](https://doi.org/10.1158/2159-8290.CD-21-1059) | Hallmark framework, microenvironment and tumor evolution |
+| `HALLMARKS` | [Hallmarks of Cancer: New Dimensions (2022)](https://doi.org/10.1158/2159-8290.CD-21-1059) — Hanahan D. *Cancer Discovery*. 2022;12(1):31–46. PMID: 35022204. | Hallmark framework, microenvironment and tumor evolution |
 
 ## Statistical and machine-learning methods
 
 | Reference ID | Direct linked source | Relevance |
 | --- | --- | --- |
-| `DESEQ2` | [Love et al., DESeq2 (2014)](https://doi.org/10.1186/s13059-014-0550-8) | RNA-seq count models, dispersion, log-fold changes |
-| `LEAKAGE` | [Kapoor and Narayanan: Data Leakage (2023)](https://doi.org/10.1016/j.patter.2023.100804) | Data leakage, independence and validation failures |
+| `DESEQ2` | [Love et al., DESeq2 (2014)](https://doi.org/10.1186/s13059-014-0550-8) — Love MI, Huber W, Anders S. “Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2.” *Genome Biology*. 2014;15(12):550. PMID: 25516281. | RNA-seq count models, dispersion, log-fold changes |
+| `LEAKAGE` | [Kapoor and Narayanan: Data Leakage (2023)](https://doi.org/10.1016/j.patter.2023.100804) — Kapoor S, Narayanan A. “Leakage and the reproducibility crisis in machine-learning-based science.” *Patterns*. 2023;4(9):100804. PMID: 37720327. | Data leakage, independence and validation failures |
 | `MISSING` | [Sterne et al., Missing Data (2009)](https://pubmed.ncbi.nlm.nih.gov/19564179/) | Missingness assumptions and clinical multiple imputation pitfalls |
 
 ## Methodological guidance

@@ -121,6 +121,12 @@
       "url": "https://doi.org/10.1158/2159-8290.CD-21-1059",
       "kind": "peer-reviewed-review",
       "supports": "Hallmark framework, microenvironment and tumor evolution",
+      "authors": ["Douglas Hanahan"],
+      "publication": "Cancer Discovery, 12(1), 31–46",
+      "publication_date": "2022-01",
+      "doi": "10.1158/2159-8290.CD-21-1059",
+      "pmid": "35022204",
+      "full_title": "Hallmarks of Cancer: New Dimensions",
       "verification": "public source page checked; no chapter-level expert review"
     },
     {
@@ -137,6 +143,12 @@
       "url": "https://doi.org/10.1186/s13059-014-0550-8",
       "kind": "peer-reviewed-method",
       "supports": "RNA-seq count models, dispersion, log-fold changes",
+      "authors": ["Michael I. Love", "Wolfgang Huber", "Simon Anders"],
+      "publication": "Genome Biology, 15(12), 550",
+      "publication_date": "2014-12",
+      "doi": "10.1186/s13059-014-0550-8",
+      "pmid": "25516281",
+      "full_title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2",
       "verification": "public source page checked; no chapter-level expert review"
     },
     {
@@ -145,6 +157,12 @@
       "url": "https://doi.org/10.1016/j.patter.2023.100804",
       "kind": "peer-reviewed-method",
       "supports": "Data leakage, independence and validation failures",
+      "authors": ["Sayash Kapoor", "Arvind Narayanan"],
+      "publication": "Patterns, 4(9), 100804",
+      "publication_date": "2023-09-08",
+      "doi": "10.1016/j.patter.2023.100804",
+      "pmid": "37720327",
+      "full_title": "Leakage and the reproducibility crisis in machine-learning-based science",
       "verification": "public source page checked; no chapter-level expert review"
     },
     {
