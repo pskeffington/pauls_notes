@@ -114,7 +114,10 @@ Assume, solely for arithmetic, a population of 10,000, prevalence $P(D)=0.01$, s
 These are **expected counts under the hypothetical probability model**, not an observed cohort. The test is positive for 585 people in expectation, 90 of whom belong to the target-condition group. Consequently:
 
 $$
-\mathrm{PPV}=P(D\mid T^+)=\frac{90}{90+495}=15.38\%,\qquad
+\mathrm{PPV}=P(D\mid T^+)=\frac{90}{90+495}=15.38\%.
+$$
+
+$$
 \mathrm{NPV}=P(D^c\mid T^-)=\frac{9{,}405}{9{,}405+10}=99.89\%.
 $$
 

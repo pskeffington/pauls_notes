@@ -19,7 +19,15 @@
     "pages_visually_reviewed": 9,
     "expressions_verified": 317,
     "segments_captured": 77,
-    "visual_review": "passed; corrected binomial and matrix expressions inspected on their affected pages"
+    "visual_review": "Previous capture passed on the recorded commit. Five current source pages were edited after that capture; a fresh GitHub browser capture and visual review are pending.",
+    "current_source_status": "pending",
+    "current_source_pending_pages": [
+      "03_learning/bio_stats/BREAST_CANCER_STATISTICS_FOUNDATIONS.md",
+      "03_learning/bio_stats/CANCER_STUDY_DESIGN.md",
+      "oncology/chapters/CO-05-essential-mathematics-i.md",
+      "oncology/chapters/CO-06-essential-mathematics-ii.md",
+      "oncology/chapters/CO-07-randomness-and-probability.md"
+    ]
   },
   "math_documents": [
     {
@@ -32,22 +40,22 @@
       "source_sha256": "163d89eed42f719a8fb405752bcd7c2b4c4a7ecc7762c3970dd77f5b6e385ef7"
     },
     {
-      "html_sha256": "a9f2cf87eb0d33f57d5aa3e5d1b6de2d7487d1fded79fe94c14e17e6fd8f8fd6",
-      "mathml_nodes": 4,
+      "html_sha256": "8b6faf4c6b2602bfa60a26a604b1321efa986498d43fe173614ffc033855b907",
+      "mathml_nodes": 54,
       "path": "03_learning/bio_stats/BREAST_CANCER_STATISTICS_FOUNDATIONS.md",
-      "pdf_pages": 3,
-      "pdf_sha256": "d558a3a93128bfa837a9de54e5b34debfc645e203ed5b1aa4808304f7df1d6b0",
+      "pdf_pages": 4,
+      "pdf_sha256": "61ee7db251a159de0724d40c523d8526522a0f35c4ceae8bceee8fa016d20657",
       "pdf_visual_review": "passed",
-      "source_sha256": "29fc79e8727210f647e8e5f564d8be0cc4b96183802f3659f151ddc2ae770fac"
+      "source_sha256": "db97c385ae14bf0ef42ffc785f8bc9b02e7459a04a2cc072864a4da34b98aebc"
     },
     {
-      "html_sha256": "704577defc572d91aad820bfe213103455e4e05333c1d609478bf90cee65208f",
-      "mathml_nodes": 7,
+      "html_sha256": "f1daebdfa6559d8bca579b34bd5299064dfa0e470173b1642240f979f3c6950d",
+      "mathml_nodes": 30,
       "path": "03_learning/bio_stats/CANCER_STUDY_DESIGN.md",
-      "pdf_pages": 6,
-      "pdf_sha256": "15938a0ae529a63a32a1f8239d57047302c5359815d1443ba794898aa7dab647",
+      "pdf_pages": 7,
+      "pdf_sha256": "df493b401ec28208955148e251cce9b816084461570e88857cd76a76ed30fb83",
       "pdf_visual_review": "passed",
-      "source_sha256": "9bb53f2da7248200873e2ad1dcfc1ec1675a02e1a5ce8db5d1ecf5246226cbc4"
+      "source_sha256": "fadd4524decb114bd26365c8eda1ca83ed1a208e156ec026611b5498e6e9514d"
     },
     {
       "html_sha256": "ee05a70d12739dcfb4e424e64ae3457e5c421045ba1c8f0d0e057a07e1f35dce",
@@ -77,31 +85,31 @@
       "source_sha256": "2302e7ec9d36db2547284131f615c7ef4be06e247382ed02917afa0727cd83cf"
     },
     {
-      "html_sha256": "c38c6563b83fad2b768843a897c5b10b13da2d95caa970a01edc21ce8442e659",
+      "html_sha256": "46b76f2266caaf2988a3af654027f665ca856ea47879ffdc843e843f976547d2",
       "mathml_nodes": 66,
       "path": "oncology/chapters/CO-05-essential-mathematics-i.md",
-      "pdf_pages": 7,
-      "pdf_sha256": "826ec5426cb19a2fbae8272b94af06eec5b8014d546f1e65ed39c7e6f55ad3d4",
+      "pdf_pages": 6,
+      "pdf_sha256": "39f76d7a6ce2cb98ff28aadbbbd0c63af8801afa3ac22538efb7728ecd0a28d5",
       "pdf_visual_review": "passed",
-      "source_sha256": "a13e76f36409b9a8cd98678be5739a08f854a80422ada248c93721435a5449ce"
+      "source_sha256": "8bcd56017b82d67bb3adccaf3467fa2351af234ad64261322033dcfd9e3b7c23"
     },
     {
-      "html_sha256": "f9b5989f9d5e04e961f4fa47cdda7f8eb06d1ee2f8da8f845150ddc0d2090ff2",
+      "html_sha256": "81e0d368592efb33a820326040d5c41c7b280166ea1a474954fb2d538facedfd",
       "mathml_nodes": 124,
       "path": "oncology/chapters/CO-06-essential-mathematics-ii.md",
-      "pdf_pages": 10,
-      "pdf_sha256": "792e118e5a5875a58117bd320443b11ed75c15993b64a2f8cd437c228a272ed3",
+      "pdf_pages": 7,
+      "pdf_sha256": "4d05fde9b813da94d2fd4afd26516161981011f4f20a3fbbd22cca35b8433d27",
       "pdf_visual_review": "passed",
-      "source_sha256": "6a10aced2c0b6ff04cede3b28e9a0c0379ed0f05fa6e6facf99c21de6cae4f33"
+      "source_sha256": "63a3adb27658f0f1801c1883ca3122c39745e0ca8a1c31d650be1357f33f65b7"
     },
     {
-      "html_sha256": "c42853148c71a268d2e717018bbc3acf470bc109f66d3196f24123e3ba59d100",
-      "mathml_nodes": 76,
+      "html_sha256": "ffcc097967f45fb9febba25e2e68e160f64f38a61a1e9a88dbd271cf055dddba",
+      "mathml_nodes": 77,
       "path": "oncology/chapters/CO-07-randomness-and-probability.md",
-      "pdf_pages": 5,
-      "pdf_sha256": "37afcff7845fbb89dd63a5af9884df83150474275269749b1d2b56468e8dcdfb",
+      "pdf_pages": 6,
+      "pdf_sha256": "d8d247ef80729fcc254c57afb132b5eefb940ad854f153401b52e1f700b6e27a",
       "pdf_visual_review": "passed",
-      "source_sha256": "57238d2233bae108cadd2cb4f01bbcb9baa1a45e94cea64ed7df2720bd008240"
+      "source_sha256": "a499e6cbec3c3474ed39034f67c4fd3bd31af44d6d618cc12a376d3c99508925"
     }
   ],
   "purpose": "Source-bound visual acceptance evidence for prose math in Markdown-family documentation.",
@@ -119,7 +127,7 @@
   },
   "summary": {
     "math_bearing_markdown_files": 9,
-    "mathml_nodes": 317,
-    "pdf_pages_visually_reviewed": 61
+    "mathml_nodes": 391,
+    "pdf_pages_visually_reviewed": 60
   }
 }

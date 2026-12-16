@@ -96,6 +96,27 @@ def _prose_math_files(root):
 
 
 class OncologyMathTests(unittest.TestCase):
+    def test_reviewed_source_math_remains_explicit_and_separated(self):
+        root = Path(__file__).resolve().parents[1]
+        foundations = (root / "03_learning/bio_stats/BREAST_CANCER_STATISTICS_FOUNDATIONS.md").read_text()
+        co05 = (root / "oncology/chapters/CO-05-essential-mathematics-i.md").read_text()
+        co06 = (root / "oncology/chapters/CO-06-essential-mathematics-ii.md").read_text()
+        co07 = (root / "oncology/chapters/CO-07-randomness-and-probability.md").read_text()
+
+        self.assertIn(r"P(X\ge10)=1-P(X\le9)", foundations)
+        self.assertNotIn("P(X>=10)", foundations)
+        self.assertIn(r"p_A=\frac{18}{60}=0.30", co05)
+        self.assertIn("This is a response proportion of 30%.", co05)
+        self.assertIn(r"p'(z)=p(z)\,\left(1-p(z)\right)", co06)
+        self.assertNotIn(r"p(z)\{1-p(z)\}", co06)
+
+        displays = re.findall(r"(?<!\\)\$\$(.*?)(?<!\\)\$\$", co07, flags=re.DOTALL)
+        ppv = [index for index, expression in enumerate(displays) if r"\mathrm{PPV}" in expression]
+        npv = [index for index, expression in enumerate(displays) if r"\mathrm{NPV}" in expression]
+        self.assertEqual(len(ppv), 1)
+        self.assertEqual(len(npv), 1)
+        self.assertNotEqual(ppv[0], npv[0], "PPV and NPV should remain separately rendered")
+
     def test_documentation_sources_have_no_ascii_control_characters(self):
         root = Path(__file__).resolve().parents[1]
         sources = _documentation_sources(root)

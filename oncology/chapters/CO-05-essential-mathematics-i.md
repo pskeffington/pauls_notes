@@ -56,7 +56,9 @@ A **ratio** compares two quantities, such as 12 laboratory assays to 8 tissue sp
 
 Suppose 18 of 60 eligible people in invented Group A have a protocol-defined response. The descriptive response proportion is:
 
-$$p_A=\frac{18}{60}=0.30=30\%.$$
+$$p_A=\frac{18}{60}=0.30$$
+
+This is a response proportion of 30%.
 
 The denominator is the number of eligible **people**, not the number of scans or biopsies. If Group B contains 12 responders out of 60 eligible people, then $p_B=12/60=0.20=20\%$. The bare number “18 responders” cannot support a meaningful proportion without knowing who was eligible, how response was defined, and whether response status was ascertained.
 
@@ -173,7 +175,7 @@ A fictional oncology research program reports three pieces of information:
 
 - New cancers per 100,000 population in one year: $24/80{,}000\times100{,}000=30$ per 100,000 population during that year.
 - First-recurrence rate during follow-up: $12/600=0.02$ events/person-year, or 20 per 1,000 person-years.
-- Responders in a separate cohort: $18/60=0.30=30\%$ of eligible people.
+- Responders in a separate cohort: $18/60=0.30$, or 30% of eligible people.
 
 The calculations are numerically straightforward. Their **scientific interpretations differ**: new cancer incidence, event density during follow-up, and a descriptive proportion of eligible responders are not interchangeable quantities. This is why every analysis record must include the endpoint, unit, numerator, denominator, source, ascertainment period and relevant sampling restrictions.
 

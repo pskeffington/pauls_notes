@@ -59,7 +59,7 @@ The parameter $k$ has reciprocal-time units; the model's fractional rate of chan
 
 The **chain rule** states that if $y=g(u)$ and $u=h(x)$, then $dy/dx=(dg/du)(du/dx)$. In modeling, composition appears when a linear predictor is passed through a nonlinear link.
 
-For example, the toy logistic function $p(z)=1/(1+e^{-z})$ has derivative $p'(z)=p(z)(1-p(z))$. If $z=\beta_0+\beta_1x$, then $dp/dx=\beta_1p(1-p)$. At $z=0$, $p=0.5$ and $dp/dz=0.25$. The numerical result says something about the model's curve; it does not assert that any measured biomarker causes a change in cancer risk.
+For example, the toy logistic function $p(z)=1/(1+e^{-z})$ has derivative $p'(z)=p(z)\,\left(1-p(z)\right)$. If $z=\beta_0+\beta_1x$, then $dp/dx=\beta_1p\,\left(1-p\right)$. At $z=0$, $p=0.5$ and $dp/dz=0.25$. The numerical result says something about the model's curve; it does not assert that any measured biomarker causes a change in cancer risk.
 
 **Section references:** [Calculus I: Derivatives as Rates of Change](https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change) · [NIST: Linear Least Squares Regression](https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm)
 
@@ -170,7 +170,7 @@ The Python and R labs compare independently implemented gradient descent with cl
 
 A logistic link maps a real-valued score to $(0,1)$:
 
-$$p(z)=\frac{1}{1+e^{-z}},\qquad \frac{dp}{dz}=p(z)\{1-p(z)\}.$$
+$$p(z)=\frac{1}{1+e^{-z}},\qquad \frac{dp}{dz}=p(z)\,\left(1-p(z)\right).$$
 
 At $z=0$, $p(0)=0.5$ and the derivative is $\mathbf{0.25}$. Large positive scores approach 1; large negative scores approach 0. Stable evaluation avoids direct exponentiation of a huge positive number where possible.
 

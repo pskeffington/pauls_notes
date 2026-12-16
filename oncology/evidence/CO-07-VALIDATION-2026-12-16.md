@@ -1,6 +1,6 @@
 # CO-07 local validation record — 2026-12-16
 
-**Validation basis:** source, code and documentation at `a6bef41e65723b051fc779c78a8f6cc7e329c905` on `codex/modernization-math-security-review`, based on public `main` `15234a4e63d30c33b6bc2f44e673c37bad3125a0`. The CO-07 Markdown source is byte-identical to the version captured by the GitHub math workflow on `1451eb2`; the subsequent code correction preserves unrounded fractional expectations.
+**Validation basis:** source, code and documentation at the current local branch revision on `codex/modernization-math-security-review`, based on public `main` `15234a4e63d30c33b6bc2f44e673c37bad3125a0`. CO-07 source SHA-256 is `a499e6cbec3c3474ed39034f67c4fd3bd31af44d6d618cc12a376d3c99508925`; this differs from the committed branch version because the display-only PPV and NPV separation is now included. The follow-up hosted GitHub math capture is pending.
 
 **Scope and data class:** source, citations, arithmetic, executable teaching examples and mathematical rendering for [CO-07](../chapters/CO-07-randomness-and-probability.md). The example uses invented population and test-performance assumptions only; no patient, specimen, controlled-access or clinical data were used. This is a local technical check, not chapter peer review, clinical validation or publication acceptance.
 
@@ -20,11 +20,11 @@ The 5% prevalence comparison yields TP 450 and FP 475 per 10,000, with PPV 48.65
 
 ## Typesetting and visual checks
 
-- Source inspection and `scripts/test_oncology_math.py` passed; the regression suite reports 7 tests. The full scan found no ASCII control characters and accepted GitHub `$...$` / `$$...$$` delimiters and balanced math braces.
-- Pandoc parsed 76 mathematical nodes in CO-07. The standalone HTML used `--math-method=mathjax`; the output contained 76 math-class nodes and the MathJax renderer. The generated HTML is a local GFM-compatible rendering check, not a browser inspection of GitHub's production renderer.
-- XeLaTeX generated a five-page letter-size PDF. The compiler log had zero warnings. All five pages were visually inspected; displayed and inline equations, the expected-count table, percentages, likelihood ratios and posterior-odds calculation were legible without math clipping.
+- Source inspection and `scripts/test_oncology_math.py` passed; the regression suite now reports 9 tests. The full scan found no ASCII control characters and accepted GitHub `$...$` / `$$...$$` delimiters and balanced math braces.
+- Pandoc parsed 77 mathematical nodes in CO-07. The standalone HTML used the local math renderer. The generated HTML is a local GFM-compatible rendering check, not a browser inspection of GitHub's production renderer.
+- XeLaTeX generated a six-page letter-size PDF. All six pages were visually inspected; displayed and inline equations, the expected-count table, percentages, likelihood ratios and posterior-odds calculation were legible without math clipping.
 - Rendered files were created outside the repository under `/private/tmp/pauls-notes-render-current/co07/`; no generated PDF or page image is a source deliverable.
-- Hosted GitHub math-render capture [run 49924002440](https://github.com/pskeffington/pauls_notes/actions/runs/49924002440) passed on `1451eb2`, with 317/317 expected math-renderer wrappers across the nine source pages and 77 screenshot segments. The CO-07 source has not changed since that capture. This records browser capture and source identity; the detailed cross-page screenshot inspection scope is in `docs/agent-tasking.md` and `docs/math-render-acceptance.json`.
+- Hosted GitHub math-render capture [run 49924002440](https://github.com/pskeffington/pauls_notes/actions/runs/49924002440) passed on `1451eb2`, with 317/317 expected math-renderer wrappers across nine source pages and 77 screenshot segments. Review of all segments found formatting corrections for CO-05, CO-06 and CO-07; a fresh capture after those changes is pending. The checked source and capture commits are explicitly recorded in `docs/math-render-acceptance.json`.
 
 ## Scientific and review boundary
 
@@ -32,7 +32,7 @@ OpenStax links support probability definitions and event rules. FDA guidance sup
 
 ## Remaining gates
 
-- The all-green hosted PR checks on `41d389a` include the prior CO-07-related Python/R execution. On the current docs-only follow-up head `a6bef41`, the hosted manuscript build was still pending at the time this record was updated; the other observed hosted checks passed. See PR #45 for current exact-head status.
+- The Python and R checks listed above passed locally for this update. Hosted exact-head CI remains pending; see PR #45 after push.
 - The hosted GitHub math capture passed as recorded above; it is not a visual review of every expression on every repository page. Nine prose-math pages were captured, and the detailed visual review boundary remains recorded in the math acceptance log.
 - Independent scientific/numerical review is complete only within its stated scope. Full clinical/editorial and corpus-wide reference review remain pending.
 - Keep manifest status at `draft`, citation evidence at `section-linked-unreviewed`, and task `CO-07` at `in_progress` until those gates have evidence.

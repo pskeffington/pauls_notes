@@ -101,9 +101,9 @@ n_{\mathrm{per\ group}}\approx
 \frac{2(z_{1-\alpha/2}+z_{1-\beta})^2\sigma^2}{\Delta^2}.
 $$
 
-For a hypothetical **5-unit clinically meaningful score difference**, planning SD=12, two-sided alpha=.05 and power=.80, calculate in R with `stats::power.t.test(delta=5,sd=12,sig.level=.05,power=.80,type="two.sample",alternative="two.sided")`. **Round up** the unrounded per-arm n. The t-test routine differs slightly from the normal approximation; the formula and implementation must be labeled accordingly. The assumption of equal *planning* variance for sample-size calculations does not require using pooled Student t at analysis; an unequal-variance sensitivity scenario should be investigated for planned Welch inference.
+For a hypothetical **5-unit clinically meaningful score difference**, planning SD $\sigma=12$, two-sided $\alpha=0.05$ and power $=0.80$, calculate in R with `stats::power.t.test(delta=5,sd=12,sig.level=.05,power=.80,type="two.sample",alternative="two.sided")`. **Round up** the unrounded per-arm $n$. The t-test routine differs slightly from the normal approximation; the formula and implementation must be labeled accordingly. The assumption of equal *planning* variance for sample-size calculations does not require using pooled Student t at analysis; an unequal-variance sensitivity scenario should be investigated for planned Welch inference.
 
-For allocation `r=n_treatment/n_control` and equal planning SD, an approximate control-arm size is
+For allocation ratio $r=n_{\mathrm{treatment}}/n_{\mathrm{control}}$ and equal planning SD, an approximate control-arm size is
 
 $$
 n_C\approx (z_{1-\alpha/2}+z_{1-\beta})^2
@@ -113,15 +113,15 @@ $$
 
 An unequal ratio usually increases total n for a fixed target contrast under equal variances. Compare scenarios and clinical feasibility rather than optimizing n alone.
 
-**Independent numerical teaching reference:** For the hypothetical $\Delta=5$, $\sigma=12$, $\alpha=.05$ and power=.80, the **normal-approximation** equal-arm calculation is **91 analyzable participants per arm** (rounded up). Assuming 10% missing primary endpoints gives **102 enrolled per arm** under the simple inflation rule. These are not the exact t-test requirements; the R companion also calculates `power.t.test()`, which must be reported separately after execution. For the hypothetical HR=.75 and balanced allocation, the asymptotic Schoenfeld expression gives approximately **380 observed events**; this is not 380 recruited patients.
+**Independent numerical teaching reference:** For the hypothetical $\Delta=5$, $\sigma=12$, $\alpha=0.05$ and power $=0.80$, the **normal-approximation** equal-arm calculation is **91 analyzable participants per arm** (rounded up). Assuming 10% missing primary endpoints gives **102 enrolled per arm** under the simple inflation rule. These are not the exact t-test requirements; the R companion also calculates `power.t.test()`, which must be reported separately after execution. For the hypothetical hazard ratio $HR=0.75$ and balanced allocation, the asymptotic Schoenfeld expression gives approximately **380 observed events**; this is not 380 recruited patients.
 
 ### 6.2 Binary response endpoint
 
-Let the *hypothetical planning* control pCR probability be 0.30 and intervention probability 0.45, with absolute difference .15. Use `stats::power.prop.test(p1=.30,p2=.45,power=.80,sig.level=.05,alternative="two.sided")` for a standard equal-arm approximate design. **Round up** each arm. In a protocol, identify the effect scale (risk difference, OR, etc.) and justify the assumed .30 and .45; do not call them historical trial results unless verified. Exact, score, regression-adjusted and simulation-based designs may require different sample sizes.
+Let the *hypothetical planning* control pCR probability be $p_1=0.30$ and intervention probability $p_2=0.45$, with absolute difference $|p_2-p_1|=0.15$. Use `stats::power.prop.test(p1=.30,p2=.45,power=.80,sig.level=.05,alternative="two.sided")` for a standard equal-arm approximate design. **Round up** each arm. In a protocol, identify the effect scale (risk difference, OR, etc.) and justify the assumed probabilities; do not call them historical trial results unless verified. Exact, score, regression-adjusted and simulation-based designs may require different sample sizes.
 
 ### 6.3 Attrition and missing primary outcomes
 
-If `n_analyzable` is needed and a hypothetical fraction `loss=.10` is expected not to supply analyzable endpoint data, naive inflation is
+If `n_analyzable` is needed and a hypothetical fraction $\mathrm{loss}=0.10$ is expected not to supply analyzable endpoint data, naive inflation is
 
 $$
 n_{\mathrm{enroll}}=
@@ -132,11 +132,11 @@ $$
 
 ### 6.4 Repeated measurements and clustering
 
-For m=4 approximately equal observations per cluster and intraclass correlation ICC=.15, the simple equal-cluster design effect is `DE=1+(m-1)*ICC=1.45`. Effective information is reduced; roughly multiply an independent-observation requirement by DE **only as an illustrative cluster sampling approximation**. When measurements repeat within an individual, model the actual within-person covariance, time effects and dropout rather than treating DE as a universal longitudinal sample-size multiplier.
+For $m=4$ approximately equal observations per cluster and intraclass correlation $\mathrm{ICC}=0.15$, the simple equal-cluster design effect is $DE=1+(m-1)\mathrm{ICC}=1.45$. Effective information is reduced; roughly multiply an independent-observation requirement by $DE$ **only as an illustrative cluster sampling approximation**. When measurements repeat within an individual, model the actual within-person covariance, time effects and dropout rather than treating $DE$ as a universal longitudinal sample-size multiplier.
 
 ### 6.5 Survival event-driven sample size
 
-For two-group log-rank/Cox planning under a proportional-hazards approximation, target hazard ratio HR=.75, balanced allocation p=.5 and two-sided alpha=.05, power=.80:
+For two-group log-rank/Cox planning under a proportional-hazards approximation, target hazard ratio $HR=0.75$, balanced allocation $p=0.5$, two-sided $\alpha=0.05$, and power $=0.80$:
 
 $$
 D\approx
@@ -154,7 +154,7 @@ Prespecify the hypothesis family, alpha allocation, co-primary success rule (AND
 
 | Proposal | Primary endpoint | Planning inputs | Design risks | Reporting artifact |
 | --- | --- | --- | --- | --- |
-| A. Parallel randomized intervention | pCR at surgery | p0=.30, p1=.45; alpha=.05; 80% power; 1:1; 10% unavailable | Intercurrent events, pathological assessment, adherence, missing surgery | CONSORT 2025 flow, trial estimand, risk-difference CI |
+| A. Parallel randomized intervention | pCR at surgery | $p_0=0.30$, $p_1=0.45$; $\alpha=0.05$; 80% power; 1:1; 10% unavailable | Intercurrent events, pathological assessment, adherence, missing surgery | CONSORT 2025 flow, trial estimand, risk-difference CI |
 | B. Prospective observational cohort | First recurrence by five years | Baseline event assumptions, clinically relevant HR; required events | Confounding, censoring, time-zero bias, competing death | STROBE-style cohort reporting, prognostic discrimination and calibration where relevant |
 | C. Paired tumor molecular study | Prespecified log-expression change or gene-level FDR | Patient pairs; variance of **paired difference**, assay batch and FDR plan | Missing pairs, specimen purity, high-dimensional testing | Paired scatter/estimate plot, effect CI, FDR and provenance |
 
