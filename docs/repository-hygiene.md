@@ -2,14 +2,14 @@
 
 [Home](../README.md) · [Contributing](../CONTRIBUTING.md) · [Git/GitHub from zero to push](../03_learning/git-github-from-zero-to-push.md) · [Scientific milestone gates](roadmap-gates.md)
 
-## Current branch inventory — 2026-12-16
+## Current branch inventory — refreshed 2026-12-16
 
-A fresh read-only GitHub API and exact-`main` source audit was run against `main` at `15234a4e63d30c33b6bc2f44e673c37bad3125a` before the modernization branch was pushed. The full-tree scan skipped **zero** supported text files. The public repository now has nine branch heads, including this active modernization branch at `8b2836b85e7a8470ce11431657abbd96020ca573`:
+A fresh read-only GitHub branch/PR/settings inventory and Git ancestry comparison was run against public `main` at `15234a4e63d30c33b6bc2f44e673c37bad3125a0`. The repository has nine named branch heads. The full-tree source-scan result recorded below remains from the prior audit; it was not rerun in this refresh. Current heads and dispositions are:
 
 | Branch | Head at audit | Audit disposition | Consolidation action |
 | --- | --- | --- | --- |
-| `main` | `15234a4e63d30c33b6bc2f44e673c37bad3125a` | `default_hold` | Preserve integration target. |
-| `codex/modernization-math-security-review` | `8b2836b85e7a8470ce11431657abbd96020ca573` | `unresolved_hold` | Active work branch; continue cleanup here and keep it pushed for review. |
+| `main` | `15234a4e63d30c33b6bc2f44e673c37bad3125a0` | `default_hold` | Preserve integration target. |
+| `codex/modernization-math-security-review` | `451e02c6614744f0afe39821c002045bbaa2e23d` | `unresolved_hold` | Active work branch; continue cleanup here and keep it pushed for review. |
 | `docs/data-science-narrative-intro` | `080e80aa18f2659129d67077553c4f199aa30b4c` | `active_pr_hold` (#42) | Preserve open draft PR. |
 | `docs/r-public-omics-practices-20261212` | `d7518770d71a677773764daec6b6d6b83e363439` | `active_pr_hold` (#44) | Preserve open draft PR. |
 | `docs/g4-frozen-synthetic-survival-protocol-20261017` | `94874cb9bbc1a7d427fa229870d7a4ca57e006e1` | `frozen_protocol_hold` (#18) | Preserve frozen protocol and downstream references. |
@@ -18,7 +18,7 @@ A fresh read-only GitHub API and exact-`main` source audit was run against `main
 | `work/biomedical-learning` | `f0f884df6d337ea74c886ea4022a946bee43be46` | `legacy_work_hold` | Its head is contained in `main`; retain pending reference/owner review. |
 | `work/learning-check-coverage` | `f6ca7be8362882ae61d1f4a667b7ba4cdc4f5686` | `legacy_work_hold` | Five branch-only commits remain divergent; reconcile before any retirement decision. |
 
-The audit summary was `active_pr_hold: 2`, `default_hold: 1`, `frozen_protocol_hold: 1`, `legacy_work_hold: 2`, and `unresolved_hold: 3`. It found no branch-qualified links to non-main heads in the scanned default tree or PR bodies. That limited reference scan is not proof that external bookmarks, comments, forks, or other repositories contain no links. No remote branch was deleted, merged, or rewritten as part of this inventory. In particular, branch-only commit counts are not evidence that the changes are safe to discard; use the existing exact-SHA and reference-review process above.
+The refreshed comparison confirms the same disposition counts: `active_pr_hold: 2`, `default_hold: 1`, `frozen_protocol_hold: 1`, `legacy_work_hold: 2`, and `unresolved_hold: 3`. PRs #42 and #44 remain open drafts. GitHub reports `main` unprotected and zero repository rulesets. The branch heads for closed unresolved PRs #7 and #19 remain available and are retained. Ancestry comparison confirms `work/biomedical-learning` is contained in current `main`, while `work/learning-check-coverage` has five branch-only commits. No remote branch was deleted, merged, or rewritten. Existing limited branch-qualified link review was not repeated, so external bookmarks, comments, forks, and other repositories remain outside this refresh; branch-only commit counts do not establish that changes are safe to discard.
 
 The modernization branch is intentionally pushed for review, not merged into `main`. When its work is accepted, consolidate through the repository's normal reviewed PR process; do not merge the open draft PRs or closed, unresolved historical work as part of general cleanup.
 
