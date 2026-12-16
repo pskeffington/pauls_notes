@@ -9,7 +9,7 @@ A fresh read-only GitHub branch/PR/settings inventory and Git ancestry compariso
 | Branch | Head at audit | Audit disposition | Consolidation action |
 | --- | --- | --- | --- |
 | `main` | `15234a4e63d30c33b6bc2f44e673c37bad3125a0` | `default_hold` | Preserve integration target. |
-| `codex/modernization-math-security-review` | `451e02c6614744f0afe39821c002045bbaa2e23d` | `unresolved_hold` | Active work branch; continue cleanup here and keep it pushed for review. |
+| `codex/modernization-math-security-review` | `17e891b34857ee70553455337fb27d350aa1063f` | `active_pr_hold` (#45) | Draft consolidation PR; keep separate from open PRs #42 and #44 pending all recorded acceptance gates. |
 | `docs/data-science-narrative-intro` | `080e80aa18f2659129d67077553c4f199aa30b4c` | `active_pr_hold` (#42) | Preserve open draft PR. |
 | `docs/r-public-omics-practices-20261212` | `d7518770d71a677773764daec6b6d6b83e363439` | `active_pr_hold` (#44) | Preserve open draft PR. |
 | `docs/g4-frozen-synthetic-survival-protocol-20261017` | `94874cb9bbc1a7d427fa229870d7a4ca57e006e1` | `frozen_protocol_hold` (#18) | Preserve frozen protocol and downstream references. |
@@ -18,9 +18,9 @@ A fresh read-only GitHub branch/PR/settings inventory and Git ancestry compariso
 | `work/biomedical-learning` | `f0f884df6d337ea74c886ea4022a946bee43be46` | `legacy_work_hold` | Its head is contained in `main`; retain pending reference/owner review. |
 | `work/learning-check-coverage` | `f6ca7be8362882ae61d1f4a667b7ba4cdc4f5686` | `legacy_work_hold` | Five branch-only commits remain divergent; reconcile before any retirement decision. |
 
-The refreshed comparison confirms the same disposition counts: `active_pr_hold: 2`, `default_hold: 1`, `frozen_protocol_hold: 1`, `legacy_work_hold: 2`, and `unresolved_hold: 3`. PRs #42 and #44 remain open drafts. GitHub reports `main` unprotected and zero repository rulesets. The branch heads for closed unresolved PRs #7 and #19 remain available and are retained. Ancestry comparison confirms `work/biomedical-learning` is contained in current `main`, while `work/learning-check-coverage` has five branch-only commits. No remote branch was deleted, merged, or rewritten. Existing limited branch-qualified link review was not repeated, so external bookmarks, comments, forks, and other repositories remain outside this refresh; branch-only commit counts do not establish that changes are safe to discard.
+The refreshed comparison confirms disposition counts: `active_pr_hold: 3`, `default_hold: 1`, `frozen_protocol_hold: 1`, `legacy_work_hold: 2`, and `unresolved_hold: 2`. PRs #42, #44 and #45 are open drafts. GitHub reports `main` unprotected and zero repository rulesets. The branch heads for closed unresolved PRs #7 and #19 remain available and are retained. Ancestry comparison confirms `work/biomedical-learning` is contained in current `main`, while `work/learning-check-coverage` has five branch-only commits. No remote branch was deleted, merged, or rewritten. Existing limited branch-qualified link review was not repeated, so external bookmarks, comments, forks, and other repositories remain outside this refresh; branch-only commit counts do not establish that changes are safe to discard.
 
-The modernization branch is intentionally pushed for review, not merged into `main`. When its work is accepted, consolidate through the repository's normal reviewed PR process; do not merge the open draft PRs or closed, unresolved historical work as part of general cleanup.
+The modernization branch is pushed and tracked by draft PR #45, not merged into `main`. Keep it in draft while the documented math-render, security and scientific review gates remain open. Do not merge draft PRs #42/#44 or closed, unresolved historical work as part of general cleanup.
 
 ## Initial branch audit — 2026-11-09 15:55 UTC
 
