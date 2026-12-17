@@ -11,7 +11,7 @@ Depict one illustrative trajectory of breast carcinoma development and computati
 | AC-04 | REVIEW | Existing implementation | User-confirmed autoplay; independent browser and generator checks outstanding. |
 | AC-05 | REVIEW | AC-04 baseline | storyboard.md and source crosswalk; primary/authoritative evidence for each depicted feature; distinguish in situ and invasive disease, and avoid universal progression claims. |
 | AC-06 | REVIEW | AC-05 | Editable normal mammary duct SVG group; lumen, epithelial organization, myoepithelial boundary and basement membrane visually distinguished. |
-| AC-07 | NOT STARTED | AC-06 | Atypia and clonal expansion groups; heterogeneous morphology, coherent spatial transitions, no claim that morphology alone proves mutation. |
+| AC-07 | REVIEW | AC-06 | Atypia and clonal expansion groups; heterogeneous morphology, coherent spatial transitions, no claim that morphology alone proves mutation. |
 | AC-08 | NOT STARTED | AC-07 | In situ lesion group; preserved boundary before invasion; no claim that all lesions progress. |
 | AC-09 | NOT STARTED | AC-08 | Invasive and stromal groups; localized boundary breach; heterogeneous microenvironment; existing spheroid illustration not misrepresented as universal histology. |
 | AC-10 | NOT STARTED | AC-09 | Analytical contours; clearly illustrative, not measured or inferred clinical data. |
@@ -30,4 +30,8 @@ AC-05: storyboard and evidence crosswalk drafted in [storyboard.md](storyboard.m
 
 AC-06 produced the [editable opening frame](evolution/normal-duct.svg) and [labeled proof](evolution/normal-duct-proof.png) in [204276d](https://github.com/pskeffington/pauls_notes/commit/204276d2ec4f4227d235845d048ddb52b2a81165). [Build, tests and review notes](evolution/AC-06.md) cover this static study. Independent scientific assessment and owner acceptance remain open. Existing playback is unchanged.
 
-AC-07 is the next construction pass. Reuse the AC-06 coordinate system, retain the outer boundaries and confine the first cell changes to a local sector.
+AC-07 produced [two editable overlays](evolution/intraductal.svg) and a [three-frame proof](evolution/intraductal-proof.png) on 2026-12-17. Base `c33bbe941a0884eaae149d2462eb9436e7961922` and [artwork commit](https://github.com/pskeffington/pauls_notes/commit/3b946ff8b5d5e7798d19445c38b8e9e2942a0558) identify the synthetic study. See [storyboard source S9](storyboard.md). Independent scientific review remains open.
+
+From `evolution`, run `python3 -B build_expansion.py --check` to verify the SVG and `python3 -B build_expansion.py --proof` to reproduce the two outputs. Use the [AC-06 environment](evolution/AC-06.md). The byte comparison and all five tests in `python3 -B -m unittest -v test_duct test_expansion` passed. Checks include restoration of the original groups, sampled cell outlines, nuclear containment and confinement of the additions to the lumen. Inkscape rendered the proof and 380 px cover with GTK and Pango wrapper warnings. This pass covers static keyframes only. Playback, navigation and indexing are unchanged.
+
+AC-08 will extend intraductal filling while retaining the basement membrane. Preserve the AC-07 focus and distinguish in situ disease from invasion.

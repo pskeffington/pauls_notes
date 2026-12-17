@@ -409,3 +409,7 @@ Validation: `python3 -m unittest scripts.test_oncology_probability -v` (9 passed
 ## 2026-12-17 AC-06 opening cover study
 
 On `design/oncology-cover-samples`, the [normal mammary duct study](../oncology/design/covers/evolution/AC-06.md) is in review at `204276d2ec4f4227d235845d048ddb52b2a81165`. Three focused tests passed and the static design rendered at three widths. Scientific review remains open. The existing animation is unchanged. The [cover roadmap](../oncology/design/covers/ROADMAP.md) tracks AC-07, localized atypia and intraductal expansion.
+
+## 2026-12-17 AC-07 intraductal expansion
+
+The [cover study](../oncology/design/covers/ROADMAP.md) on `design/oncology-cover-samples` is in review at `3b946ff8b5d5e7798d19445c38b8e9e2942a0558`. Five local tests passed. Scientific assessment remains open. AC-08 covers the in situ frame.

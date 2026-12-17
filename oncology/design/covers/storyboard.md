@@ -5,8 +5,8 @@ Scope: one illustrative ductal breast carcinoma trajectory, not a universal sequ
 | Time | SVG group | Visual specification | Evidence |
 |---|---|---|---|
 | 0–3 s | normal-duct | Open lumen, polarized luminal epithelial ring, outer myoepithelial cells and separate basement membrane; collagenous surrounding stroma. | S6 Figs. 1, 3 and 5, S7 §2, S8 Fig. 1A |
-| 3–6 s | atypia | Localized atypical epithelial population; subtle nuclear and organizational changes; no visible mutation claim. | S1 Fig. 1 |
-| 6–10 s | expansion | Increasing intraductal occupancy with illustrative subpopulations; preserve external boundary. Colors do not encode measured genotypes. | S1 Fig. 1; S3 highlights |
+| 3–6 s | atypia | Localized atypical epithelial population; subtle nuclear and organizational changes; no visible mutation claim. | S1 Fig. 1, S9 Fig. 2 |
+| 6–10 s | expansion | Increasing intraductal occupancy with illustrative subpopulations; preserve external boundary. Colors do not encode measured genotypes. | S1 Fig. 1; S3 highlights, S9 Fig. 2 |
 | 10–13 s | in-situ | Extensive intraductal proliferation, retained basement membrane; myoepithelial layer may be heterogeneous. | S1; S3 introduction |
 | 13–17 s | invasion | Localized boundary discontinuity with epithelial clusters extending into stroma; fibroblasts and immune cells already present, with altered spatial organization. | S2 abstract; S4 abstract; S5 |
 | 17–22 s | analysis | Synthetic contours over invasive tissue; no measured density, oxygen or prognostic interpretation. | Design convention, not empirical claim |
@@ -21,6 +21,7 @@ Scope: one illustrative ductal breast carcinoma trajectory, not a universal sequ
 - S6. Thi et al. (2024). [Comprehensive identification, isolation, and culture of human breast cell types](https://pmc.ncbi.nlm.nih.gov/articles/PMC11459906/). *J Biol Chem* 300, 107637. [DOI](https://doi.org/10.1016/j.jbc.2024.107637). Human tissue images show the two epithelial populations and collagenous stroma in Fig. 1, basement membranes in Fig. 3 and three-dimensional duct organization in Fig. 5.
 - S7. Weigelt and Bissell (2008). [Unraveling the microenvironmental influences on the normal mammary gland and breast cancer](https://pmc.ncbi.nlm.nih.gov/articles/PMC2548304/). *Semin Cancer Biol* 18, 311–321. [DOI](https://doi.org/10.1016/j.semcancer.2008.03.013). Section 2 describes luminal polarity, the outer myoepithelial layer and separation from stroma by the basement membrane.
 - S8. Place, Huh and Polyak (2011). [The microenvironment in breast cancer progression: biology and implications for treatment](https://pmc.ncbi.nlm.nih.gov/articles/PMC3326543/). *Breast Cancer Res* 13, 227. [DOI](https://doi.org/10.1186/bcr2912). Figure 1A places fibroblasts and immune cells in the normal periductal stroma.
+- S9. [Atypical ductal hyperplasia: update on diagnosis, management, and molecular landscape](https://pmc.ncbi.nlm.nih.gov/articles/PMC5932853/). The definition and Figure 2 inform the limited duct involvement, relatively uniform nuclei and secondary opening. The drawing does not establish a diagnostic threshold.
 
 ## Construction constraints
 Use a common coordinate system and stable duct boundary across stages. Separate lumen, epithelium, myoepithelium, basement membrane, stroma, atypical cells, invasive cells and analytical overlays into editable groups. Do not depict all atypia as malignant or imply all DCIS progresses. Boundary loss alone is not a diagnostic test. Do not present the existing avascular spheroid as a histologic duct or mandatory invasive architecture. Keep typography fixed. No metastasis or molecular subtype inference. Preserve existing cover until acceptance.
@@ -28,6 +29,10 @@ Use a common coordinate system and stable duct boundary across stages. Separate 
 ## Opening frame
 
 The [AC-06 proof](evolution/normal-duct-proof.png) uses a transverse section of a single duct. Pale apical edges face the lumen. Coral marks myoepithelial cells and the thin cream outline marks the basement membrane. Elongated and round symbols outside the duct represent fibroblasts and immune cells, respectively. The drawing simplifies the three-dimensional architecture, exaggerates membrane thickness for legibility and omits vessels and fat. Cell counts, dimensions, spacing and color are artistic choices. No tissue image was traced.
+
+## Localized change and expansion
+
+[Compare three frames](evolution/intraductal-proof.png). Hide both new layers in [the editable study](evolution/intraductal.svg) to see the normal duct. Enable `atypia` for the first focal change, then add `expansion` for partial filling. Four existing cells retain their outlines while their nuclear proportions change. Four new cells appear next to them, followed by 23 more around a small secondary space. These counts are design choices. Gold tracks the focus through this imagined sequence. Shading illustrates variation within the focus and cannot identify a clone, mutation or clinical outcome.
 
 ## Review
 Source records and relevant excerpts inspected 2026-12-17. Independent oncology review and rendered morphology validation pending. This document establishes construction constraints, not clinical validation.
