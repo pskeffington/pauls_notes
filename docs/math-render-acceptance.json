@@ -12,14 +12,14 @@
   },
   "github_browser_capture": {
     "required": "Render each public GitHub blob page at the pinned branch revision, verify one GitHub math-renderer element per manifest expression, capture scrolling page segments, and inspect screenshots.",
-    "status": "pending",
-    "capture_commit": "bd971c7d192747c5435c139617cbd79ebf7760a8",
-    "workflow_run_id": 49989748476,
-    "artifact_id": 17085594687,
+    "status": "passed",
+    "capture_commit": "8fc145768c3ddeaa7d4b72a0208c06e8000ab409",
+    "workflow_run_id": 49993075627,
+    "artifact_id": 17088400396,
     "pages_visually_reviewed": 15,
     "expressions_verified": 496,
     "segments_captured": 123,
-    "visual_review": "Prior capture at bd971c7 was inspected after the CO-08 source-link edit: all five chapter screenshot segments and all three validation-record segments were reviewed; the remaining pages are unchanged from the accepted 6b2806 capture. The refreshed validation record now has new content, so a fresh exact-head capture is required before browser acceptance is current."
+    "visual_review": "The exact-head capture report shows every expected expression matched an observed and visible GitHub math renderer across 15 pages. Inspected all five CO-08 chapter segments and all three refreshed validation-record segments; equations and probability notation are legible, with no raw TeX or clipping. Other sources match previously accepted source hashes."
   },
   "graph_gallery_visual_review": {
     "status": "passed",
