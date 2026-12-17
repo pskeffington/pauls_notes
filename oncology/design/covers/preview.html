@@ -32,19 +32,19 @@ const stop=document.getElementById("stop");
 const status=document.getElementById("status");
 const preference=matchMedia("(prefers-reduced-motion: reduce)");
 let run=0;
-let timer;
+
 function reset(message){
-  clearTimeout(timer);
+  
   run++;
   cover.src="applied-computational-oncology.svg";
   play.disabled=preference.matches;
   stop.disabled=true;
   status.textContent=message;
 }
-function sync(){reset(preference.matches?"Reduced motion enabled. Static cover.":"Static cover. Select Play to animate.");}
+function sync(){reset(preference.matches?"Reduced motion enabled. Static cover.":"Starting animation.");if(!preference.matches)play.click();}
 play.addEventListener("click",()=>{
   if(preference.matches)return;
-  clearTimeout(timer);
+  
   const token=++run;
   stop.disabled=false;
   status.textContent="Loading animation.";
@@ -53,7 +53,7 @@ play.addEventListener("click",()=>{
     if(token!==run||preference.matches)return;
     cover.src=image.src;
     status.textContent="Animation playing.";
-    timer=setTimeout(()=>{if(token===run)reset("Animation finished. Static cover.");},4800);
+    
   };
   image.onerror=()=>{if(token===run)reset("Animation could not load. Static cover.");};
   image.src="applied-computational-oncology.motion.svg?play="+Date.now()+"-"+token;
