@@ -9,7 +9,7 @@ The latest read-only GitHub branch/PR inventory and ancestry audit was observed 
 | Branch | Head at audit | Audit disposition | Consolidation action |
 | --- | --- | --- | --- |
 | `main` | `15234a4e63d30c33b6bc2f44e673c37bad3125a0` | `default_hold` | Preserve integration target. |
-| `codex/modernization-math-security-review` | `d8d76a3e3a7db606008b675ce554c6b581e0c445` | `active_pr_hold` (#45) | Draft consolidation PR; branch ancestry was unverified in the exact-main audit checkout. |
+| `codex/modernization-math-security-review` | `6b2806ef82857e77abe0100ce7e61683fce9704a` | `active_pr_hold` (#45) | Draft consolidation PR; branch ancestry was unverified in the exact-main audit checkout. |
 | `docs/data-science-narrative-intro` | `080e80aa18f2659129d67077553c4f199aa30b4c` | `active_pr_hold` (#42) | Preserve open draft PR. |
 | `docs/r-public-omics-practices-20261212` | `d7518770d71a677773764daec6b6d6b83e363439` | `unresolved_hold` (closed unmerged #44) | Unique changes were consolidated into #45; retain this divergent ref pending external-reference and exact-SHA owner review. |
 | `docs/g4-frozen-synthetic-survival-protocol-20261017` | `94874cb9bbc1a7d427fa229870d7a4ca57e006e1` | `frozen_protocol_hold` (#18) | Preserve frozen protocol and downstream references. |
@@ -28,7 +28,7 @@ The refreshed comparison confirms disposition counts: `active_pr_hold: 2`, `defa
 
 **Main-branch enforcement follow-up (2026-12-17):** After that branch-retention snapshot, an active repository ruleset (ID `29759393`) was created and subsequently updated and verified through GitHub's effective branch-rules endpoint. It applies only to `refs/heads/main`, has no bypass actors, requires pull requests and the up-to-date `check-docs` and `Scan files and Git history for secrets` GitHub Actions checks (`integration_id: 15368`), dismisses stale approvals, requires review-thread resolution, and blocks deletion and force-push. Merge, squash, and rebase remain allowed. The repository currently has one collaborator, so the policy requires zero approving reviews; it does not yet provide an independent human approval gate. The Gitleaks check passed on the exact consolidation PR head before being added as required. A D0/data-boundary check is still unavailable to require and must be restored or replaced and validated. Issue #8 remains open for that gate and independent review. This ruleset update does not change the earlier branch-retention audit timestamp or its branch inventory.
 
-The modernization branch is pushed and tracked by draft PR #45, not merged into `main`. Keep it in draft while the documented math-render, security and scientific review gates remain open. Do not merge draft PR #42 or closed, unresolved historical work as part of general cleanup.
+The modernization branch is pushed at `6b2806ef82857e77abe0100ce7e61683fce9704a` and tracked by draft PR #45, not merged into `main`. Keep it in draft while the documented math-render, security and scientific review gates remain open. Do not merge draft PR #42 or closed, unresolved historical work as part of general cleanup.
 
 ## Initial branch audit — 2026-11-09 15:55 UTC
 
@@ -259,3 +259,6 @@ The one-time [squash-equivalent consolidation workflow](../.github/workflows/con
 **Important distinction:** This one-time, evidence-gated batch is a separate cleanup from the five ancestry-contained branches removed in [consolidation PR #28](https://github.com/pskeffington/pauls_notes/pull/28). The [independent read-only branch-retention audit](../.github/workflows/branch-retention-audit.yml) intentionally continues classifying squash-divergent histories as `diverged_history_hold` for its default general-purpose policy. The special one-time workflow requires stronger *full-snapshot equivalence* and PR-ref retention; it does not broadly weaken that policy or authorize unknown branches.
 
 After the one-time workflow completes, review its success/partial-failure receipt, verify actual remote branch inventory and preserved PR refs, and record the result in [Issue #22](https://github.com/pskeffington/pauls_notes/issues/22). Until execution evidence confirms it, do **not** claim all 18 were removed. The G4, D0 and D1 scientific and privacy gates are unchanged.
+
+
+**2026-12-16 live-head refresh:** `git ls-remote --heads origin` reconfirmed nine remote branch heads; only the consolidation ref advanced from the earlier inventory. PR #45 reports 22 triggered checks successful at `6b2806ef`, with the conditional full Codex Security job skipped. PR #42 remains a separate open draft because its CO-07 content differs materially and has not been reconciled. The current inventory yields no safe retirement candidate: open PR heads, closed-unmerged security/research work, frozen protocol and divergent legacy commits remain held. No branch was deleted.

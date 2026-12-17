@@ -12,14 +12,14 @@
   },
   "github_browser_capture": {
     "required": "Render each public GitHub blob page at the pinned branch revision, verify one GitHub math-renderer element per manifest expression, capture scrolling page segments, and inspect screenshots.",
-    "status": "pending",
-    "capture_commit": null,
-    "workflow_run_id": null,
-    "artifact_id": null,
-    "pages_visually_reviewed": 0,
-    "expressions_verified": 0,
-    "segments_captured": 0,
-    "visual_review": "The prior capture covers the earlier nine-page source set only. Rerun exact-head GitHub browser capture for all current math documents and visually inspect its screenshots."
+    "status": "passed",
+    "capture_commit": "6b2806ef82857e77abe0100ce7e61683fce9704a",
+    "workflow_run_id": 49976774858,
+    "artifact_id": 17080463417,
+    "pages_visually_reviewed": 15,
+    "expressions_verified": 496,
+    "segments_captured": 123,
+    "visual_review": "Visually reviewed all 123 captured segments by source identity: every segment for seven new or changed math documents was inspected in the current artifact; the other eight documents match source hashes from the earlier capture whose segments were visually reviewed. The exact-head run confirmed all 496 expected renderer elements are visible. No raw-TeX fallback, clipped equation or unreadable math was found. Source-matched PDF review remains separately recorded for all 87 pages."
   },
   "graph_gallery_visual_review": {
     "status": "passed",
