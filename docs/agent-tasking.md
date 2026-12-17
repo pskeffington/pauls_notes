@@ -18,7 +18,7 @@ This is an **execution queue**, not a claim of implementation. It defines propos
 | IDX-01 | P0 | **Verified (bounded)** — full index and orphan audit passed | Audit links, headings, duplicate section IDs, orphaned pages and indexing coverage across textbook and learning resources | Record baseline diagnostics and proposed repairs; determinism and existing machine-index tests pass |
 | IDX-02 | P0 | **Verified (bounded)** — deterministic registry, graph and CI checks passed | Add machine-readable agent task registry or verified task export, aligned to this human queue | Stable IDs, dependencies, statuses, owner-less handoffs, schema tests and deterministic output |
 | DOC-01 | P0 | **Verified (bounded)** — current-main manifest, routes and index checks pass | Reconcile chapter statuses and navigation against the 60-entry book manifest and actual files | No chapter marked drafted without manuscript; README, oncology/README, llms.txt, registry and manifest cross-links agree |
-| SEC-01 | P0 | **In progress** — current tree and all locally fetched refs pass Gitleaks; hosted PR scans pass; active `main` ruleset requires PRs plus `check-docs` and Gitleaks; full security review, independent approval and D0 data-boundary enforcement remain open | Prevent accidental private-key commits and assess reachable public repository history | Key-pattern and credential scan of current tree/history, workflow permission review, dependency review, and documented scanner coverage |
+| SEC-01 | P0 | **In progress** — current tree and all locally fetched refs pass Gitleaks; Python dependency audit found no known vulnerabilities; Rust audit retains one unmaintained optional-feature dependency; active `main` ruleset requires PRs plus `check-docs` and Gitleaks; full security review, independent approval and D0 data-boundary enforcement remain open | Prevent accidental private-key commits and assess reachable public repository history | Key-pattern and credential scan of current tree/history, workflow permission review, dependency review, and documented scanner coverage |
 | CO-07 | P1 | **In progress** — manuscript and R/Python labs drafted; local replay and hosted CI pass; independent scientific/editorial review pending | Author original Ch. 07 probability and Bayes in oncology, with independent synthetic worked examples | Section citations, numerical R/Python replay where appropriate, clinical interpretation, exercises, limitations, editorial validation |
 | CO-08 | P1 | Planned after CO-07 conventions | Ch. 08 discrete outcomes: binomial, hypergeometric, Poisson, denominators and rates | Distribution-selection casework, independently checked numeric examples, source references and mastery checks |
 | CO-09 | P1 | Planned after CO-07 conventions | Ch. 09 continuous outcomes and transformations | Normal/log-normal and zeros, shape vs sampling distribution/CLT, worked reproducible examples |
@@ -294,4 +294,29 @@ In an isolated temporary clone at #45 head `d8d76a3e3a7db606008b675ce554c6b581e0
 
 At consolidation head `cdeeb6972f2e15ec30f8af4985e6d8654b4b77ab`, local Gitleaks 8.30.1 scanned all 1,075 reachable commits with `gitleaks git --redact --no-banner --log-opts='--all' .`; it scanned about 6.93 MB and reported no leaks. All triggered hosted checks on this exact head also passed, including the required Gitleaks check; the conditional `full` job was skipped by workflow design. This is evidence against recognized secret patterns in the scanned reachable history, not proof that every credential or sensitive-data format is absent.
 
-The D0 replay above remains failed at the tracked-tree registry gate (20 issues) and has documented format coverage gaps. The active ruleset requires `check-docs` and Gitleaks but no D0 check; one collaborator means zero approving reviews are required. `cargo audit` and `pip_audit` are not installed in this environment, so the Rust and Python dependency inventories have not been freshly audited here. Codex Security Standard review remains incomplete; the current exact-head scan has no completed report. SEC-01 and GOV-01 stay open/blocked, and real-data admission remains blocked.
+The D0 replay above remains failed at the tracked-tree registry gate (20 issues) and has documented format coverage gaps. The active ruleset requires `check-docs` and Gitleaks but no D0 check; one collaborator means zero approving reviews are required. At this checkpoint, dependency-audit tooling was unavailable; a later temporary-tool audit is recorded below. Codex Security Standard review remains incomplete; the current exact-head scan has no completed report. SEC-01 and GOV-01 stay open/blocked, and real-data admission remains blocked.
+
+## 2026-12-17 Rust and Python dependency audit
+
+Installed audit tools only under `/private/tmp` and audited the repository's current manifests without changing project dependencies or lockfiles. `pip-audit 2.10.1` ran in a temporary Python 3.14 environment against `04_machine_learning/requirements-python.txt` and reported **no known vulnerabilities** for the resolved direct and transitive packages. An initial attempt under Python 3.15 could not resolve SciPy because no compatible wheel/OpenBLAS build was available; the audit succeeded after switching to Python 3.14. This check is advisory-database coverage, not a reproducible hash lock: the direct requirements remain unhashed and transitive versions are not locked.
+
+`cargo-audit 0.23.0` checked both tracked Rust lockfiles from outside the project checkout using `--file`; the learning lab lockfile has no external packages, and the 83-package machine-learning lock has no known vulnerable advisory. It reports [RUSTSEC-2024-0436](https://rustsec.org/advisories/RUSTSEC-2024-0436.html) for unmaintained `paste 1.0.15`; `--deny warnings` exits nonzero on that advisory, and the RustSec entry lists no patched version. `cargo tree --locked --features native-training -i paste` confirms the path is `linfa-logistic → argmin → paste`, reachable through the opt-in `native-training` feature. No scientifically meaningful source-compatible upgrade was identified; retain this as a dependency-maintenance follow-up, not a known exploitable vulnerability.
+
+Reproducible commands and observed results (all audit tools, caches and outputs stayed under `/private/tmp`):
+
+```bash
+python3.14 -m venv /private/tmp/pauls-pip-audit-py314
+/private/tmp/pauls-pip-audit-py314/bin/python -m pip install pip-audit==2.10.1
+/private/tmp/pauls-pip-audit-py314/bin/pip-audit --cache-dir /private/tmp/pauls-pip-audit-cache -r 04_machine_learning/requirements-python.txt
+# Result: No known vulnerabilities found
+
+CARGO_HOME=/private/tmp/pauls-cargo-audit-home cargo install cargo-audit --version 0.23.0 --locked --root /private/tmp/pauls-cargo-audit-tools --no-track
+CARGO_HOME=/private/tmp/pauls-cargo-audit-home /private/tmp/pauls-cargo-audit-tools/bin/cargo-audit audit --file /private/tmp/pauls-notes-consolidation/03_learning/rust/lab/Cargo.lock
+CARGO_HOME=/private/tmp/pauls-cargo-audit-home /private/tmp/pauls-cargo-audit-tools/bin/cargo-audit audit --file /private/tmp/pauls-notes-consolidation/04_machine_learning/rust/Cargo.lock
+# Result: no vulnerable advisories; one unmaintained-crate warning for paste
+CARGO_HOME=/private/tmp/pauls-cargo-audit-home /private/tmp/pauls-cargo-audit-tools/bin/cargo-audit audit --deny warnings --file /private/tmp/pauls-notes-consolidation/04_machine_learning/rust/Cargo.lock
+# Result: exit 1 because RUSTSEC-2024-0436 is a warning and warnings were denied
+CARGO_HOME=/private/tmp/pauls-cargo-audit-home cargo tree --locked --manifest-path /private/tmp/pauls-notes-consolidation/04_machine_learning/rust/Cargo.toml --features native-training -i paste -e all
+```
+
+The current dependency result narrows but does not close SEC-01. Python hash locking, broad source/security review, the unmaintained optional Rust dependency, and D0 enforcement/independent review remain open.
