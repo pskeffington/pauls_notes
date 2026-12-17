@@ -126,16 +126,16 @@ These formulas are generic teaching relationships, not reconstructions of the ni
 
 For a complete, independently sampled cohort observed over a common horizon without censoring, let exposed cases/noncases be a/b and unexposed cases/noncases be c/d:
 
-\[
+$$
 R_1=\frac{a}{a+b},\qquad R_0=\frac{c}{c+d},\qquad
 RR=\frac{R_1}{R_0},\qquad RD=R_1-R_0.
-\]
+$$
 
 With case-control sampling, the investigator generally fixes or influences the number of cases relative to controls. The same-looking table can support a sampling-appropriate **odds ratio**,
 
-\[
+$$
 OR=\frac{ad}{bc},
-\]
+$$
 
 but its row fractions do not directly recover population incidence. Under suitable incidence-density sampling, the odds ratio estimates an incidence-rate ratio without a rare-disease requirement; do not apply that result to every control-sampling scheme. Zero cells require appropriate inference rather than blind division.
 
@@ -143,11 +143,11 @@ For event counts with measured follow-up, use **events/person-time**. For censor
 
 For a diagnostic test,
 
-\[
+$$
 \mathrm{Sensitivity}=\frac{TP}{TP+FN},\qquad
 \mathrm{Specificity}=\frac{TN}{TN+FP},\qquad
 \mathrm{PPV}=\frac{TP}{TP+FP}.
-\]
+$$
 
 Check the reference standard, verification process, and sampling. Predictive values depend on prevalence; sensitivity and specificity can also change with disease spectrum and setting. Two tests applied to the same people require their paired outcomes, not independent-group uncertainty calculations.
 

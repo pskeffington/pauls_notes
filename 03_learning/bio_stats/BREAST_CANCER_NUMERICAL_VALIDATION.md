@@ -31,16 +31,16 @@ The chapter/section crosswalk is intended for reader navigation. Worked examples
 
 These table columns represent **12 different individuals**. Row 1 in A is **not paired** with row 1 in B. Values are synthetic *arbitrary biomarker score units*, not verified Ki-67 percentages or RNA-seq read counts.
 
-**Estimand:** \(\mu_A-\mu_B\). Sample means: \(\bar x_A=10.5\), \(\bar x_B=14.0\). Sample variances: \(s_A^2=3.5\), \(s_B^2=14.0\).
+**Estimand:** $\mu_A-\mu_B$. Sample means: $\bar x_A=10.5$, $\bar x_B=14.0$. Sample variances: $s_A^2=3.5$, $s_B^2=14.0$.
 
 **Compute:**
 
-\[
+$$
 t=\frac{\bar x_A-\bar x_B}{\sqrt{s_A^2/n_A+s_B^2/n_B}}
  =\frac{-3.5}{\sqrt{3.5/6+14/6}}=-2.04939.
-\]
+$$
 
-Welch–Satterthwaite degrees of freedom \(\nu\approx7.35294\). Two-sided \(p\approx0.07767\); 95% CI for A minus B: **−7.4994 to 0.4994**.
+Welch–Satterthwaite degrees of freedom $\nu\approx7.35294$. Two-sided $p\approx0.07767$; 95% CI for A minus B: **−7.4994 to 0.4994**.
 
 ```r
 A <- c(8, 9, 10, 11, 12, 13)
@@ -72,12 +72,12 @@ out$p.value
 | P07 | 20 | 18 | −2 |
 | P08 | 22 | 19 | −3 |
 
-**Estimand:** mean person-level after-minus-before change. The eight changes sum to −13; mean change \(\bar d=-13/8=-1.625\). Sample SD of differences \(s_d\approx0.9161\), SE \(\approx0.3239\).
+**Estimand:** mean person-level after-minus-before change. The eight changes sum to −13; mean change $\bar d=-13/8=-1.625$. Sample SD of differences $s_d\approx0.9161$, SE $\approx0.3239$.
 
-\[
+$$
 t=\frac{\bar d}{s_d/\sqrt{8}}\approx-5.01699,
 \qquad df=7.
-\]
+$$
 
 Two-sided p=**0.001536**, 95% CI **−2.3909 to −0.8591** synthetic score units.
 
@@ -95,16 +95,16 @@ stats::t.test(delta, mu = 0)
 
 ## 3. Binomial test: response among eligible patients
 
-**Question.** Given exactly \(n=80\) independent eligible hypothetical patients and \(k=36\) recorded responses, how compatible is this with a fixed baseline response probability \(p_0=0.35\), for prespecified alternative \(p>0.35\)?
+**Question.** Given exactly $n=80$ independent eligible hypothetical patients and $k=36$ recorded responses, how compatible is this with a fixed baseline response probability $p_0=0.35$, for prespecified alternative $p>0.35$?
 
-\[
-X\sim\operatorname{Binomial}(80,0.35),\quad
+$$
+X\sim\mathrm{Binomial}(80,0.35),\quad
 \hat p=36/80=0.45.
-\]
-\[
+$$
+$$
 P(X\ge36\mid p_0)=\sum_{j=36}^{80}{80\choose j}(0.35)^j(0.65)^{80-j}
 \approx0.04106885.
-\]
+$$
 
 ```r
 stats::binom.test(36, 80, p = .35, alternative = "greater")
@@ -119,11 +119,11 @@ stats::pbinom(35, 80, prob = .35, lower.tail = FALSE)
 
 **Question.** If a hypothetical baseline recurrence event **rate** is 40 per 100,000 person-years, what is the probability of at least 10 events over 20,000 person-years?
 
-\[
+$$
 \lambda=\frac{40}{100{,}000}\times20{,}000=8,\qquad
 P(X\ge10)=1-\sum_{j=0}^{9}\frac{e^{-8}8^j}{j!}
 \approx0.28337574.
-\]
+$$
 
 ```r
 rate <- 40 / 100000
@@ -140,15 +140,15 @@ stats::ppois(9, lambda = lambda, lower.tail = FALSE)
 
 **Question.** Are counts across three synthetic profile categories compatible with a hypothetical prespecified distribution (40%, 35%, 25%)?
 
-Observed \(O=(60,45,45)\), total \(N=150\). Expected counts \(E=(60,52.5,37.5)\). 
+Observed $O=(60,45,45)$, total $N=150$. Expected counts $E=(60,52.5,37.5)$.
 
-\[
+$$
 \chi^2=\sum_{i=1}^{3}\frac{(O_i-E_i)^2}{E_i}
 =0+\frac{56.25}{52.5}+\frac{56.25}{37.5}
 \approx2.57143.
-\]
+$$
 
-With 2 degrees of freedom, \(p\approx0.27645\).
+With 2 degrees of freedom, $p\approx0.27645$.
 
 ```r
 counts <- c(60L, 45L, 45L)

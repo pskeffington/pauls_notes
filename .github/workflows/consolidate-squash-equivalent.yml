@@ -1,12 +1,12 @@
 name: Consolidate snapshot-equivalent merged branches
 
-# Single-use, owner-only retirement after comparing original PR trees with
-# their immutable squash-merge trees. Never remerges code or erases history.
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/consolidate-squash-equivalent.yml"
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: "Type DELETE 18 SNAPSHOT-EQUIVALENT BRANCHES to authorize this one-time cleanup"
+        required: true
+        type: string
 
 permissions: {}
 concurrency:
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   consolidate:
-    if: github.repository == 'pskeffington/pauls_notes' && github.actor == 'pskeffington' && github.ref == 'refs/heads/main'
+    if: github.repository == 'pskeffington/pauls_notes' && github.actor == 'pskeffington' && github.ref == 'refs/heads/main' && inputs.confirmation == 'DELETE 18 SNAPSHOT-EQUIVALENT BRANCHES'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -28,6 +28,10 @@ jobs:
           ref: main
           fetch-depth: 0
           persist-credentials: true
+      - name: Pass explicit confirmation to deletion guard
+        env:
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: test "$CONFIRMATION" = "DELETE 18 SNAPSHOT-EQUIVALENT BRANCHES"
       - name: Validate source-tree, retention and deletion controls
         run: |
           python3 -m unittest discover -s scripts/tests -p 'test_branch_retention.py' -v
@@ -36,6 +40,7 @@ jobs:
       - name: Verify current default tree and retained research heads
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CONFIRMATION: ${{ inputs.confirmation }}
         run: |
           python3 scripts/audit_branch_retention.py \
             --repository "$GITHUB_REPOSITORY" \
@@ -44,6 +49,7 @@ jobs:
       - name: Verify all 18 identical Git trees and PR refs, then prune exact SHA targets
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CONFIRMATION: ${{ inputs.confirmation }}
         run: |
           python3 scripts/retire_squash_equivalent_heads.py \
             --audit "$RUNNER_TEMP/squash-consolidation-audit.json" \
@@ -51,7 +57,7 @@ jobs:
             --execute
       - name: Preserve preflight, partial, and final audit evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: squash-equivalent-consolidation-evidence
           path: |

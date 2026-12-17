@@ -87,12 +87,14 @@ def checked_context(env):
     expected = {
         "GITHUB_REPOSITORY": REPO,
         "GITHUB_ACTOR": ACTOR,
-        "GITHUB_EVENT_NAME": "push",
+        "GITHUB_EVENT_NAME": "workflow_dispatch",
         "GITHUB_REF": "refs/heads/main",
     }
     for key, want in expected.items():
         if env.get(key) != want:
-            raise ValueError("Workflow must be an owner-originated main push: " + key)
+            raise ValueError("Workflow must be an owner-originated manual main dispatch: " + key)
+    if env.get("CONFIRMATION") != "DELETE 18 SNAPSHOT-EQUIVALENT BRANCHES":
+        raise ValueError("Exact cleanup confirmation is required")
     if not env.get("GITHUB_TOKEN") or SHA.fullmatch(env.get("GITHUB_SHA", "")) is None:
         raise ValueError("Missing authenticated token or current main SHA")
     if run_git("rev-parse", "HEAD") != env["GITHUB_SHA"]:

@@ -59,7 +59,7 @@ The parameter $k$ has reciprocal-time units; the model's fractional rate of chan
 
 The **chain rule** states that if $y=g(u)$ and $u=h(x)$, then $dy/dx=(dg/du)(du/dx)$. In modeling, composition appears when a linear predictor is passed through a nonlinear link.
 
-For example, the toy logistic function $p(z)=1/(1+e^{-z})$ has derivative $p'(z)=p(z)(1-p(z))$. If $z=\beta_0+\beta_1x$, then $dp/dx=\beta_1p(1-p)$. At $z=0$, $p=0.5$ and $dp/dz=0.25$. The numerical result says something about the model's curve; it does not assert that any measured biomarker causes a change in cancer risk.
+For example, the toy logistic function $p(z)=1/(1+e^{-z})$ has derivative $p'(z)=p(z)\,\left(1-p(z)\right)$. If $z=\beta_0+\beta_1x$, then $dp/dx=\beta_1p\,\left(1-p\right)$. At $z=0$, $p=0.5$ and $dp/dz=0.25$. The numerical result says something about the model's curve; it does not assert that any measured biomarker causes a change in cancer risk.
 
 **Section references:** [Calculus I: Derivatives as Rates of Change](https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change) · [NIST: Linear Least Squares Regression](https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm)
 
@@ -67,7 +67,9 @@ For example, the toy logistic function $p(z)=1/(1+e^{-z})$ has derivative $p'(z)
 
 A model may depend on more than one parameter. For $f(a,b)=a^2+3b^2$, the **partial derivative** with respect to $a$ is $2a$ while holding $b$ fixed; the derivative with respect to $b$ is $6b$ holding $a$ fixed. The **gradient** combines them:
 
-$$\nabla f(a,b)=\begin{bmatrix}2a\\6b\end{bmatrix}.$$
+```math
+\nabla f(a,b)=\begin{bmatrix}2a\\6b\end{bmatrix}.
+```
 
 At $(a,b)=(1,2)$ the gradient is $(2,12)$. It describes the local direction of steepest increase under the usual Euclidean geometry, while its negative points toward local decrease. In two or more dimensions the size and interpretation of a gradient also depend on parameter scale and units, which is why normalization matters in numerical optimization.
 
@@ -91,15 +93,19 @@ A dot product requires **matching component lengths**. If gene coordinates or co
 
 A matrix is a rectangular array. In many genomics workflows, an assay matrix uses **rows for genes/features and columns for specimens**, as described in the [Bioconductor SummarizedExperiment vignette](https://bioconductor.org/packages/release/bioc/vignettes/SummarizedExperiment/inst/doc/SummarizedExperiment.html). Consider this invented matrix:
 
-$$A=\begin{bmatrix}10&20\\30&40\\50&60\end{bmatrix}.$$
+```math
+A=\begin{bmatrix}10&20\\30&40\\50&60\end{bmatrix}.
+```
 
 It has **3 feature rows and 2 specimen columns**. The columns do **not** automatically represent two independent patients; specimen-to-person metadata must be checked.
 
 In a conventional linear regression, the design matrix $X$ instead uses **rows for observational units and columns for predictors** (including an intercept if fitted). Our separate four-person teaching example is:
 
-$$X=\begin{bmatrix}1&0\\1&1\\1&2\\1&3\end{bmatrix},\quad
+```math
+X=\begin{bmatrix}1&0\\1&1\\1&2\\1&3\end{bmatrix},\quad
 \boldsymbol\beta=\begin{bmatrix}\beta_0\\\beta_1\end{bmatrix},\quad
-\hat{\mathbf y}=X\boldsymbol\beta.$$
+\hat{\mathbf y}=X\boldsymbol\beta.
+```
 
 This $X$ has dimension $4\times2$; $\boldsymbol\beta$ is $2\times1$, so the predicted outcome is $4\times1$. Matrix multiplication fails if inner dimensions disagree. Never silently transpose a matrix solely to satisfy software; justify orientation by its scientific units.
 
@@ -109,8 +115,10 @@ This $X$ has dimension $4\times2$; $\boldsymbol\beta$ is $2\times1$, so the pred
 
 Matrix multiplication combines rows and columns through dot products. With our four-row design, the cross-product matrices are:
 
-$$X^{T}X=\begin{bmatrix}4&6\\6&14\end{bmatrix},\qquad
-X^{T}\mathbf y=\begin{bmatrix}11\\22\end{bmatrix}.$$
+```math
+X^{T}X=\begin{bmatrix}4&6\\6&14\end{bmatrix},\qquad
+X^{T}\mathbf y=\begin{bmatrix}11\\22\end{bmatrix}.
+```
 
 The algebraic least-squares solution to the **full-rank** normal equations is $(X^{T}X)\hat{\boldsymbol\beta}=X^{T}\mathbf y$. But a design in which every predictor value is the same cannot separately identify an intercept and that predictor's coefficient; the two columns lack independent information. That is **rank deficiency**.
 
@@ -131,11 +139,11 @@ Our fully invented teaching cohort contains four **independent conceptual units*
 
 A straight-line model predicts $\hat y_i=\beta_0+\beta_1x_i$. The ordinary least-squares criterion is the sum of squared residuals:
 
-$$\operatorname{SSE}(\beta_0,\beta_1)=\sum_{i=1}^{4}(y_i-\beta_0-\beta_1x_i)^2.$$
+$$\mathrm{SSE}(\beta_0,\beta_1)=\sum_{i=1}^{4}(y_i-\beta_0-\beta_1x_i)^2.$$
 
 Here $\bar x=1.5$, $\bar y=2.75$, $\sum(x_i-\bar x)^2=5$, and $\sum(x_i-\bar x)(y_i-\bar y)=5.5$. Thus $\hat\beta_1=5.5/5=\mathbf{1.1}$ and $\hat\beta_0=2.75-1.1(1.5)=\mathbf{1.1}$.
 
-Predictions are $(1.1,2.2,3.3,4.4)$; residuals $y_i-\hat y_i$ are $(-0.1,-0.2,0.7,-0.4)$; therefore $\operatorname{SSE}=\mathbf{0.7}$.
+Predictions are $(1.1,2.2,3.3,4.4)$; residuals $y_i-\hat y_i$ are $(-0.1,-0.2,0.7,-0.4)$; therefore $\mathrm{SSE}=\mathbf{0.7}$.
 
 This demonstrates regression arithmetic, **not** valid inference, causality or generalization. Four synthetic observations do not justify clinical interpretation, and the term “independent” is a design assumption, not something we learn from the algebra.
 
@@ -162,7 +170,7 @@ The Python and R labs compare independently implemented gradient descent with cl
 
 A logistic link maps a real-valued score to $(0,1)$:
 
-$$p(z)=\frac{1}{1+e^{-z}},\qquad \frac{dp}{dz}=p(z)\{1-p(z)\}.$$
+$$p(z)=\frac{1}{1+e^{-z}},\qquad \frac{dp}{dz}=p(z)\,\left(1-p(z)\right).$$
 
 At $z=0$, $p(0)=0.5$ and the derivative is $\mathbf{0.25}$. Large positive scores approach 1; large negative scores approach 0. Stable evaluation avoids direct exponentiation of a huge positive number where possible.
 
@@ -174,7 +182,7 @@ In actual cancer prediction, a modeled probability requires a defined **outcome*
 
 An integral can summarize a quantity accumulated over an interval. When we observe a small number of measurements at times $t_0<t_1<\dots<t_k$, we may approximate the area under an interpolated curve using trapezoids:
 
-$$\operatorname{AUC}_{\mathrm{trap}}=\sum_{j=0}^{k-1}(t_{j+1}-t_j)\frac{m_j+m_{j+1}}{2}.$$
+$$\mathrm{AUC}_{\mathrm{trap}}=\sum_{j=0}^{k-1}(t_{j+1}-t_j)\frac{m_j+m_{j+1}}{2}.$$
 
 For an **invented continuous index** with times $(0,1,2)$ weeks and values $(1,3,3)$ arbitrary units, the two trapezoids contribute $(1+3)/2=2$ and $(3+3)/2=3$, giving an approximate area of **5 index-unit weeks**.
 

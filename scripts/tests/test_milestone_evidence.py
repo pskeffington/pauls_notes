@@ -31,13 +31,21 @@ class MilestoneEvidenceTests(unittest.TestCase):
         counts = {}
         for gate in self.snapshot["gates"]:
             counts[gate["status"]] = counts.get(gate["status"], 0) + 1
-        self.assertEqual(counts, {"complete_bounded": 9, "in_review": 1, "planned": 2, "blocked": 1})
+        self.assertEqual(counts, {"complete_bounded": 9, "closed_unmerged": 1, "planned": 2, "blocked": 1})
 
-    def test_draft_pr_cannot_be_promoted_by_editing_status(self):
+    def test_closed_unmerged_pr_cannot_be_promoted_by_editing_status(self):
         snapshot = copy.deepcopy(self.snapshot)
         self.gate(snapshot, "D0")["status"] = "complete_bounded"
         problems = self.inspect(snapshot)
         self.assertTrue(any("delivery scope" in issue or "merge commit" in issue for issue in problems))
+
+    def test_closed_unmerged_state_keeps_branch_evidence_without_claiming_merge(self):
+        gate = self.gate(self.snapshot, "D0")
+        self.assertEqual(gate["status"], "closed_unmerged")
+        self.assertEqual(gate["delivery"], "closed_unmerged_branch_retained")
+        self.assertEqual(gate["merge_commit"], "")
+        self.assertTrue(any("**Incomplete — closed unmerged**" in line
+                            for line in self.roadmap.splitlines() if line.startswith("| D0 |")))
 
     def test_successful_ci_id_is_required_for_merged_scope(self):
         snapshot = copy.deepcopy(self.snapshot)

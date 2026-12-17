@@ -1,10 +1,10 @@
 # Paul's Notes
 
-**Cancer research · biomedical computing · reproducible machine learning**
+**Breast cancer investigation through data science, study design and reproducible research**
 
 Authored by Paul Skeffington · Compiled with OpenAI
 
-An open, methods-focused notebook for **research across all cancer types**, including molecular oncology, pathology/imaging, cancer epidemiology, computational biology and translational research. The **current worked case** uses a breast cancer teaching book and synthetic paired-specimen ML, with **TCGA-BRCA as the current data-source example under consideration**. Neither TCGA nor breast cancer limits this repository's research scope. Start with a research question, then build a documented, reproducibly checked analysis.
+Paul's Notes connects breast cancer biology, clinical data, study design, statistical analysis and reproducible scientific reporting. It is written for investigators who need to understand what a dataset measures, choose a defensible analysis and explain the resulting evidence. The methods support **research across all cancer types**; the **current worked case** uses breast cancer literature and explicitly synthetic examples, with **TCGA-BRCA as the current data-source example under consideration**.
 
 **Choose your route:** [Task-first navigation](docs/NAVIGATION.md) · [Learn by subject](03_learning/README.md) · [Research resources](06_RESOURCES/README.md) · [Computational oncology book](oncology/README.md). Start with the outcome you need, then use the linked method, example and verification evidence.
 
@@ -12,7 +12,9 @@ An open, methods-focused notebook for **research across all cancer types**, incl
 
 **Quick navigation:** [Start with your task](#start-here) · [Browse learning tracks](#learn-by-topic) · [Research scope](docs/cancer-research-scope.md) · [Research workflow](#follow-a-research-question) · [Run an example](#put-the-methods-to-work) · [Progress and limitations](#research-progress-and-boundaries)
 
-This repository is a **modular field guide for biomedical students and early-career researchers**. Read one section to answer a current question, then follow prerequisites or related links when useful; there is no required course order. Each subject overview points to focused lessons, runnable examples, expected outputs, and limitations. Start with the task table below or browse by topic.
+This repository is evolving into a **narrative, applied introduction to data science for researchers**, using breast-cancer research as its recurring example. Follow the [chapter sequence](03_learning/INTRODUCTION_TO_DATA_SCIENCE.md) from research question and study design through data preparation, exploration, statistical reasoning, prediction, and reproducible communication. Existing subject guides remain available for readers who need one method or example directly; chapter links distinguish established material from bridges still to be written. Breast-cancer teaching examples include synthetic data and published studies, with their provenance and limits stated. The book does not present synthetic results as patient evidence or clinical findings.
+
+**Starting a breast cancer investigation?** Follow the [investigator pathway](docs/NAVIGATION.md#breast-cancer-investigator-pathway) from question and dataset choice to endpoint specification, analysis and reporting. The [opening worked chapter](03_learning/INTRODUCTION_TO_DATA_SCIENCE.md#chapter-1--from-a-breast-cancer-question-to-an-interpretable-result) introduces that reasoning through an 80-participant synthetic response example; the [clinical-data chapter](oncology/chapters/CO-02-clinical-oncology-data.md) explains receptor labels, breast cancer endpoints and the different research uses of TCGA and WDBC.
 
 ## Biomedical statistics and original figures
 
@@ -20,14 +22,20 @@ Start with the [statistical method decision matrix](03_learning/bio_stats/BIOMED
 
 ## Computational Oncology textbook
 
-The [Computational Oncology: A Clinician–Scientist's Guide](oncology/README.md) is a developing **ten-part, 60-chapter ebook** with six drafted chapters, a [publication roadmap](oncology/ROADMAP.md), [machine-readable chapter manifest](oncology/book-manifest.json), and [section-linked reference registry](oncology/evidence/source-registry.json). The full manuscript remains in development and has not undergone peer review.
+The [Computational Oncology: A Clinician–Scientist's Guide](oncology/README.md) is a developing **ten-part, 60-chapter ebook** with seven drafted chapters, a [publication roadmap](oncology/ROADMAP.md), [machine-readable chapter manifest](oncology/book-manifest.json), and [section-linked reference registry](oncology/evidence/source-registry.json). The full manuscript remains in development and has not undergone peer review.
+
+## Historical breast cancer detection
+
+[A narrated history of breast cancer detection](history_of_breast_cancer_detection/README.md) traces selected imaging and screening milestones. Its teaching note distinguishes historical evidence from the hypothetical examples and limits of each study.
 
 ## Start here
 
-Choose the route that matches what you need; no weekly sequence is required. Each topic can be used on its own, and the final column gives optional next steps.
+**Reading the book from the beginning?** Start with the [Introduction to Data Science for Cancer Researchers](03_learning/INTRODUCTION_TO_DATA_SCIENCE.md), a chapter-by-chapter narrative using breast-cancer research examples. For a focused task, choose a row below and use its linked specialist guides.
 
 | I want to… | Start with | Then explore |
 | --- | --- | --- |
+| **Learn data science for cancer research from the beginning** | [Narrative chapter sequence](03_learning/INTRODUCTION_TO_DATA_SCIENCE.md) — research question to reproducible interpretation through breast-cancer examples | [Learning subjects](03_learning/README.md), [capstone roadmap](docs/learning-roadmap.md), and chapter links marking current material and planned bridges |
+| **Plan a breast cancer investigation** | [Investigator pathway](docs/NAVIGATION.md#breast-cancer-investigator-pathway) — question, measurements, endpoints, analysis and reporting | [Study-design guide](03_learning/bio_stats/CANCER_STUDY_DESIGN.md) and [protocol worksheet](templates/study-protocol.md) |
 | **Choose a cancer research question** | [Cancer research scope](docs/cancer-research-scope.md) — all cancer types, data modalities and study designs | [Independent study/data-access contract](docs/research-workflow.md) and [protocol template](templates/study-protocol.md) |
 | **Understand the current breast cancer example** | [Breast cancer book](06_RESOURCES/Genomics/BREAST_CANCER_60_GENE_COMPANION.md) — 12 chapters and 60 gene profiles | [Gene lookup](06_RESOURCES/Genomics/BREAST_CANCER_60_GENE_COMPANION.md#alphabetical-gene-lookup) and [pathways](06_RESOURCES/Genomics/GENE_PATHWAY_OVERVIEW.md) |
 | **Learn Rust from zero** | [Rust foundations course](03_learning/rust/README.md) — variables, borrowing, object-oriented patterns, Cargo and tests | [Research-oriented Rust engineering](03_learning/rust/06_breast_cancer_engineering.md) and [source-backed practices](02_biomedical_coding/RUST_CODING_BEST_PRACTICES.md) |
@@ -123,7 +131,7 @@ For a task-by-task index, use the [research resource guide](docs/resource-guide.
 
 - **Milestones and evidence:** [Dated status dashboard](docs/roadmap-gates.md#delivery-and-admission-snapshot-2026-10-17) and [machine-readable gate record](docs/milestone-evidence.toml) distinguish delivered software, draft code, data-access blockers, test evidence and scientific limits. Rust foundations, the book-aligned handbook, G3 inference parity (R3) and the Python configurable synthetic runner (R4) are delivered within bounded educational/software scope. Public-data privacy protections (D0) remain in draft review and TCGA-BRCA real-study admission (D1) is blocked.
 - **Established in this repository:** synthetic software demonstrations for person-grouped model comparison, tuning, plotting, robustness, repeated-cohort assessment, conditional uncertainty, and a matched-objective Rust training check. See the [roadmap gate ledger](docs/roadmap-gates.md) for what each test established and what it did not.
-- **Still separate work:** the new G4 [synthetic 24-month survival protocol](04_machine_learning/survival-protocol.md) and [data dictionary](04_machine_learning/survival-data-dictionary.md) are frozen **without running a G4 survival model**. G5 published-result reproduction requires its own source-specific protocol. Consult the [learning roadmap](docs/learning-roadmap.md) rather than treating a passing test as evidence of clinical validity.
+- **Still separate work:** G4 has a frozen synthetic 24-month Cox/KM assessment, two local deterministic runs with independent IPCW audits, and passing hosted regression tests. The hosted tests did not replay both complete frozen assessments; independent scientific review remains pending. See the [protocol](04_machine_learning/survival-protocol.md), [runner](04_machine_learning/validation/run_g4_survival.R), [validation record](04_machine_learning/evidence/g4-validation-2026-12-16.json), and [learning roadmap](docs/learning-roadmap.md). G5 published-result reproduction requires its own source-specific protocol. A passing software assessment is not clinical validation.
 - **Cancer data and privacy:** Source, file-level access, licensing/consent, privacy and publication review are **study-specific for every cancer dataset**. The TCGA-BRCA example uses the GDC's open/controlled distinction; its metadata-only adapter does not authorize that dataset or other providers. Keep participant-linked records, controlled data and credentials out of this public repository. See [cancer research scope](docs/cancer-research-scope.md#dataset-agnostic-privacy-with-source-specific-adapters) and [data/access contract](docs/research-workflow.md#2-specify-input-and-access-contracts).
 - **Model use:** current examples are **research and education only**, not validated for any cancer diagnosis, screening, therapy selection, prognosis or clinical decision support. Synthetic classification results are not findings about human tumors.
 
@@ -183,4 +191,4 @@ Use the [study protocol](templates/study-protocol.md) to plan a study, the [data
 
 ---
 
-[All resources](06_RESOURCES/README.md) · [Contributing and validation](CONTRIBUTING.md) · [License](LICENSE)
+[All resources](06_RESOURCES/README.md) · [Contributing and validation](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [License](LICENSE)

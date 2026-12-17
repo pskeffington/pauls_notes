@@ -56,9 +56,11 @@ A **ratio** compares two quantities, such as 12 laboratory assays to 8 tissue sp
 
 Suppose 18 of 60 eligible people in invented Group A have a protocol-defined response. The descriptive response proportion is:
 
-$$p_A=\frac{18}{60}=0.30=30\%.$$
+$$p_A=\frac{18}{60}=0.30$$
 
-The denominator is the number of eligible **people**, not the number of scans or biopsies. If Group B contains 12 responders out of 60 eligible people, then $p_B=12/60=0.20=20\%$. The bare number “18 responders” cannot support a meaningful proportion without knowing who was eligible, how response was defined, and whether response status was ascertained.
+This is a response proportion of 30%.
+
+The denominator is the number of eligible **people**, not the number of scans or biopsies. If Group B contains 12 responders out of 60 eligible people, then $p_B=12/60=0.20$, or 20%. The bare number “18 responders” cannot support a meaningful proportion without knowing who was eligible, how response was defined, and whether response status was ascertained.
 
 The CDC distinguishes ratios and proportions precisely; clinical response definitions should be obtained from the relevant protocol rather than inferred from arithmetic.
 
@@ -171,11 +173,9 @@ For expression matrices and multi-feature modeling, see the [existing visual ML 
 
 A fictional oncology research program reports three pieces of information:
 
-| Question | Numerator | Denominator | Correct arithmetic |
-| --- | ---: | ---: | --- |
-| How many new cancers per 100,000 population in one year? | 24 diagnoses | 80,000 eligible population | 30 per 100,000 population in that year |
-| What was the observed first-recurrence rate during follow-up? | 12 events | 600 at-risk person-years | 20 per 1,000 person-years |
-| What fraction of people in a separate response cohort met a response definition? | 18 responders | 60 eligible people | 30% |
+- New cancers per 100,000 population in one year: $24/80{,}000\times100{,}000=30$ per 100,000 population during that year.
+- First-recurrence rate during follow-up: $12/600=0.02$ events/person-year, or 20 per 1,000 person-years.
+- Responders in a separate cohort: $18/60=0.30$, or 30% of eligible people.
 
 The calculations are numerically straightforward. Their **scientific interpretations differ**: new cancer incidence, event density during follow-up, and a descriptive proportion of eligible responders are not interchangeable quantities. This is why every analysis record must include the endpoint, unit, numerator, denominator, source, ascertainment period and relevant sampling restrictions.
 
@@ -223,7 +223,7 @@ Work each question on paper, state its *unit*, and then reproduce it in either l
 ## 13. Answer key, interpretation and common failures
 
 1. $E=45\times40{,}000/100{,}000=\mathbf{18}$ implied events; the numerator and denominator must describe the same population and period.
-2. $21/70=0.30=\mathbf{30\%}$.
+2. $21/70=0.30$, or **30%**.
 3. $14/70=0.20$, so the difference is **10 percentage points** and $0.30/0.20=\mathbf{1.5}$. Without a valid comparative design, these are descriptive associations.
 4. $8/320\times1{,}000=\mathbf{25}$ events per 1,000 person-years; time at risk rather than one-time eligible people is the denominator.
 5. $1.8\text{ cm}\times 10=\mathbf{18\text{ mm}}$; do not invent more precise measurement digits.

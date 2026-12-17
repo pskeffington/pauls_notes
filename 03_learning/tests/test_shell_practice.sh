@@ -56,6 +56,27 @@ reject "$input" Alpha "$work/input-link.tsv"
 reject "$input" Unsupported "$work/no-category.tsv"
 reject "$input" Alpha
 reject "$work/missing.tsv" Alpha "$work/no-input.tsv"
+
+# Simulate another writer creating the destination after the last check.
+race_bin="$work/race-bin"
+mkdir "$race_bin"
+cat > "$race_bin/mv" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ "$#" -eq 4 && "$1" == -n && "$2" == -- ]]; then
+  case "$3" in
+    */.record-selection.*) printf 'concurrent sentinel\n' > "$4" ;;
+  esac
+fi
+exec /bin/mv "$@"
+EOF
+chmod u+x "$race_bin/mv"
+race_output="$work/raced-output.tsv"
+if PATH="$race_bin:$PATH" bash "$filter" "$input" Alpha "$race_output" >/dev/null 2>&1; then
+  printf 'Filter replaced a concurrently created output\n' >&2; exit 1
+fi
+[[ $(cat "$race_output") == 'concurrent sentinel' ]]
+
 for type in duplicate header value category fields; do
   case "$type" in
     duplicate) printf 'record_id\tpanel\tsignal_au\nX\tAlpha\t4\nX\tBeta\t6\n' ;;

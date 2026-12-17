@@ -4,7 +4,7 @@
 
 **Purpose:** Change validated numeric experiment variables and rerun a complete **synthetic-only** machine-learning research example. The same educational principles apply across oncology, but this code is **not** a clinical tool or a general real-data ingestion service. Its current fixture illustrates a *fictional paired breast-specimen category*, **not** an analysis of TCGA-BRCA or another cancer dataset.
 
-This teaching lab was extracted from the [draft public-data/privacy PR #7](https://github.com/pskeffington/pauls_notes/pull/7) so **R4 scientific software delivery can be reviewed independently of D0 repository administration**. It contains no GDC API adapter, no patient-data reader and no permission to fit real cancer data. The draft GDC metadata preflight still applies only to the TCGA-BRCA example and remains separate.
+This teaching lab was extracted from the [now-closed, unmerged public-data/privacy PR #7](https://github.com/pskeffington/pauls_notes/pull/7) so **R4 scientific software delivery can be reviewed independently of D0 repository administration**. It contains no GDC API adapter, no patient-data reader and no permission to fit real cancer data. The proposed GDC metadata preflight on the retained PR #7 branch still applies only to the TCGA-BRCA example and remains separate.
 
 ## Configure and execute
 

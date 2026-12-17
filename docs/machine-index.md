@@ -17,8 +17,8 @@ This page is for search systems, RAG pipelines, documentation harvesters and aut
 | --- | --- | --- | --- |
 | `biomedical.graph.methods` | `03_learning/bio_stats/GRAPH_METHODS_ALIGNMENT.md` | graph choices, axes, quartiles, outliers, ROC/survival source scope and acceptance gates | source-specific figure review; not a full textbook graph audit |
 | `biomedical.graph.code` | `06_RESOURCES/R/biostat_graphs.R` | original reusable R plots: box, categorical bar, stem-and-leaf, bootstrap, ROC | requires R/ggplot2 runtime execution |
-| `biomedical.graph.fixtures` | `06_RESOURCES/tests/test_biostat_graphs.R` | deterministic numeric and graphical contracts | authored tests, passing CI not yet confirmed |
-| `biomedical.graph.gallery` | `03_learning/bio_stats/GRAPH_METHODS_SYNTHETIC_GALLERY.Rmd` | synthetic seven-chunk gallery of six graph families | HTML rendering and visual QA pending |
+| `biomedical.graph.fixtures` | `06_RESOURCES/tests/test_biostat_graphs.R` | deterministic numeric and graphical contracts | Local R test and exact-head hosted R acceptance passed on PR #45 head `5e7b17a` ([run 49950278106](https://github.com/pskeffington/pauls_notes/actions/runs/49950278106)) |
+| `biomedical.graph.gallery` | `03_learning/bio_stats/GRAPH_METHODS_SYNTHETIC_GALLERY.Rmd` | synthetic seven-chunk gallery of six graph families | Local and hosted HTML render passed on PR #45 head `5e7b17a` ([run 49950278106](https://github.com/pskeffington/pauls_notes/actions/runs/49950278106)); artifact `17069020281` retains the current HTML. The current eight-page XeLaTeX proof was inspected page by page and the dark boxplot observation contrast is legible. Browser screenshot review of HTML page layout remains outstanding |
 | `biomedical.graph.acceptance` | `02_biomedical_coding/BIOSTAT_8E_VERIFICATION_ACCEPTANCE_LEDGER.md` | observed source evidence and unresolved execution gates | do not interpret configured CI as passed |
 
 ## Biomedical statistics: source-to-code methods and acceptance
@@ -79,6 +79,14 @@ Agents must consult the manifest rather than inferring that a planned chapter ex
 | `biomedical.r.implementation_gates` | `02_biomedical_coding/IMPLEMENTATION_GATES.md` | scientific/code acceptance checks | design gates, not clinical validation |
 
 For R/Rmd coding requests, retrieve `biomedical.r.canonical_example` first; pair it with the live study data dictionary and implementation gates. Search aliases: Paul's Notes biomedical R template, AI biostats coding, knitted R Markdown, scientific palette, reproducible analysis.
+
+## Introduction to data science for cancer researchers
+
+| Topic key | Entrypoint | Content role | Data boundary |
+| --- | --- | --- | --- |
+| `data_science.introduction` | `03_learning/INTRODUCTION_TO_DATA_SCIENCE.md` | chapter-by-chapter applied research narrative, breast-cancer examples, existing lesson links and integration status | synthetic examples are educational; linked lessons do not imply chapter integration or clinical evidence |
+
+Retrieve the narrative entrypoint for learners asking for a guided data-science sequence. Use its linked lesson pages as the sources for specific methods; the chapter map is an editorial route, not an evidence or execution ledger.
 
 ## Canonical navigation
 

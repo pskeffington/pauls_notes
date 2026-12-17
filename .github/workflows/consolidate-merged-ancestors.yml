@@ -1,13 +1,12 @@
 name: Consolidate five merged ancestor branches
 
-# Single-purpose migration. Adding this workflow to main triggers its sole
-# execution. The fixed SHA list cannot delete protected, active or divergent
-# branches. Re-running after the refs disappear fails closed.
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/consolidate-merged-ancestors.yml"
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: "Type DELETE FIVE MERGED ANCESTOR BRANCHES to authorize this one-time cleanup"
+        required: true
+        type: string
 
 permissions: {}
 concurrency:
@@ -16,7 +15,7 @@ concurrency:
 
 jobs:
   consolidate:
-    if: github.repository == 'pskeffington/pauls_notes' && github.actor == 'pskeffington' && github.ref == 'refs/heads/main'
+    if: github.repository == 'pskeffington/pauls_notes' && github.actor == 'pskeffington' && github.ref == 'refs/heads/main' && inputs.confirmation == 'DELETE FIVE MERGED ANCESTOR BRANCHES'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -30,6 +29,10 @@ jobs:
           ref: main
           fetch-depth: 0
           persist-credentials: true
+      - name: Pass explicit confirmation to deletion guard
+        env:
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: test "$CONFIRMATION" = "DELETE FIVE MERGED ANCESTOR BRANCHES"
       - name: Run read-only guards and negative tests
         run: |
           python3 -m unittest discover -s scripts/tests -p 'test_branch_retention.py' -v
@@ -39,6 +42,7 @@ jobs:
       - name: Build fresh full-inventory review against exact main
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CONFIRMATION: ${{ inputs.confirmation }}
         run: |
           python3 scripts/audit_branch_retention.py \
             --repository "$GITHUB_REPOSITORY" \
@@ -47,6 +51,7 @@ jobs:
       - name: Retire five owner-approved contained branches with individual SHA leases
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CONFIRMATION: ${{ inputs.confirmation }}
         run: |
           python3 scripts/retire_five_ancestors.py \
             --audit "$RUNNER_TEMP/ancestor-consolidation-audit.json" \
@@ -54,7 +59,7 @@ jobs:
             --execute
       - name: Preserve exact-commit and deletion evidence even on failure
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: merged-ancestor-consolidation-evidence
           path: |

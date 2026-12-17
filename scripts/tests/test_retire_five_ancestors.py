@@ -14,14 +14,30 @@ from retire_five_ancestors import (
 
 
 class AncestorCleanupTests(TestCase):
+    def test_remote_cleanup_workflows_require_manual_confirmation(self):
+        root = Path(__file__).resolve().parents[2]
+        required = {
+            ".github/workflows/consolidate-merged-ancestors.yml":
+                "DELETE FIVE MERGED ANCESTOR BRANCHES",
+            ".github/workflows/consolidate-squash-equivalent.yml":
+                "DELETE 18 SNAPSHOT-EQUIVALENT BRANCHES",
+        }
+        for relative, confirmation in required.items():
+            source = (root / relative).read_text(encoding="utf-8")
+            with self.subTest(workflow=relative):
+                self.assertIn("workflow_dispatch:", source)
+                self.assertNotIn("\n  push:", source)
+                self.assertIn(confirmation, source)
+
     def good_env(self):
         return {
             "GITHUB_REPOSITORY": "pskeffington/pauls_notes",
             "GITHUB_ACTOR": "pskeffington",
             "GITHUB_REF": "refs/heads/main",
-            "GITHUB_EVENT_NAME": "push",
+            "GITHUB_EVENT_NAME": "workflow_dispatch",
             "GITHUB_SHA": "a"*40,
             "GITHUB_TOKEN": "offline-test-only",
+            "CONFIRMATION": "DELETE FIVE MERGED ANCESTOR BRANCHES",
         }
 
     def test_only_five_original_merged_ancestors(self):
@@ -34,7 +50,8 @@ class AncestorCleanupTests(TestCase):
         for field, value in (
             ("GITHUB_ACTOR", "another-user"),
             ("GITHUB_REF", "refs/heads/feature"),
-            ("GITHUB_EVENT_NAME", "workflow_dispatch"),
+            ("GITHUB_EVENT_NAME", "push"),
+            ("CONFIRMATION", "wrong confirmation"),
             ("GITHUB_REPOSITORY", "another/repo"),
             ("GITHUB_SHA", ""),
             ("GITHUB_TOKEN", ""),

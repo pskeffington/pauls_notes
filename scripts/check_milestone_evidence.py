@@ -23,11 +23,12 @@ REQUIRED_FIELDS = {
     "next_action", "learner_mastery", "clinical_use_authorized",
     "real_patient_training_authorized",
 }
-STATES = {"complete_bounded", "in_review", "planned", "blocked"}
+STATES = {"complete_bounded", "in_review", "closed_unmerged", "planned", "blocked"}
 TRACKS = {"scientific_software", "rust_education", "rust_engineering", "data_governance"}
 STATE_LABEL = {
     "complete_bounded": "**Complete (bounded)**",
     "in_review": "**In review",
+    "closed_unmerged": "**Incomplete — closed unmerged**",
     "planned": "**Planned**",
     "blocked": "**Blocked**",
 }
@@ -107,11 +108,12 @@ def inspect(snapshot, roadmap, root=ROOT):
         state = gate["status"]
         expected_delivery = {
             "complete_bounded": "main", "in_review": "draft_pr_only",
+            "closed_unmerged": "closed_unmerged_branch_retained",
             "planned": "not_implemented", "blocked": "not_implemented",
         }[state]
         if gate["delivery"] != expected_delivery:
             errors.append(f"{ident}: status falsely claims the wrong delivery scope")
-        if state in {"complete_bounded", "in_review"}:
+        if state in {"complete_bounded", "in_review", "closed_unmerged"}:
             if pr == 0 or ci == 0 or not gate["ci_workflow"] or not SHA.fullmatch(gate["reviewed_head"]):
                 errors.append(f"{ident}: missing traceable PR head or CI run")
             if state == "complete_bounded":
@@ -124,9 +126,9 @@ def inspect(snapshot, roadmap, root=ROOT):
                         errors.append(f"{ident}: recorded committed {key} not found")
             else:
                 if gate["merge_commit"] != "":
-                    errors.append(f"{ident}: draft PR must not assert a merged revision")
+                    errors.append(f"{ident}: unmerged PR must not assert a merged revision")
                 if not safe_path(gate["evidence_path"]):
-                    errors.append(f"{ident}: draft PR must identify its branch evidence")
+                    errors.append(f"{ident}: unmerged PR must identify its branch evidence")
         else:
             if pr or ci or gate["merge_commit"] or gate["reviewed_head"] or gate["evidence_path"] or gate["ci_workflow"]:
                 errors.append(f"{ident}: a planned or blocked milestone has no accepted execution evidence")
@@ -185,7 +187,7 @@ def main():
         for message in problems:
             print("FAILED milestone evidence: " + message, file=sys.stderr)
         raise SystemExit(1)
-    print("PASS: 13 roadmap gates; 9 bounded completions, 1 draft, 2 planned, 1 blocked; source and CI provenance structurally consistent")
+    print("PASS: 13 roadmap gates; 9 bounded completions, 1 closed-unmerged gate, 2 planned, 1 blocked; source and CI provenance structurally consistent")
     print("NOTE: offline check only; verify current GitHub CI/PR state and independent permissions before changing gate labels")
 
 

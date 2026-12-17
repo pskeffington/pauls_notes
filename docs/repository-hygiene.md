@@ -2,6 +2,34 @@
 
 [Home](../README.md) · [Contributing](../CONTRIBUTING.md) · [Git/GitHub from zero to push](../03_learning/git-github-from-zero-to-push.md) · [Scientific milestone gates](roadmap-gates.md)
 
+## Current branch inventory — refreshed 2026-12-17
+
+The latest read-only GitHub branch/PR inventory and ancestry audit was observed at `2026-12-17T02:53:02Z` against public `main` `15234a4e63d30c33b6bc2f44e673c37bad3125a0`. The exact default-branch tree scan skipped zero tracked text files. The repository has nine named branch heads. Current heads and dispositions are:
+
+| Branch | Head at audit | Audit disposition | Consolidation action |
+| --- | --- | --- | --- |
+| `main` | `15234a4e63d30c33b6bc2f44e673c37bad3125a0` | `default_hold` | Preserve integration target. |
+| `codex/modernization-math-security-review` | `6b2806ef82857e77abe0100ce7e61683fce9704a` | `active_pr_hold` (#45) | Draft consolidation PR; branch ancestry was unverified in the exact-main audit checkout. |
+| `docs/data-science-narrative-intro` | `080e80aa18f2659129d67077553c4f199aa30b4c` | `active_pr_hold` (#42) | Preserve open draft PR. |
+| `docs/r-public-omics-practices-20261212` | `d7518770d71a677773764daec6b6d6b83e363439` | `unresolved_hold` (closed unmerged #44) | Unique changes were consolidated into #45; retain this divergent ref pending external-reference and exact-SHA owner review. |
+| `docs/g4-frozen-synthetic-survival-protocol-20261017` | `94874cb9bbc1a7d427fa229870d7a4ca57e006e1` | `frozen_protocol_hold` (#18) | Preserve frozen protocol and downstream references. |
+| `feat/config-driven-ml-research-toolkit` | `6bd32527624eabff9772771077120fa668bd332f` | `unresolved_hold` (closed unmerged #7) | Preserve unresolved D0 work and its security/privacy gates. |
+| `feat/g4-survival-execution-20261017` | `57f0bcf6bd890647c08f207ca1ba814c81be2b80` | `unresolved_hold` (closed unmerged #19) | Preserve historical G4 implementation for reconciliation; this branch audit does not establish that it is superseded. |
+| `work/biomedical-learning` | `f0f884df6d337ea74c886ea4022a946bee43be46` | `legacy_work_hold` | Its head is contained in `main`; retain pending reference/owner review. |
+| `work/learning-check-coverage` | `f6ca7be8362882ae61d1f4a667b7ba4cdc4f5686` | `legacy_work_hold` | Five branch-only commits remain divergent; reconcile before any retirement decision. |
+
+The refreshed comparison confirms disposition counts: `active_pr_hold: 2`, `default_hold: 1`, `frozen_protocol_hold: 1`, `legacy_work_hold: 2`, and `unresolved_hold: 3`. PRs #42 and #45 are open drafts; #44 is closed unmerged. The source scan and current PR-body scan found zero branch-qualified links matching any non-default branch head. Effective ruleset `29759393` is active on `main`, requiring PRs plus up-to-date `check-docs`, Gitleaks and `data-boundary` checks and blocking deletion/force-push; the ruleset requires zero approving reviews because the repository has one collaborator. The branch heads for closed unresolved PRs #7, #19 and #44 remain available and are retained. Ancestry comparison confirms `work/biomedical-learning` is contained in current `main`, while `work/learning-check-coverage` has five branch-only commits. All nine refs remain on hold; no remote branch was deleted, merged, or rewritten. The audit does not inspect issues/comments, external bookmarks, forks, or other repositories; branch-only commit counts do not establish that changes are safe to discard.
+
+**Follow-on head update (2026-12-16):** The branch advanced to `35e7c793cdaff8e03959215098cdb93d82b58da5` under draft PR #45. A fresh read-only audit on `2026-12-16T23:43:13Z` scanned the exact `main` checkout `15234a4e63d30c33b6bc2f44e673c37bad3125a0`, all nine advertised branch heads and all PR bodies; it skipped zero tracked text files. Current dispositions remain three active PR holds, one default hold, one frozen-protocol hold, two legacy holds and two unresolved holds. The consolidation branch remains an active PR hold. No branch was merged, deleted or rewritten. A machine-readable copy was emitted to a temporary path for this audit; the tracked summary above records the observed dispositions. The audit is read-only and does not authorize retirement.
+
+**Follow-on head update (2026-12-17):** The consolidation head advanced to `37921d862b5d97c2ce6f8710bbe2335c6054089f`. A fresh read-only audit at `2026-12-17T00:13:20Z` again scanned exact `main` `15234a4e63d30c33b6bc2f44e673c37bad3125a0`, all nine advertised heads and all PR bodies, with zero skipped tracked text files. The audit reports three active PR holds (#42/#44/#45), one default hold, one frozen protocol hold, two legacy holds and two unresolved holds; it emits no retirement candidates. Local checkout has only `codex/modernization-math-security-review` and `main`, with a clean worktree. No remote branch was merged, deleted or rewritten. The unmerged PRs, frozen protocol, D0/G4 work and legacy heads remain preserved; this read-only audit does not authorize retirement.
+
+**Latest follow-on audit (2026-12-17T02:53:02Z):** The consolidation branch was at `d8d76a3e3a7db606008b675ce554c6b581e0c445`. The read-only audit scanned exact `main` `15234a4e63d30c33b6bc2f44e673c37bad3125a0`, nine advertised heads, all PR bodies, and the complete tracked text tree (zero skipped files). It classified two active PR holds (#42/#45), one default hold, one frozen protocol hold, two legacy holds and three closed-unmerged unresolved-work holds (#7/#19/#44). The `#45` branch ancestry was unverified in the exact-main audit checkout; no other branch met retirement criteria. No branch was merged, deleted or rewritten. Effective ruleset `29759393` is active; its review-count and D0 limitations are described above. This audit does not inspect issue/PR comments, external bookmarks, forks, or other repositories.
+
+**Main-branch enforcement follow-up (2026-12-17):** After that branch-retention snapshot, active repository ruleset `29759393` was updated and read back through GitHub's effective branch-rules endpoint. It applies only to `refs/heads/main`, has no bypass actors, and requires pull requests plus up-to-date `check-docs`, `Scan files and Git history for secrets`, and `data-boundary` GitHub Actions checks (`integration_id: 15368`). It dismisses stale approvals, requires review-thread resolution, and blocks deletion and force-push; merge, squash, and rebase remain allowed. The repository currently has one collaborator, so the policy requires zero approving reviews and does not enforce independent human review. The new `data-boundary` context passed on exact PR #45 head `0c1cb8e7f6a347683f9be0af2e7cd0815b184990`; all triggered jobs passed, while conditional `full` was skipped. Issue #8 remains open for independent review and remaining security gates. This ruleset update does not change the earlier branch-retention audit timestamp or its branch inventory.
+
+The modernization branch is pushed at `6b2806ef82857e77abe0100ce7e61683fce9704a` and tracked by draft PR #45, not merged into `main`. Keep it in draft while the documented math-render, security and scientific review gates remain open. Do not merge draft PR #42 or closed, unresolved historical work as part of general cleanup.
+
 ## Initial branch audit — 2026-11-09 15:55 UTC
 
 The read-only classifier ran against `main` at `92091b1adfac9527878b32709798d35fe3d79054`, using a full-history clone, the live GitHub branch/PR inventory, and a complete default-tree scan (**zero skipped text files**). At that snapshot it found 18 branches: **11 `active_pr_hold`**, **2 `legacy_work_hold`**, **1 `frozen_protocol_hold`**, **2 `diverged_history_hold`**, **1 `unresolved_hold`**, and `main` (`default_hold`). This snapshot predates creation of this guide's branch and PR #40. The classifier never deletes refs and its output is not approval.
@@ -64,13 +92,13 @@ The classifier reported `default_hold: 1`, `frozen_protocol_hold: 1`, `unresolve
 
 **Audit date:** 2026-10-17. **Scope:** `pskeffington/pauls_notes` GitHub branch/PR snapshot and contributor tooling after [beginner Git guide PR #20](https://github.com/pskeffington/pauls_notes/pull/20) merged into `main` (squash merge `c40d8f3f1472d2f0266069aa5e0030930faf93dc`). This is a dated audit, not continuous monitoring.
 
-## Current branch / PR inventory
+## Historical branch / PR inventory at 2026-10-17
 
 On audit, GitHub exposed **22 remote branches**:
 
 | Category | Count | Verified disposition |
 | --- | ---: | --- |
-| Main | 1 | Protected integration target; no force-push/history rewrite |
+| Main | 1 | Default integration target; protection status was not reverified in this historical snapshot |
 | Open PR heads | 2 | [#7 D0](https://github.com/pskeffington/pauls_notes/pull/7) (`feat/config-driven-ml-research-toolkit`) and [#19 G4](https://github.com/pskeffington/pauls_notes/pull/19) (`feat/g4-survival-execution-20261017`) stay intact for review |
 | Historical heads of merged PRs | 17 | #1–#6, #9–#18 and #20 are **merged**; remote branch deletion remains a separate, reference-aware task |
 | Legacy working branches | 2 | `work/biomedical-learning` has no commits ahead of `main` and is 62 behind at audit; `work/learning-check-coverage` is **5 ahead / 62 behind** and must be reviewed for unmerged work |
@@ -107,7 +135,7 @@ For a new review, use the [PR template](../.github/pull_request_template.md), fo
 
 ## Open policy boundaries
 
-The current `main` has only basic ignored runtime outputs. A more comprehensive cancer-wide ignore/scanning and source admission system is proposed in **draft D0 PR #7**; until its protection rules, history review, security checks and privacy approval are independently accepted, do **not** claim that these measures are enforced on `main`. **D1 real TCGA-BRCA study admission remains blocked.** G4's synthetic survival execution [draft PR #19](https://github.com/pskeffington/pauls_notes/pull/19) likewise cannot count as a passed independent numerical replay yet.
+The current `main` has only basic ignored runtime outputs. A more comprehensive cancer-wide ignore/scanning and source admission system was proposed in **closed, unmerged D0 PR #7**. A replacement data-boundary scanner and workflow are in draft PR #45; its local scans and hosted check pass, and the context is now required by the main ruleset. Independent privacy review remains pending. The heuristic scans registered structured assets and text layers in SVG/PPTX but does not inspect embedded images, perform OCR, scan all prose for identifiers or cover Git history. **D1 real TCGA-BRCA study admission remains blocked.** G4's synthetic survival execution proposal from [closed, unmerged PR #19](https://github.com/pskeffington/pauls_notes/pull/19) likewise cannot count as a passed independent numerical replay yet.
 
 
 ## Legacy-work reconciliation and CI cleanup — 2026-10-17 follow-up
@@ -142,7 +170,7 @@ Alternatively, open **GitHub Actions → Read-only branch retention audit → Ru
 | Report decision | Interpretation |
 | --- | --- |
 | `default_hold` / `protected_hold` | Keep integration/protected branch |
-| `active_pr_hold` | Keep open PR head, including D0/G4 |
+| `active_pr_hold` | Keep the currently open PR head associated with the branch |
 | `frozen_protocol_hold` | Keep G4 protocol branch until explicit freeze/reference review |
 | `legacy_work_hold` | Keep reviewed-but-not-deletion-approved `work/` branch |
 | `referenced_hold` | Known direct GitHub branch URL still present in scanned text/PR bodies |
@@ -176,7 +204,7 @@ The legacy `work/biomedical-learning` branch is also contained in `main` but rem
 
 ## Single-branch retirement after explicit approval
 
-A separate [Guarded historical branch retirement](../.github/workflows/guarded-branch-retirement.yml) GitHub Actions workflow can delete **one historical branch per manual dispatch**. It cannot run on pull requests or ordinary pushes. It is restricted to the `pskeffington` actor on `main`, and it has a fixed reviewed allowlist of only the five branch/SHA pairs in the preceding table. Do not add the frozen G4 protocol, D0/G4 draft heads or divergent/legacy branches to this allowlist without a separately reviewed evidence record.
+A separate [Guarded historical branch retirement](../.github/workflows/guarded-branch-retirement.yml) GitHub Actions workflow can delete **one historical branch per manual dispatch**. It cannot run on pull requests or ordinary pushes. It is restricted to the `pskeffington` actor on `main`, and it has a fixed reviewed allowlist of only the five branch/SHA pairs in the preceding table. Do not add the frozen G4 protocol, closed-unmerged D0/G4 heads or divergent/legacy branches to this allowlist without a separately reviewed evidence record.
 
 A maintainer must complete all of the following before dispatch:
 
@@ -202,7 +230,7 @@ The workflow uses `contents: write` **only in the manual retirement job**, with 
 
 The request to consolidate historical work should **not merge old PR branches again**: PRs #1–#5 were already merged, their original commit tips are ancestors of current `main`, and their GitHub PR-head SHAs exactly match the live branch refs. Re-merging would introduce no new source and risks stale content. The other 16 historical branch heads remain distinct Git histories after squash merges; their matching PR merges are preserved, but the separate histories are **not** silently merged or deleted.
 
-A one-time [SHA-leased ancestor consolidation](../.github/workflows/consolidate-merged-ancestors.yml) is configured to run **only when its new workflow file is merged to `main`**, and only for the five reviewed source branch tips in `scripts/confirm_branch_retirement.py`. All five exact owner-authored approvals were recorded individually in [Issue #22](https://github.com/pskeffington/pauls_notes/issues/22). Checks include the exact current default-branch snapshot, no skipped source scans, merged PR/head parity, PR-body/source file references, Git ancestry, Issue #22 approvals, preserved research and legacy branch heads, and per-branch `--force-with-lease` Git deletion. A preflight must succeed for **all five before any ref can be removed**; a failure can leave a partial retirement and is retained in the workflow's receipt. No branch cleanup alters models, data admissions, or historical merged commits.
+A one-time [SHA-leased ancestor consolidation](../.github/workflows/consolidate-merged-ancestors.yml) is owner-only and requires a manual `workflow_dispatch` on `main` plus the exact phrase `DELETE FIVE MERGED ANCESTOR BRANCHES`; merging its workflow file does not run cleanup. It is limited to the five reviewed source branch tips in `scripts/confirm_branch_retirement.py`. All five exact owner-authored approvals were recorded individually in [Issue #22](https://github.com/pskeffington/pauls_notes/issues/22). Checks include the exact current default-branch snapshot, no skipped source scans, merged PR/head parity, PR-body/source file references, Git ancestry, Issue #22 approvals, preserved research and legacy branch heads, and per-branch `--force-with-lease` Git deletion. A preflight must succeed for **all five before any ref can be removed**; a failure can leave a partial retirement and is retained in the workflow's receipt. No branch cleanup alters models, data admissions, or historical merged commits.
 
 The one-time workflow retains a 90-day JSON audit and receipt under GitHub Actions. After it runs, the operator must verify the resulting branch list and the retained branches, link the workflow run in Issue #22, and optionally dispatch the independent read-only branch audit. Deleting a merged source branch never erases its already-reachable commits. Unindexed external bookmarks or stale links cannot be exhaustively discovered.
 
@@ -215,9 +243,9 @@ The earlier [manual-only retirement workflow](../.github/workflows/guarded-branc
 
 **Independent evidence recorded before this change:** For each of merged PRs **#6, #9–#17, #20–#21, and #23–#28** (18 historical branches), the original head and immutable squash-merge commit had identical complete Git file trees: the same paths, blob object IDs and file modes, with no truncated source-tree response. GitHub's preserved `refs/pull/N/head` also matched each of the 18 original branch tips. Thus the original file snapshot is already represented by an ancestor merge commit on `main`, and the original PR tip remains accessible separately from the ordinary `refs/heads/` branch.
 
-**Never delete/remerge without that evidence.** The [frozen G4 protocol PR #18](https://github.com/pskeffington/pauls_notes/pull/18) is deliberately **excluded**, despite its matching file-tree snapshot: active downstream G4 implementation references and protocol freeze review take priority. Active [D0 #7](https://github.com/pskeffington/pauls_notes/pull/7) and [G4 #19](https://github.com/pskeffington/pauls_notes/pull/19) draft heads and both legacy `work/` heads also remain excluded.
+**Never delete/remerge without that evidence.** At the time of this 2026-10-18 snapshot, the [frozen G4 protocol PR #18](https://github.com/pskeffington/pauls_notes/pull/18) is deliberately **excluded**, despite its matching file-tree snapshot: active downstream G4 implementation references and protocol freeze review take priority. The then-open D0 #7 and G4 #19 heads and both legacy `work/` heads also remain excluded. PRs #7 and #19 later closed unmerged; their branches remain retained under the current audit.
 
-The one-time [squash-equivalent consolidation workflow](../.github/workflows/consolidate-squash-equivalent.yml) executes only when its workflow file is first added to `main`, from an owner-authored `main` push. It performs the following **before any** of the 18 SHA-leased ref removals:
+The one-time [squash-equivalent consolidation workflow](../.github/workflows/consolidate-squash-equivalent.yml) is owner-only and requires a manual `workflow_dispatch` on `main` plus the exact phrase `DELETE 18 SNAPSHOT-EQUIVALENT BRANCHES`; merging its workflow file does not run cleanup. It performs the following **before any** of the 18 SHA-leased ref removals:
 
 - Verify the current complete `main` source scan has no skipped text files and no branch-dependent GitHub URLs in scanned tracked text or PR descriptions.
 - Verify the fixed list of 18 original branch SHAs, recorded merged-PR identities, and that the original head SHA exactly equals `refs/pull/N/head`.
@@ -231,3 +259,12 @@ The one-time [squash-equivalent consolidation workflow](../.github/workflows/con
 **Important distinction:** This one-time, evidence-gated batch is a separate cleanup from the five ancestry-contained branches removed in [consolidation PR #28](https://github.com/pskeffington/pauls_notes/pull/28). The [independent read-only branch-retention audit](../.github/workflows/branch-retention-audit.yml) intentionally continues classifying squash-divergent histories as `diverged_history_hold` for its default general-purpose policy. The special one-time workflow requires stronger *full-snapshot equivalence* and PR-ref retention; it does not broadly weaken that policy or authorize unknown branches.
 
 After the one-time workflow completes, review its success/partial-failure receipt, verify actual remote branch inventory and preserved PR refs, and record the result in [Issue #22](https://github.com/pskeffington/pauls_notes/issues/22). Until execution evidence confirms it, do **not** claim all 18 were removed. The G4, D0 and D1 scientific and privacy gates are unchanged.
+
+
+**2026-12-16 live-head refresh:** `git ls-remote --heads origin` reconfirmed nine remote branch heads; only the consolidation ref advanced from the earlier inventory. PR #45 reports 22 triggered checks successful at `6b2806ef`, with the conditional full Codex Security job skipped. PR #42 remains a separate open draft because its CO-07 content differs materially and has not been reconciled. The current inventory yields no safe retirement candidate: open PR heads, closed-unmerged security/research work, frozen protocol and divergent legacy commits remain held. No branch was deleted.
+
+### Repository branch rulesets — 2026-12-17
+
+Read back the live repository rulesets on 2026-12-17. The existing active ruleset [`29759393`](https://github.com/pskeffington/pauls_notes/rules/29759393) applies to `main`: pull requests, up-to-date `check-docs`, secret scanning and `data-boundary` checks are required; deletion and non-fast-forward updates are blocked. It requires zero approving reviews because the repository has one collaborator.
+
+Added active ruleset [`29777482`](https://github.com/pskeffington/pauls_notes/rules/29777482), **Prevent force pushes across all branches**, scoped to `~ALL`, with no bypass actors. It blocks non-fast-forward updates across branch refs while allowing normal fast-forward pushes and intentional branch deletion. A `git push --dry-run origin HEAD` on the active consolidation branch reported `Everything up-to-date`, confirming the rule does not obstruct its ordinary push path. The all-branch rule complements the main-specific PR/check requirements; it does not require reviews or status checks on working branches. Re-read both live rulesets after any repository settings change because GitHub ruleset state is hosted configuration, not enforced by this documentation file.

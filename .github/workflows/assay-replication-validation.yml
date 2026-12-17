@@ -24,6 +24,9 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
       - name: Install pinned dependencies
         run: |
           python3 -m venv "$RUNNER_TEMP/replication-env"
@@ -34,7 +37,7 @@ jobs:
           "$RUNNER_TEMP/replication-env/bin/python" 04_machine_learning/examples/breast_cancer_replication.py "$RUNNER_TEMP/replication-smoke"
       - name: Preserve smoke evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: phase4b-smoke
           path: ${{ runner.temp }}/replication-smoke/
@@ -51,6 +54,9 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
       - name: Install pinned dependencies
         run: |
           python3 -m venv "$RUNNER_TEMP/replication-env"
@@ -61,7 +67,7 @@ jobs:
           "$RUNNER_TEMP/replication-env/bin/python" 04_machine_learning/examples/breast_cancer_replication.py "$RUNNER_TEMP/replication-full" --audit-only
       - name: Preserve full or failed evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: phase4b-full
           path: ${{ runner.temp }}/replication-full/

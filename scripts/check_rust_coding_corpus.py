@@ -165,7 +165,7 @@ def inspect_rust_baseline(root=ROOT):
     if t.get("toolchain", {}).get("channel") != "1.90.0":
         errors.append("Frozen Rust compiler changed")
     deps = m.get("dependencies", {})
-    for name, version in {"csv": "=1.4.0", "serde": "=1.0.229", "serde_json": "=1.0.154",
+    for name, version in {"csv": "=1.4.0", "serde": "=1.0.230", "serde_json": "=1.0.157",
                            "sha2": "=0.10.9", "linfa": "=0.8.1",
                            "linfa-logistic": "=0.8.1", "ndarray": "=0.16.1"}.items():
         item = deps.get(name)

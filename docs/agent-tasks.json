@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot_date": "2026-10-30",
+  "snapshot_date": "2026-12-17",
   "source": "docs/agent-tasking.md",
   "states": [
     "ready",
@@ -14,7 +14,7 @@
     "P1",
     "P2"
   ],
-  "notes": "Bounded index coverage, orphan navigation and task-registry graph checks were observed passing at commit b8a9d1cf210ba77b5860a62cf91d688a45f7326a. This does not assert latest-head CI or scientific/clinical validation.",
+  "notes": "IDX-01/IDX-02 have bounded historic evidence at commit b8a9d1cf210ba77b5860a62cf91d688a45f7326a. DOC-01 structural navigation evidence is recorded at current main review commit d6e257e. This does not assert hosted CI, full peer review, clinical validation or publication readiness. SEC-01 remains in_progress: active main ruleset 29759393 requires check-docs, Gitleaks and data-boundary; draft PR #45 head c975ea6 passed all triggered checks and its native-training artifact is summary-only. Local Gitleaks 8.30.1 scans of the tree and fetched refs found no recognized leaks. A current whole-repository Deep Scan failed at worker startup because codex exec rejected --thread-source. Whole-repository security review and independent privacy approval remain open. Graph-gallery visual evidence is source-hash-bound in docs/math-render-acceptance.json. CO-07's latest bounded independent scientific review and hosted checks are recorded in its validation record; clinical/editorial and corpus-wide reference review remain open. CO-08 is in progress on draft PR #42 with local Python/R and PDF checks plus passing hosted checks; independent scientific/editorial review and consolidation remain pending.",
   "tasks": [
     {
       "id": "IDX-01",
@@ -43,31 +43,76 @@
     {
       "id": "DOC-01",
       "priority": "P0",
-      "state": "ready",
+      "state": "verified",
       "depends_on": [],
       "summary": "Chapter manifest and navigation reconciliation",
       "acceptance_source": "docs/agent-tasking.md",
-      "evidence": []
+      "evidence": [
+        "docs/agent-tasking.md#2026-12-16-current-main-documentation-and-typesetting-checkpoint"
+      ]
+    },
+    {
+      "id": "SEC-01",
+      "priority": "P0",
+      "state": "in_progress",
+      "depends_on": [],
+      "summary": "Public repository private-key controls and bounded history review",
+      "acceptance_source": "docs/agent-tasking.md",
+      "evidence": [
+        "docs/agent-tasking.md#2026-12-16-securitykey-material-checkpoint-sec-01",
+        "docs/agent-tasking.md#2026-12-16-local-output-publication-race-sec-01",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49956891525",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49956884594",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49958530301",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49958538479",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49959333619",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49959343381",
+        "docs/agent-tasking.md#2026-12-17-gitleaks-verification",
+        "docs/agent-tasking.md#2026-12-17-dependency-advisory-refresh",
+        "docs/agent-tasking.md#2026-12-17-pull-request-example-execution-boundary",
+        "docs/agent-tasking.md#2026-12-17-pr-44-biomedical-r-consolidation",
+        "docs/agent-tasking.md#2026-12-17-rust-and-python-dependency-audit",
+        "docs/agent-tasking.md#2026-12-17-exact-head-secret-scan-and-remaining-security-gates",
+        "docs/agent-tasking.md#2026-12-17-d0-data-boundary-guard-prototype",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49980458147",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49980458733",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49982138154",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49982138500",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49982138582"
+      ]
     },
     {
       "id": "CO-07",
       "priority": "P1",
-      "state": "ready",
+      "state": "in_progress",
       "depends_on": [],
-      "summary": "Probability and Bayesian oncology chapter",
+      "summary": "Probability and Bayesian oncology chapter draft",
       "acceptance_source": "docs/agent-tasking.md",
-      "evidence": []
+      "evidence": [
+        "oncology/chapters/CO-07-randomness-and-probability.md",
+        "oncology/evidence/CO-07-VALIDATION-2026-12-16.md",
+        "docs/agent-tasking.md#2026-12-17-co-07-bounded-scientific-review-and-current-ci"
+      ]
     },
     {
       "id": "CO-08",
       "priority": "P1",
-      "state": "planned",
+      "state": "in_progress",
       "depends_on": [
         "CO-07"
       ],
       "summary": "Discrete distributions chapter",
       "acceptance_source": "docs/agent-tasking.md",
-      "evidence": []
+      "evidence": [
+        "https://github.com/pskeffington/pauls_notes/pull/42",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49969389645",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49969389623",
+        "oncology/chapters/CO-08-discrete-outcomes.md",
+        "oncology/examples/oncology_discrete.py",
+        "oncology/examples/oncology_discrete.R",
+        "scripts/test_oncology_discrete.py",
+        "oncology/evidence/CO-08-VALIDATION-2026-12-16.md"
+      ]
     },
     {
       "id": "CO-09",
@@ -96,11 +141,17 @@
     {
       "id": "G4-01",
       "priority": "P1",
-      "state": "planned",
+      "state": "in_progress",
       "depends_on": [],
       "summary": "Synthetic survival validation against frozen protocol",
       "acceptance_source": "docs/agent-tasking.md",
-      "evidence": []
+      "evidence": [
+        "04_machine_learning/validation/run_g4_survival.R",
+        "04_machine_learning/validation/validate_g4_survival_output.py",
+        "04_machine_learning/tests/test_g4_survival.R",
+        "scripts/tests/test_g4_survival_output.py",
+        "04_machine_learning/evidence/g4-validation-2026-12-16.json"
+      ]
     },
     {
       "id": "G5-01",
@@ -120,16 +171,25 @@
       "depends_on": [],
       "summary": "D0/D1 independent review for real data",
       "acceptance_source": "docs/agent-tasking.md",
-      "evidence": []
+      "evidence": [
+        "https://github.com/pskeffington/pauls_notes/issues/8",
+        "docs/agent-tasking.md#2026-12-17-d0-retained-data-boundary-implementation-revalidation",
+        "docs/repository-hygiene.md#current-branch-inventory--refreshed-2026-12-17"
+      ]
     },
     {
       "id": "QA-01",
       "priority": "P1",
-      "state": "ready",
+      "state": "verified",
       "depends_on": [],
       "summary": "Chapter citation and numerical regressions",
       "acceptance_source": "docs/agent-tasking.md",
-      "evidence": []
+      "evidence": [
+        "oncology/evidence/chapter-evidence-report-2026-12-16.json",
+        "scripts/report_chapter_evidence.py",
+        "scripts/tests/test_report_chapter_evidence.py",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49910333292"
+      ]
     },
     {
       "id": "REL-01",

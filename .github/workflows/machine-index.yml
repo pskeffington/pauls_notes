@@ -4,6 +4,9 @@ on:
     paths:
       - '**/*.md'
       - '**/*.markdown'
+      - '**/*.Rmd'
+      - '**/*.qmd'
+      - '**/*.tex'
       - 'scripts/build_machine_index.py'
       - 'scripts/enrich_machine_index.py'
       - 'scripts/test_enrich_machine_index.py'
@@ -11,13 +14,17 @@ on:
       - 'scripts/test_research_method_registry.py'
       - 'docs/research-method-map.json'
       - 'docs/agent-tasks.json'
+      - 'docs/math-render-acceptance.json'
       - 'llms.txt'
       - 'oncology/**'
       - 'scripts/validate_oncology_book.py'
       - 'scripts/validate_oncology_citations.py'
       - 'scripts/test_oncology_citations.py'
       - 'scripts/test_oncology_math.py'
+      - 'scripts/capture_github_math_render.py'
       - 'scripts/test_oncology_calculus.py'
+      - 'scripts/test_oncology_probability.py'
+      - 'scripts/test_oncology_discrete.py'
       - 'scripts/test_oncology_book.py'
       - 'scripts/test_machine_index.py'
       - 'scripts/audit_machine_index.py'
@@ -27,9 +34,13 @@ on:
     paths:
       - '**/*.md'
       - '**/*.markdown'
+      - '**/*.Rmd'
+      - '**/*.qmd'
+      - '**/*.tex'
       - 'oncology/**'
       - 'scripts/**'
       - 'docs/agent-tasks.json'
+      - 'docs/math-render-acceptance.json'
       - 'llms.txt'
       - '.github/workflows/machine-index.yml'
   workflow_dispatch:
@@ -70,6 +81,8 @@ jobs:
         run: |
           python3 scripts/validate_oncology_citations.py
           python3 -m unittest discover -s scripts -p 'test_oncology_citations.py' -v
+      - name: Verify CO-04 observation grain and joins (Python)
+        run: python3 oncology/examples/observation_grain.py --check
       - name: Verify CO-05 arithmetic (Python)
         run: |
           python3 oncology/examples/oncology_math.py
@@ -82,6 +95,12 @@ jobs:
           python3 -m unittest discover -s scripts -p 'test_oncology_calculus.py' -v
       - name: Verify CO-06 calculus and linear algebra (base R)
         run: Rscript --vanilla oncology/examples/oncology_calculus.R
+      - name: Verify CO-07 probability (Python)
+        run: |
+          python3 oncology/examples/oncology_probability.py
+          python3 -m unittest discover -s scripts -p 'test_oncology_probability.py' -v
+      - name: Verify CO-07 probability (base R)
+        run: Rscript --vanilla oncology/examples/oncology_probability.R
       - name: Generate index
         run: python3 scripts/build_machine_index.py --output /tmp/pauls-notes-index.jsonl
       - name: Enrich and verify retrieval metadata
@@ -94,7 +113,7 @@ jobs:
           python3 scripts/test_audit_machine_index.py
           python3 scripts/audit_machine_index.py --input /tmp/pauls-notes-enriched.jsonl --output /tmp/pauls-notes-audit.json
       - name: Preserve document-coverage audit
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: machine-index-coverage
           path: /tmp/pauls-notes-audit.json
@@ -115,3 +134,29 @@ jobs:
           assert len(keys) == len(set(keys)), 'Duplicate section IDs'
           print(f'Validated {len(records)} indexed sections')
           PY
+      - name: Capture GitHub rendered mathematical documentation
+        if: github.event_name != 'push' || github.ref == 'refs/heads/main'
+        env:
+          CAPTURE_OUTPUT: ${{ runner.temp }}/github-math-render
+          CAPTURE_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          CAPTURE_REF: ${{ github.event.pull_request.head.ref || github.ref_name }}
+        run: |
+          google-chrome --version
+          chromedriver --version
+          chromedriver --port=9515 > "$RUNNER_TEMP/chromedriver.log" 2>&1 &
+          driver_pid=$!
+          trap 'kill "$driver_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:9515/status >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:9515/status >/dev/null
+          python3 scripts/capture_github_math_render.py --repo "$CAPTURE_REPO" --ref "$CAPTURE_REF" --output "$CAPTURE_OUTPUT"
+      - name: Preserve GitHub math screenshots for visual acceptance
+        if: github.event_name != 'push' || github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: github-math-render-${{ github.run_id }}
+          path: ${{ runner.temp }}/github-math-render
+          if-no-files-found: error
+          retention-days: 7
