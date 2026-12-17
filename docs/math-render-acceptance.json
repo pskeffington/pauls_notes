@@ -12,14 +12,14 @@
   },
   "github_browser_capture": {
     "required": "Render each public GitHub blob page at the pinned branch revision, verify one GitHub math-renderer element per manifest expression, capture scrolling page segments, and inspect screenshots.",
-    "status": "passed",
-    "capture_commit": "6b2806ef82857e77abe0100ce7e61683fce9704a",
-    "workflow_run_id": 49976774858,
-    "artifact_id": 17080463417,
+    "status": "pending",
+    "capture_commit": "bd971c7d192747c5435c139617cbd79ebf7760a8",
+    "workflow_run_id": 49989748476,
+    "artifact_id": 17085594687,
     "pages_visually_reviewed": 15,
     "expressions_verified": 496,
     "segments_captured": 123,
-    "visual_review": "Visually reviewed all 123 captured segments by source identity: every segment for seven new or changed math documents was inspected in the current artifact; the other eight documents match source hashes from the earlier capture whose segments were visually reviewed. The exact-head run confirmed all 496 expected renderer elements are visible. No raw-TeX fallback, clipped equation or unreadable math was found. Source-matched PDF review remains separately recorded for all 87 pages."
+    "visual_review": "Prior capture at bd971c7 was inspected after the CO-08 source-link edit: all five chapter screenshot segments and all three validation-record segments were reviewed; the remaining pages are unchanged from the accepted 6b2806 capture. The refreshed validation record now has new content, so a fresh exact-head capture is required before browser acceptance is current."
   },
   "graph_gallery_visual_review": {
     "status": "passed",
@@ -138,9 +138,9 @@
     },
     {
       "path": "oncology/evidence/CO-08-VALIDATION-2026-12-16.md",
-      "source_sha256": "6477c043ae9ef698b29c2c672606f0664f4bd1943a5a39f08cc3b07d4dae6911",
-      "html_sha256": "c6675cdfaae1534fc8297acff36bdcdb43635ff91002de40d10b9ee430d4f7c8",
-      "pdf_sha256": "28dc5e33b8ee0cea1d7a3a504adc94e2cbb8c04d27e57479a8f6431b5f7db97b",
+      "source_sha256": "a121eb743961503178771fc9ba68a766ee2cba324052639b359a4322ea0d86c6",
+      "html_sha256": "6c56db1b8b4a39079ab3d63760218b831e470a602623945aa18f7d73cfd47183",
+      "pdf_sha256": "b0d3cdfbca893d96dcd99ce4951c60febfa1bf480c6c2ec4ec5dd5804633ee7f",
       "mathml_nodes": 11,
       "pdf_pages": 2,
       "pdf_visual_review": "passed"
