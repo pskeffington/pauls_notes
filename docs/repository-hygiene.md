@@ -4,12 +4,12 @@
 
 ## Current branch inventory — refreshed 2026-12-17
 
-The latest read-only GitHub branch/PR inventory and ancestry audit was observed at `2026-12-17T01:29:35Z` against public `main` `15234a4e63d30c33b6bc2f44e673c37bad3125a0`. The exact default-branch tree scan skipped zero tracked text files. The repository has nine named branch heads. Current heads and dispositions are:
+The latest read-only GitHub branch/PR inventory and ancestry audit was observed at `2026-12-17T01:39:27Z` against public `main` `15234a4e63d30c33b6bc2f44e673c37bad3125a0`. The exact default-branch tree scan skipped zero tracked text files. The repository has nine named branch heads. Current heads and dispositions are:
 
 | Branch | Head at audit | Audit disposition | Consolidation action |
 | --- | --- | --- | --- |
 | `main` | `15234a4e63d30c33b6bc2f44e673c37bad3125a0` | `default_hold` | Preserve integration target. |
-| `codex/modernization-math-security-review` | `5e7b17ac3662b605a14fde4b521d1777b868b37c` | `active_pr_hold` (#45) | Draft consolidation PR; keep separate from open PRs #42 and #44 pending all recorded acceptance gates. |
+| `codex/modernization-math-security-review` | `e1f3a1cb3c182dd0c1d0cf555f8e09a8e3420666` | `active_pr_hold` (#45) | Draft consolidation PR; keep separate from open PRs #42 and #44 pending all recorded acceptance gates. |
 | `docs/data-science-narrative-intro` | `080e80aa18f2659129d67077553c4f199aa30b4c` | `active_pr_hold` (#42) | Preserve open draft PR. |
 | `docs/r-public-omics-practices-20261212` | `d7518770d71a677773764daec6b6d6b83e363439` | `active_pr_hold` (#44) | Preserve open draft PR. |
 | `docs/g4-frozen-synthetic-survival-protocol-20261017` | `94874cb9bbc1a7d427fa229870d7a4ca57e006e1` | `frozen_protocol_hold` (#18) | Preserve frozen protocol and downstream references. |
@@ -24,7 +24,7 @@ The refreshed comparison confirms disposition counts: `active_pr_hold: 3`, `defa
 
 **Follow-on head update (2026-12-17):** The consolidation head advanced to `37921d862b5d97c2ce6f8710bbe2335c6054089f`. A fresh read-only audit at `2026-12-17T00:13:20Z` again scanned exact `main` `15234a4e63d30c33b6bc2f44e673c37bad3125a0`, all nine advertised heads and all PR bodies, with zero skipped tracked text files. The audit reports three active PR holds (#42/#44/#45), one default hold, one frozen protocol hold, two legacy holds and two unresolved holds; it emits no retirement candidates. Local checkout has only `codex/modernization-math-security-review` and `main`, with a clean worktree. No remote branch was merged, deleted or rewritten. The unmerged PRs, frozen protocol, D0/G4 work and legacy heads remain preserved; this read-only audit does not authorize retirement.
 
-**Latest follow-on audit (2026-12-17T01:29:35Z):** The consolidation branch is now at `5e7b17ac3662b605a14fde4b521d1777b868b37c`. The read-only audit again found three open PR holds (#42/#44/#45), one default hold, one frozen protocol hold, two legacy holds and two closed-unmerged unresolved-work holds. No branch met retirement criteria. GitHub reports `main` unprotected with zero rulesets. No branch was merged, deleted or rewritten; issues/comments, external bookmarks, forks and other repositories remain outside the scan.
+**Latest follow-on audit (2026-12-17T01:39:27Z):** The consolidation branch is at `e1f3a1cb3c182dd0c1d0cf555f8e09a8e3420666`. The read-only audit scanned exact `main` `15234a4e63d30c33b6bc2f44e673c37bad3125a0`, nine advertised heads, all PR bodies, and the complete tracked text tree (zero skipped files). It confirmed the same three active PR holds (#42/#44/#45), one default hold, one frozen protocol hold, two legacy holds, and two closed-unmerged unresolved-work holds. No branch met retirement criteria; no branch was merged, deleted or rewritten. GitHub reports `main` unprotected with zero rulesets. This audit does not inspect issue/PR comments, external bookmarks, forks, or other repositories.
 
 The modernization branch is pushed and tracked by draft PR #45, not merged into `main`. Keep it in draft while the documented math-render, security and scientific review gates remain open. Do not merge draft PRs #42/#44 or closed, unresolved historical work as part of general cleanup.
 
