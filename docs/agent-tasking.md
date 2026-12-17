@@ -413,3 +413,7 @@ On `design/oncology-cover-samples`, the [normal mammary duct study](../oncology/
 ## 2026-12-17 AC-07 intraductal expansion
 
 The [cover study](../oncology/design/covers/ROADMAP.md) on `design/oncology-cover-samples` is in review at `3b946ff8b5d5e7798d19445c38b8e9e2942a0558`. Five local tests passed. Scientific assessment remains open. AC-08 covers the in situ frame.
+
+## 2026-12-17 AC-08 in situ study
+
+On `design/oncology-cover-samples`, the [AC-08 cover study](../oncology/design/covers/ROADMAP.md) is in review at `9d01adfbbce758169835c42219504873b0a700c0`. Seven local tests passed. Scientific review is pending. AC-09 covers localized invasion.
