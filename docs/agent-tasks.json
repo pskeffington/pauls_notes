@@ -14,7 +14,7 @@
     "P1",
     "P2"
   ],
-  "notes": "IDX-01/IDX-02 have bounded historic evidence at commit b8a9d1cf210ba77b5860a62cf91d688a45f7326a. DOC-01 structural navigation evidence is bounded and does not assert full peer review, clinical validation or publication readiness. SEC-01 remains in_progress after PR #45 was squash-merged to main at 5cd82627718f1cea5e4c6fc03aafa72b6bbc075c: live rules require check-docs, Gitleaks and data-boundary; exact-main Gitleaks full-history, data-boundary, and all 16 triggered push workflows passed. Two independent read-only security reviews found no confirmed vulnerability in inspected areas, but the workbench Standard scan has no report, independent human privacy review remains open, scanner formats are bounded, and Python transitive dependencies are not hash-locked. See the post-merge SEC-01 checkpoint. Graph-gallery visual evidence remains source-hash-bound in docs/math-render-acceptance.json. CO-07 has bounded independent probability review; clinical/editorial and corpus-wide reference review remain open. CO-08 has bounded independent numeric review, but draft PR #42 remains open and conflicts with current main; consolidate and review its distinct remaining content before merge or closure.",
+  "notes": "IDX-01/IDX-02 have bounded historic evidence at commit b8a9d1cf210ba77b5860a62cf91d688a45f7326a. DOC-01 structural navigation evidence is bounded and does not assert full peer review, clinical validation or publication readiness. SEC-01 remains in_progress after PRs #45 and #46 were squash-merged to main at f6f11ffa2fed6c70f553d182d76c098ef50e10d1: live rules require check-docs, Gitleaks and data-boundary; exact-main Gitleaks full-history, data-boundary, docs navigation, biomedical learning, Unix/Bash, and machine-index checks passed. Two independent read-only security reviews found no new concern in inspected areas, but the whole-repository workbench scan has no report, independent human privacy review remains open, scanner formats are bounded, and Python transitive dependencies are not hash-locked. See the post-merge SEC-01 checkpoint. Graph-gallery visual evidence remains source-hash-bound in docs/math-render-acceptance.json. CO-07 has bounded independent probability review; clinical/editorial and corpus-wide reference review remain open. CO-08 has bounded independent numeric review, but draft PR #42 remains open and conflicts with current main; consolidate and review its distinct remaining content before merge or closure.",
   "tasks": [
     {
       "id": "IDX-01",
@@ -81,7 +81,10 @@
         "https://github.com/pskeffington/pauls_notes/actions/runs/49982138582",
         "docs/agent-tasking.md#2026-12-17-post-merge-security-checkpoint-sec-01",
         "https://github.com/pskeffington/pauls_notes/actions/runs/49996042897",
-        "https://github.com/pskeffington/pauls_notes/actions/runs/49996042894"
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49996042894",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49998308874",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49998308919",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49998373296"
       ]
     },
     {
