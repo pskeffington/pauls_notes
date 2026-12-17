@@ -93,15 +93,38 @@ p_box <- biostat_graph_box(
   title="Synthetic marker by fictional subtype"
 )
 print(p_box)
-knitr::kable(attr(p_box,"figure_statistics"),
-             caption="Unrounded type-2 quartiles, mean, 1.5×IQR whiskers and denominators")
+box_stats <- attr(p_box,"figure_statistics")
+box_table <- data.frame(
+  summary=c("Total records","Observed values","Missing values",
+    "Outliers (1.5 to 3 times IQR)","Extreme outliers (over 3 times IQR)",
+    "Lower whisker","Q1 (type 2)","Median","Q3 (type 2)",
+    "Upper whisker","Mean"),
+  `Luminal-like`=c(box_stats$n_total[1],box_stats$n_observed[1],
+    box_stats$n_missing[1],box_stats$n_outlying[1],box_stats$n_extreme[1],
+    box_stats$whisker_low[1],box_stats$q1[1],box_stats$median[1],
+    box_stats$q3[1],box_stats$whisker_high[1],box_stats$mean[1]),
+  `Basal-like`=c(box_stats$n_total[2],box_stats$n_observed[2],
+    box_stats$n_missing[2],box_stats$n_outlying[2],box_stats$n_extreme[2],
+    box_stats$whisker_low[2],box_stats$q1[2],box_stats$median[2],
+    box_stats$q3[2],box_stats$whisker_high[2],box_stats$mean[2]),
+  check.names=FALSE
+)
+box_table[2:3] <- lapply(box_table[2:3],function(x) {
+  ifelse(x==floor(x),as.character(as.integer(x)),
+         formatC(x,format="f",digits=6))
+})
+knitr::kable(box_table,
+  caption="Type-2 quartiles, mean, whiskers and observation denominators")
 ```
 
-The box spans Q1–Q3 with a distinct median line. The **+** signifies the
-sample mean, not the midpoint of the box or a confidence limit. Whiskers are
-observed extrema within 1.5×IQR; outlying observations remain visible as
-separate points. These figures use **type-2** R quantiles explicitly. Never
-silently substitute another quantile convention in an existing study.
+The box spans Q1–Q3 with a distinct median line. Dark points show individual
+observations; the **+** signifies the sample mean, not the midpoint of the box
+or a confidence limit. Whiskers are observed extrema within 1.5×IQR; outlying
+observations remain visible as separate points: open circles mark values from
+1.5 to 3 times the IQR beyond the quartiles, and asterisks mark values more
+than 3 times the IQR beyond them. These figures use **type-2** R quantiles
+explicitly. Never silently substitute another quantile convention in an
+existing study.
 
 # 4. Stem-and-leaf: individual observed values
 
@@ -146,7 +169,9 @@ knitr::kable(data.frame(
 This histogram describes **1000 resampled mean differences**, not the original
 individual measurements. The vertical markers distinguish point estimate,
 lower percentile and upper percentile. Valid uncertainty statements require
-correct resampling units and appropriate interval assumptions.
+correct resampling units and appropriate interval assumptions. This example
+uses the type-7 2.5th and 97.5th percentiles and resamples independent subjects;
+other designs must resample at the appropriate independent sampling unit.
 
 # 6. Sensitivity versus false-positive rate
 

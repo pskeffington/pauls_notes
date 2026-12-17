@@ -132,7 +132,7 @@ biostat_graph_box <- function(data, value, group, unit,
       data = raw,
       ggplot2::aes(x = as.numeric(.data$group), y = .data$value),
       position = ggplot2::position_jitter(width = .055, height = 0, seed = 711),
-      alpha = .28, colour = "#D55E00", size = .8,
+      alpha = .9, colour = "#222222", size = 1.2,
       inherit.aes = FALSE
     )
   if (nrow(mild))
@@ -269,8 +269,8 @@ biostat_graph_bootstrap <- function(estimates, estimate, unit,
       x = paste0("Bootstrap estimate (", unit, ")"),
       y = "Number of bootstrap replicates", linetype = "Reference",
       caption = sprintf(
-        "Resamples=%d; percentile interval %g%%–%g%% (type-7 quantiles); independent sampling units required.",
-        length(observed), 100*interval[1], 100*interval[2]
+        "Type-7 percentile interval; %d bootstrap resamples.",
+        length(observed)
       )) +
     ggplot2::theme_classic(base_size = 12)
   attr(p, "figure_statistics") <- list(
@@ -338,7 +338,7 @@ biostat_graph_roc <- function(data, score, outcome, positive = 1L,
         evaluation_partition,length(s),n_pos,n_neg),
       x="1 - specificity (false-positive rate)",y="Sensitivity (true-positive rate)",
       caption=sprintf(
-        "Empirical threshold ROC; AUC=%.3f. Dashed diagonal is chance reference, not an uncertainty interval.",
+        "AUC=%.3f; dashed diagonal is a chance reference.",
         auc_rank)) +
     ggplot2::theme_classic(base_size=12)
   attr(p,"figure_statistics") <- list(roc=roc,auc=auc_rank,

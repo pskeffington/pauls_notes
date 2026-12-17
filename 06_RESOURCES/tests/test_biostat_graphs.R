@@ -33,6 +33,10 @@ stopifnot(inherits(p_outliers,"ggplot"),
 p_box <- biostat_graph_box(d,"measure","group",unit="synthetic units")
 stopifnot(inherits(p_box,"ggplot"),nrow(attr(p_box,"figure_statistics"))==2L)
 stopifnot(length(ggplot2::ggplot_build(p_box)$data)>=7L)
+observation_layer <- p_box$layers[[7L]]
+stopifnot(identical(observation_layer$aes_params$colour,"#222222"),
+          identical(observation_layer$aes_params$alpha,.9),
+          identical(observation_layer$aes_params$size,1.2))
 p_bar <- biostat_graph_bar(d,"group")
 tab <- attr(p_bar,"figure_statistics")
 stopifnot(inherits(p_bar,"ggplot"),sum(tab$n)==nrow(d),
@@ -47,6 +51,8 @@ p_boot <- biostat_graph_bootstrap(est,2,unit="difference")
 boot <- attr(p_boot,"figure_statistics")
 stopifnot(inherits(p_boot,"ggplot"),boot$resamples==100L,
           boot$quantile_type==7L,
+          nchar(p_boot$labels$caption)<80L,
+          !grepl("–",p_boot$labels$caption,fixed=TRUE),
           near(boot$interval,stats::quantile(est,c(.025,.975),type=7)))
 ## ROC must use sensitivity on y and 1-specificity on x; rank AUC
 ## independently agrees with the trapezoidal empirical curve.
@@ -55,6 +61,7 @@ p_roc <- biostat_graph_roc(roc_data,"score","status",
                            positive=1L,evaluation_partition="synthetic")
 roc_summary <- attr(p_roc,"figure_statistics")
 stopifnot(inherits(p_roc,"ggplot"),
+          nchar(p_roc$labels$caption)<80L,
           near(roc_summary$auc,.875),
           near(roc_summary$roc$false_positive_rate[1],0),
           near(tail(roc_summary$roc$false_positive_rate,1),1),
