@@ -90,7 +90,7 @@ The [native Rust G3 experiment](../../04_machine_learning/rust-native-training.m
 
 TCGA-BRCA belongs to the NCI Genomic Data Commons, which distinguishes open- and controlled-access files. **Verify individual GDC file access status and applicable use terms before any planned real-data work.** Public availability does not eliminate privacy, consent or small-group re-identification risks. Do not commit individual clinical records, genomic matrices, identifiers, controlled files, model weights or row-level predictions to public Git. Do not print participant identifiers to CI logs or submit protected inputs to AI tools.
 
-The [private research workflow](../../docs/research-workflow.md#2-specify-input-and-access-contracts) and [Rust engineering handbook](../../02_biomedical_coding/RUST_CODING_BEST_PRACTICES.md) impose stronger research-admission, reproducibility and numerical checks. The separate [TCGA guard and configuration-runner draft PR](https://github.com/pskeffington/pauls_notes/pull/7) is not an automatic authorization for real-data training.
+The [private research workflow](../../docs/research-workflow.md#2-specify-input-and-access-contracts) and [Rust engineering handbook](../../02_biomedical_coding/RUST_CODING_BEST_PRACTICES.md) impose stronger research-admission, reproducibility and numerical checks. The separate [TCGA guard and configuration-runner proposal from closed, unmerged PR](https://github.com/pskeffington/pauls_notes/pull/7) is not an automatic authorization for real-data training.
 
 **Mandatory notice:** Research and education only. This lab is not a medical device, a clinical prediction model, a validated classifier or advice about diagnosis, treatment or prognosis.
 

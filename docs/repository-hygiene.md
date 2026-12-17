@@ -4,12 +4,12 @@
 
 ## Current branch inventory — refreshed 2026-12-17
 
-A fresh read-only GitHub branch/PR inventory and Git ancestry audit was run against public `main` at `15234a4e63d30c33b6bc2f44e673c37bad3125a0`. The exact default-branch tree scan skipped zero tracked text files. The repository has nine named branch heads. Current heads and dispositions are:
+The latest read-only GitHub branch/PR inventory and ancestry audit was observed at `2026-12-17T01:29:35Z` against public `main` `15234a4e63d30c33b6bc2f44e673c37bad3125a0`. The exact default-branch tree scan skipped zero tracked text files. The repository has nine named branch heads. Current heads and dispositions are:
 
 | Branch | Head at audit | Audit disposition | Consolidation action |
 | --- | --- | --- | --- |
 | `main` | `15234a4e63d30c33b6bc2f44e673c37bad3125a0` | `default_hold` | Preserve integration target. |
-| `codex/modernization-math-security-review` | `73a75c7ee697f3d09e6641644ca056f6ca26d374` | `active_pr_hold` (#45) | Draft consolidation PR; keep separate from open PRs #42 and #44 pending all recorded acceptance gates. |
+| `codex/modernization-math-security-review` | `5e7b17ac3662b605a14fde4b521d1777b868b37c` | `active_pr_hold` (#45) | Draft consolidation PR; keep separate from open PRs #42 and #44 pending all recorded acceptance gates. |
 | `docs/data-science-narrative-intro` | `080e80aa18f2659129d67077553c4f199aa30b4c` | `active_pr_hold` (#42) | Preserve open draft PR. |
 | `docs/r-public-omics-practices-20261212` | `d7518770d71a677773764daec6b6d6b83e363439` | `active_pr_hold` (#44) | Preserve open draft PR. |
 | `docs/g4-frozen-synthetic-survival-protocol-20261017` | `94874cb9bbc1a7d427fa229870d7a4ca57e006e1` | `frozen_protocol_hold` (#18) | Preserve frozen protocol and downstream references. |
@@ -24,7 +24,7 @@ The refreshed comparison confirms disposition counts: `active_pr_hold: 3`, `defa
 
 **Follow-on head update (2026-12-17):** The consolidation head advanced to `37921d862b5d97c2ce6f8710bbe2335c6054089f`. A fresh read-only audit at `2026-12-17T00:13:20Z` again scanned exact `main` `15234a4e63d30c33b6bc2f44e673c37bad3125a0`, all nine advertised heads and all PR bodies, with zero skipped tracked text files. The audit reports three active PR holds (#42/#44/#45), one default hold, one frozen protocol hold, two legacy holds and two unresolved holds; it emits no retirement candidates. Local checkout has only `codex/modernization-math-security-review` and `main`, with a clean worktree. No remote branch was merged, deleted or rewritten. The unmerged PRs, frozen protocol, D0/G4 work and legacy heads remain preserved; this read-only audit does not authorize retirement.
 
-**Follow-on head update (2026-12-17):** The consolidation head advanced to `73a75c7ee697f3d09e6641644ca056f6ca26d374`. A fresh read-only audit at `2026-12-17T01:05:32Z` scanned exact `main` `15234a4e63d30c33b6bc2f44e673c37bad3125a0`, all nine advertised branch heads and current PR bodies, with zero skipped tracked text files. The same three active PR holds (#42/#44/#45), one default hold, one frozen protocol hold, two legacy holds and two unresolved holds remain; no ref met the retirement criteria. The PR and branch snapshot has no safe deletion candidate. No branch was merged, deleted or rewritten. Issue/PR comments, external bookmarks, forks and other repositories remain outside this audit.
+**Latest follow-on audit (2026-12-17T01:29:35Z):** The consolidation branch is now at `5e7b17ac3662b605a14fde4b521d1777b868b37c`. The read-only audit again found three open PR holds (#42/#44/#45), one default hold, one frozen protocol hold, two legacy holds and two closed-unmerged unresolved-work holds. No branch met retirement criteria. GitHub reports `main` unprotected with zero rulesets. No branch was merged, deleted or rewritten; issues/comments, external bookmarks, forks and other repositories remain outside the scan.
 
 The modernization branch is pushed and tracked by draft PR #45, not merged into `main`. Keep it in draft while the documented math-render, security and scientific review gates remain open. Do not merge draft PRs #42/#44 or closed, unresolved historical work as part of general cleanup.
 
@@ -90,13 +90,13 @@ The classifier reported `default_hold: 1`, `frozen_protocol_hold: 1`, `unresolve
 
 **Audit date:** 2026-10-17. **Scope:** `pskeffington/pauls_notes` GitHub branch/PR snapshot and contributor tooling after [beginner Git guide PR #20](https://github.com/pskeffington/pauls_notes/pull/20) merged into `main` (squash merge `c40d8f3f1472d2f0266069aa5e0030930faf93dc`). This is a dated audit, not continuous monitoring.
 
-## Current branch / PR inventory
+## Historical branch / PR inventory at 2026-10-17
 
 On audit, GitHub exposed **22 remote branches**:
 
 | Category | Count | Verified disposition |
 | --- | ---: | --- |
-| Main | 1 | Protected integration target; no force-push/history rewrite |
+| Main | 1 | Default integration target; protection status was not reverified in this historical snapshot |
 | Open PR heads | 2 | [#7 D0](https://github.com/pskeffington/pauls_notes/pull/7) (`feat/config-driven-ml-research-toolkit`) and [#19 G4](https://github.com/pskeffington/pauls_notes/pull/19) (`feat/g4-survival-execution-20261017`) stay intact for review |
 | Historical heads of merged PRs | 17 | #1–#6, #9–#18 and #20 are **merged**; remote branch deletion remains a separate, reference-aware task |
 | Legacy working branches | 2 | `work/biomedical-learning` has no commits ahead of `main` and is 62 behind at audit; `work/learning-check-coverage` is **5 ahead / 62 behind** and must be reviewed for unmerged work |
@@ -133,7 +133,7 @@ For a new review, use the [PR template](../.github/pull_request_template.md), fo
 
 ## Open policy boundaries
 
-The current `main` has only basic ignored runtime outputs. A more comprehensive cancer-wide ignore/scanning and source admission system is proposed in **draft D0 PR #7**; until its protection rules, history review, security checks and privacy approval are independently accepted, do **not** claim that these measures are enforced on `main`. **D1 real TCGA-BRCA study admission remains blocked.** G4's synthetic survival execution [draft PR #19](https://github.com/pskeffington/pauls_notes/pull/19) likewise cannot count as a passed independent numerical replay yet.
+The current `main` has only basic ignored runtime outputs. A more comprehensive cancer-wide ignore/scanning and source admission system was proposed in **closed, unmerged D0 PR #7**; until its protection rules, history review, security checks and privacy approval are independently accepted, do **not** claim that these measures are enforced on `main`. **D1 real TCGA-BRCA study admission remains blocked.** G4's synthetic survival execution proposal from [closed, unmerged PR #19](https://github.com/pskeffington/pauls_notes/pull/19) likewise cannot count as a passed independent numerical replay yet.
 
 
 ## Legacy-work reconciliation and CI cleanup — 2026-10-17 follow-up
@@ -168,7 +168,7 @@ Alternatively, open **GitHub Actions → Read-only branch retention audit → Ru
 | Report decision | Interpretation |
 | --- | --- |
 | `default_hold` / `protected_hold` | Keep integration/protected branch |
-| `active_pr_hold` | Keep open PR head, including D0/G4 |
+| `active_pr_hold` | Keep the currently open PR head associated with the branch |
 | `frozen_protocol_hold` | Keep G4 protocol branch until explicit freeze/reference review |
 | `legacy_work_hold` | Keep reviewed-but-not-deletion-approved `work/` branch |
 | `referenced_hold` | Known direct GitHub branch URL still present in scanned text/PR bodies |
@@ -202,7 +202,7 @@ The legacy `work/biomedical-learning` branch is also contained in `main` but rem
 
 ## Single-branch retirement after explicit approval
 
-A separate [Guarded historical branch retirement](../.github/workflows/guarded-branch-retirement.yml) GitHub Actions workflow can delete **one historical branch per manual dispatch**. It cannot run on pull requests or ordinary pushes. It is restricted to the `pskeffington` actor on `main`, and it has a fixed reviewed allowlist of only the five branch/SHA pairs in the preceding table. Do not add the frozen G4 protocol, D0/G4 draft heads or divergent/legacy branches to this allowlist without a separately reviewed evidence record.
+A separate [Guarded historical branch retirement](../.github/workflows/guarded-branch-retirement.yml) GitHub Actions workflow can delete **one historical branch per manual dispatch**. It cannot run on pull requests or ordinary pushes. It is restricted to the `pskeffington` actor on `main`, and it has a fixed reviewed allowlist of only the five branch/SHA pairs in the preceding table. Do not add the frozen G4 protocol, closed-unmerged D0/G4 heads or divergent/legacy branches to this allowlist without a separately reviewed evidence record.
 
 A maintainer must complete all of the following before dispatch:
 
@@ -241,7 +241,7 @@ The earlier [manual-only retirement workflow](../.github/workflows/guarded-branc
 
 **Independent evidence recorded before this change:** For each of merged PRs **#6, #9–#17, #20–#21, and #23–#28** (18 historical branches), the original head and immutable squash-merge commit had identical complete Git file trees: the same paths, blob object IDs and file modes, with no truncated source-tree response. GitHub's preserved `refs/pull/N/head` also matched each of the 18 original branch tips. Thus the original file snapshot is already represented by an ancestor merge commit on `main`, and the original PR tip remains accessible separately from the ordinary `refs/heads/` branch.
 
-**Never delete/remerge without that evidence.** The [frozen G4 protocol PR #18](https://github.com/pskeffington/pauls_notes/pull/18) is deliberately **excluded**, despite its matching file-tree snapshot: active downstream G4 implementation references and protocol freeze review take priority. Active [D0 #7](https://github.com/pskeffington/pauls_notes/pull/7) and [G4 #19](https://github.com/pskeffington/pauls_notes/pull/19) draft heads and both legacy `work/` heads also remain excluded.
+**Never delete/remerge without that evidence.** At the time of this 2026-10-18 snapshot, the [frozen G4 protocol PR #18](https://github.com/pskeffington/pauls_notes/pull/18) is deliberately **excluded**, despite its matching file-tree snapshot: active downstream G4 implementation references and protocol freeze review take priority. The then-open D0 #7 and G4 #19 heads and both legacy `work/` heads also remain excluded. PRs #7 and #19 later closed unmerged; their branches remain retained under the current audit.
 
 The one-time [squash-equivalent consolidation workflow](../.github/workflows/consolidate-squash-equivalent.yml) is owner-only and requires a manual `workflow_dispatch` on `main` plus the exact phrase `DELETE 18 SNAPSHOT-EQUIVALENT BRANCHES`; merging its workflow file does not run cleanup. It performs the following **before any** of the 18 SHA-leased ref removals:
 

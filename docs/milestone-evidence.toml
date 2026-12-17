@@ -1,10 +1,10 @@
-# Snapshot taken 2026-10-17 from verified GitHub PR, file and workflow metadata.
+# Gate states refreshed 2026-12-17 against live PR, CI and roadmap records; CI evidence remains tied to its exact historical head.
 # Historical acceptance references remain in docs/roadmap-gates.md.
 # This file is a ledger, not a live workflow status API or permission grant.
 schema_version = 1
-as_of_date = "2026-10-17"
+as_of_date = "2026-12-17"
 repository = "pskeffington/pauls_notes"
-status_semantics = "complete_bounded: merged, scoped evidence; in_review: branch-only code; planned: contract not executed; blocked: scientific/access prerequisites missing"
+status_semantics = "complete_bounded: merged, scoped evidence; in_review: code on an open draft PR; closed_unmerged: PR closed without merge and branch retained; planned: contract not executed; blocked: scientific/access prerequisites missing"
 
 [[gates]]
 id = "G0"
@@ -241,19 +241,19 @@ real_patient_training_authorized = false
 id = "D0"
 track = "data_governance"
 title = "Cancer-wide public repository privacy guards and TCGA-BRCA example metadata preflight"
-status = "in_review"
-delivery = "draft_pr_only"
+status = "closed_unmerged"
+delivery = "closed_unmerged_branch_retained"
 depends_on = []
 primary_pr = 7
 merge_commit = ""
-reviewed_head = "bb18d902f5f69f1e4faf5950f6259b45bb301875"
-ci_run_id = 39052793655
+reviewed_head = "6bd32527624eabff9772771077120fa668bd332f"
+ci_run_id = 39054155450
 ci_workflow = "Public repository data safety"
 source_path = "04_machine_learning/research_toolkit/gdc_open_access_preflight.py"
 evidence_path = "scripts/check_public_data_boundaries.py"
-exit_criteria = "Reconcile PR7 with delivered R4, enforce public-data safety as a required status check on main, perform history/secret review and obtain independent human privacy and protected-policy review before merge."
-limitations = "PR7 scanner remains draft-only: heuristic and metadata-only safeguards cannot establish all PII/PHI absent, validate any real cancer dataset or authorize clinical use."
-next_action = "Maintain PR7 as security-only; obtain main ruleset/required data-boundary check, history scanning and signoff; the current GDC adapter stays strictly TCGA-BRCA."
+exit_criteria = "Reconcile retained D0 branch work with delivered R4, enforce public-data safety as a required status check on main, perform history/secret review and obtain independent human privacy and protected-policy review before any merge."
+limitations = "PR #7 closed unmerged on 2026-11-09; its head-specific safety checks do not establish enforcement on main. Heuristic and metadata-only safeguards cannot establish all PII/PHI absent, validate a real cancer dataset or authorize clinical use."
+next_action = "Retain the D0 branch for review; obtain a main ruleset/required data-boundary check, history scanning and signoff. Issue #8 tracks the administration gate; the GDC example remains strictly TCGA-BRCA."
 learner_mastery = "not_assessed"
 clinical_use_authorized = false
 real_patient_training_authorized = false
