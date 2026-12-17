@@ -104,8 +104,15 @@ def study():
 
 
 def proof(root):
-    sheet = ET.Element(f"{{{SVG}}}svg", width="1500", height="560", viewBox="0 0 1500 560")
-    add(sheet, "rect", width=1500, height=560, fill="#092335")
+    frames = [("0–3 s", "Normal duct"), ("3–6 s", "Localized atypia"),
+              ("6–10 s", "Intraductal expansion")]
+    name = "intraductal-proof.png"
+    if root.find(".//*[@id='in-situ']") is not None:
+        frames.append(("10–13 s", "DCIS · Cribriform pattern"))
+        name = "in-situ-proof.png"
+    width = len(frames)*500
+    sheet = ET.Element(f"{{{SVG}}}svg", width=str(width), height="560", viewBox=f"0 0 {width} 560")
+    add(sheet, "rect", width=width, height=560, fill="#092335")
     sheet.append(root.find("{*}defs"))
     defs = sheet.find("{*}defs")
     duct = root.find("./*[@id='normal-duct']")
@@ -116,14 +123,16 @@ def proof(root):
         add(sheet, "text", x=x, y=y, fill=ink, font_size=size, font_weight="bold",
             font_family="Liberation Sans, Arial, sans-serif").text = value
 
-    for i, (time, label) in enumerate([("0–3 s", "Normal duct"), ("3–6 s", "Localized atypia"),
-                                       ("6–10 s", "Intraductal expansion")]):
+    for i, (time, label) in enumerate(frames):
         x = i*500
         clip = add(defs, "clipPath", id=f"pane-{i}")
         add(clip, "rect", x=x+1, y=103, width=498, height=401)
         panel = add(sheet, "g", clip_path=f"url(#pane-{i})")
         group = add(panel, "g", transform=f"translate({x-26} -232) scale(.92)")
-        for item in list(duct)[:5+i]:
+        for item in duct:
+            first_frame = {"atypia": 1, "expansion": 2, "in-situ": 3}
+            if first_frame.get(item.get("id"), 0) > i:
+                continue
             add(group, "use").set(link, "#"+item.get("id"))
         text(x+36, 41, time, 19, "#70ead4")
         text(x+35, 80, label, 29)
@@ -133,7 +142,7 @@ def proof(root):
     with TemporaryDirectory() as temp:
         path = Path(temp) / "proof.svg"
         ET.ElementTree(sheet).write(path, encoding="utf-8")
-        subprocess.run(["inkscape", str(path), "-o", str(HERE / "intraductal-proof.png")], check=True)
+        subprocess.run(["inkscape", str(path), "-o", str(HERE / name)], check=True)
 
 
 if __name__ == "__main__":
