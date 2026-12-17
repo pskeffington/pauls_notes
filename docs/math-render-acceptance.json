@@ -13,13 +13,13 @@
   "github_browser_capture": {
     "required": "Render each public GitHub blob page at the pinned branch revision, verify one GitHub math-renderer element per manifest expression, capture scrolling page segments, and inspect screenshots.",
     "status": "passed",
-    "capture_commit": "21697e0e7dfa7935c09ae94355d69cd0b060a99d",
-    "workflow_run_id": 49947973324,
-    "artifact_id": 17068620650,
+    "capture_commit": "f91b590f5dc3d649b48bc00f201bc372a242329a",
+    "workflow_run_id": 49965703116,
+    "artifact_id": 17075917329,
     "pages_visually_reviewed": 9,
     "expressions_verified": 391,
     "segments_captured": 79,
-    "visual_review": "All nine current-head GitHub blob pages and 79 screenshot segments were inspected. The 391 expected math-renderer nodes were visible and rendered as mathematics; no raw-TeX fallback or obvious clipping was observed."
+    "visual_review": "On the exact PR #45 head, all nine GitHub blob pages and all 79 current-head screenshot segments were inspected. The 391 expected math-renderer nodes were visible and rendered as mathematics; no raw-TeX fallback or mathematical clipping was observed."
   },
   "graph_gallery_visual_review": {
     "status": "passed",

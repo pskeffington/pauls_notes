@@ -320,3 +320,9 @@ CARGO_HOME=/private/tmp/pauls-cargo-audit-home cargo tree --locked --manifest-pa
 ```
 
 The current dependency result narrows but does not close SEC-01. Python hash locking, broad source/security review, the unmaintained optional Rust dependency, and D0 enforcement/independent review remain open.
+
+## 2026-12-17 exact-head visual acceptance refresh
+
+On PR #45 head `f91b590f5dc3d649b48bc00f201bc372a242329a`, inspected all nine GitHub math-render pages and all 79 screenshot segments from workflow run [49965703116](https://github.com/pskeffington/pauls_notes/actions/runs/49965703116), artifact `17075917329`. All 391 expected renderer nodes were visible and rendered as mathematics; no raw-TeX fallback or mathematical clipping was observed. The exact commit, run, artifact and review result are recorded in [`math-render-acceptance.json`](math-render-acceptance.json). The graph gallery source and browser screenshot hashes match the recorded evidence; visual review confirms dark boxplot observations remain distinct over both box fills, with axes, whiskers, summary marks, tables and captions visible.
+
+Local verification on this checkout: `python3 scripts/test_oncology_math.py` passed 9 tests; `python3 scripts/check_documentation.py` passed for 166 Markdown pages, 12 chapter entrypoints and 60 gene profiles; `git diff --check` passed. This closes the previously pending exact-head GitHub browser and graph-gallery visual checks. It does not close D0 or SEC-01: the legacy public-data scanner still fails the current-tree registry gate and has documented format/history coverage gaps; no independent privacy review is available, and the current Codex Security scan has not completed a report. Issue #8 remains open and real-data admission remains blocked.
