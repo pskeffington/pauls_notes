@@ -154,7 +154,11 @@
       "depends_on": [],
       "summary": "D0/D1 independent review for real data",
       "acceptance_source": "docs/agent-tasking.md",
-      "evidence": []
+      "evidence": [
+        "https://github.com/pskeffington/pauls_notes/issues/8",
+        "docs/agent-tasking.md#2026-12-17-d0-retained-data-boundary-implementation-revalidation",
+        "docs/repository-hygiene.md#current-branch-inventory--refreshed-2026-12-17"
+      ]
     },
     {
       "id": "QA-01",
