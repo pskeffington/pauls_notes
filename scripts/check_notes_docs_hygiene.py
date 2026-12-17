@@ -26,10 +26,6 @@ PAGES = (
 # The bibliographic entry itself is intentionally not part of this check.
 PLACEHOLDERS = ("Biomedical methods", "the cited textbook author")
 REQUIRED_ROUTES = {
-    "README.md": (
-        "03_learning/bio_stats/GRAPH_METHODS_ALIGNMENT.md",
-        "02_biomedical_coding/BIOSTAT_8E_VERIFICATION_ACCEPTANCE_LEDGER.md",
-    ),
     "AGENTS.md": (
         "scripts/check_methodology_attribution.py",
         "06_RESOURCES/R/biostat_graphs.R",

@@ -79,14 +79,18 @@ def validate_manifest(obj, root=ROOT):
 
 
 def inspect_home_presentation(text):
-    """Keep the first reader task before advanced agent details."""
-    headings = ["## Start here", "## Learn by topic",
-                "## Agentic templating, skills, and best practices"]
+    """Keep the root entrypoint as the book's literal chapter navigation."""
+    headings = ["## Start here", "### Part 1 · Clinical and computational foundations",
+                "### Part 10 · Independent research laboratory"]
     offsets = [text.find(h) for h in headings]
     if any(i < 0 for i in offsets):
-        return ["Home missing reader or agent navigation headings"]
+        return ["Home missing the book title and complete part navigation"]
     if not (offsets[0] < offsets[1] < offsets[2]):
-        return ["Home must show task/learning routes before advanced agent content"]
+        return ["Home must present the book contents in reading order"]
+    if "[Start reading: Introduction](oncology/INTRODUCTION.md)" not in text:
+        return ["Home missing the book's opening introduction route"]
+    if "oncology/book-manifest.json" not in text:
+        return ["Home missing its chapter-status source"]
     return []
 
 
@@ -117,7 +121,7 @@ def validate(root=ROOT):
         text = path.read_text(encoding="utf-8")
         if relative == "README.md":
             problems.extend(inspect_home_presentation(text))
-        if relative in ("README.md", "llms.txt", "docs/machine-index.md"):
+        if relative in ("llms.txt", "docs/machine-index.md"):
             if "NAVIGATION.md" not in text:
                 problems.append(relative + ": navigation guide not discoverable")
     return sorted(set(problems))
