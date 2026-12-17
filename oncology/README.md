@@ -6,6 +6,16 @@
 
 A ten-part, 60-chapter independent learning architecture spanning cancer biology, quantitative reasoning, study design, clinical data engineering, genomics, imaging, machine learning, applied AI and reproducible research. Seven manuscript chapters and the introduction are drafted; **none are yet independently peer reviewed or released as final textbook chapters**.
 
+<div align="center">
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="design/covers/applied-computational-oncology.motion.svg">
+  <img src="design/covers/applied-computational-oncology.svg" alt="Applied Computational Oncology cover with synthetic tumor morphology" width="380">
+</picture>
+
+*Illustrative cover proof — not clinical imagery.*
+
+</div>
+
 ## Start reading
 
 Read the original [Introduction — Why Cancer Research Matters](INTRODUCTION.md), then follow the drafted opening sequence.
