@@ -1,4 +1,4 @@
-"""AC-09. Render a single focus of stromal invasion from the pinned AC-08 study."""
+"""AC-12C. Render an isolated TACS-inspired invasion candidate."""
 import argparse
 from hashlib import sha256
 from math import cos, sin, tau
@@ -115,10 +115,15 @@ if __name__ == "__main__":
     data = ET.tostring(study(), encoding="utf-8") + b"\n"
     if args.check:
         if data != OUTPUT.read_bytes():
-            raise SystemExit("AC-09 differs from generator")
+            raise SystemExit("TACS candidate differs from generator")
     else:
         OUTPUT.write_bytes(data)
     if args.proof:
         from proof_invasion import render
-        render()
+        from build_invasion import OUTPUT as BASELINE
+        render(before=BASELINE, after=OUTPUT,
+               labels=[("BASELINE", "Localized invasion"),
+                       ("CANDIDATE", "Collagen remodeling"),
+                       ("ENLARGED VIEW", "Duct–stroma interface")],
+               caption="Synthetic collagen orientation sectors; not measured histology.")
     print(sha256(data).hexdigest())
