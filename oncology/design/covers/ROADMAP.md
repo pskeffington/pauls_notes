@@ -15,7 +15,7 @@ Depict one illustrative trajectory of breast carcinoma development and computati
 | AC-08 | REVIEW | AC-07 | In situ lesion group; preserved boundary before invasion; no claim that all lesions progress. |
 | AC-09 | REVIEW | AC-08 | Invasive and stromal groups; localized boundary breach; heterogeneous microenvironment; existing spheroid illustration not misrepresented as universal histology. |
 | AC-10 | REVIEW | AC-09 | Analytical contours; clearly illustrative, not measured or inferred clinical data. |
-| AC-11 | NOT STARTED | AC-06–10 | Separate candidate SVG and deterministic generator; 24-second loop; stationary typography; static fallback; visual reset rather than reverse biological progression. |
+| AC-11 | REVIEW | AC-06–10 | Separate candidate SVG and deterministic generator; 24-second loop; stationary typography; static fallback; visual reset rather than reverse biological progression. |
 | AC-12 | NOT STARTED | AC-11 | Evidence report: reproducible builds, XML/ID checks, sampled frame renders, browser autoplay/replay, reduced motion, readability, scientific review and performance comparison against baseline. |
 | AC-13 | NOT STARTED | AC-12 | Update preview and README after acceptance; retain baseline via Git; merge/release only after authorization. |
 
@@ -46,4 +46,6 @@ AC-10 added an [editable overlay](evolution/analysis.svg) and [comparison proof]
 
 From `evolution`, use the [AC-06 test environment](evolution/AC-06.md) with SciPy 1.17.0 and ContourPy 1.3.3. Run `python3 -B build_analysis.py --proof` to regenerate the SVG and comparison. The byte check `python3 -B build_analysis.py --check` and all 12 tests in `python3 -B -m unittest -v test_analysis test_duct test_expansion test_insitu test_invasion` passed. The checks cover contour nesting, 16 links between 12 centers and exact AC-09 source restoration after removing the overlay. Inkscape and Pillow RGB comparisons at 180, 380 and 1800 px wide found zero changed pixels with the overlay hidden. The shared proof renderer reproduced the AC-09 proof pixel for pixel. Inkscape emitted GTK and Pango wrapper warnings and exited successfully.
 
-AC-11 will assemble the six static studies into a separate 24-second looping SVG with stationary type, a neutral reset and reduced-motion fallback. Preserve the working cover through AC-12 review.
+AC-11 assembled the [24-second candidate](evolution/evolution.svg), [offline preview](evolution/preview.html) and [video proof](evolution/evolution-proof.mp4) in [67decde](https://github.com/pskeffington/pauls_notes/commit/67decde979fca2ff89766bf52f512a58a322ab0e). All 15 local tests passed. The [verification record](evolution/AC-11.md) separates sampled rendering from live browser testing.
+
+AC-12 is next. Check live autoplay, replay, motion preferences, controls, performance, readability and scientific accuracy. Keep the working cover in place pending acceptance.

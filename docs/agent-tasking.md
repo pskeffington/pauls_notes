@@ -425,3 +425,7 @@ The [AC-09 cover study](../oncology/design/covers/ROADMAP.md) on `design/oncolog
 ## 2026-12-17 AC-10 computational overlay
 
 The [AC-10 cover study](../oncology/design/covers/ROADMAP.md) on `design/oncology-cover-samples` is in review at `f7ef89bd80b75636094c7feca75f28f5df2918f5`. Twelve local tests passed. Scientific review remains open. AC-11 covers animation assembly.
+
+## 2026-12-17 AC-11 animated cover candidate
+
+The [24-second cover loop](../oncology/design/covers/evolution/AC-11.md) on `design/oncology-cover-samples` is in review at `67decde979fca2ff89766bf52f512a58a322ab0e`. All 15 local tests passed. AC-12 retains live browser, performance and independent scientific checks. Existing playback remains unchanged.
