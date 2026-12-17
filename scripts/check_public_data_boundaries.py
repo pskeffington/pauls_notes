@@ -25,7 +25,11 @@ BLOCKED_DIRS = frozenset({
 BLOCKED_ENDINGS = (
     ".bam", ".bai", ".cram", ".fastq", ".fastq.gz", ".fq", ".fq.gz",
     ".vcf", ".vcf.gz", ".maf", ".maf.gz", ".svs", ".dcm", ".dicom",
-    ".tar", ".tar.gz", ".tgz", ".zip", ".7z", ".parquet", ".feather",
+    ".tar", ".tar.gz", ".tgz", ".zip", ".7z",
+    ".csv.gz", ".tsv.gz", ".json.gz", ".jsonl.gz", ".ndjson.gz",
+    ".xlsx", ".xls", ".xlsm", ".xlsb", ".ods",
+    ".doc", ".docx", ".docm", ".odt", ".rtf",
+    ".ppt", ".pptm", ".odp", ".pdf", ".parquet", ".feather",
     ".h5ad", ".nii", ".nii.gz", ".nrrd", ".ndpi", ".mrxs", ".ome.tiff",
     ".rds", ".rdata", ".pkl", ".pickle", ".joblib", ".pt",
     ".pth", ".safetensors", ".onnx", ".pem", ".p12", ".key",
@@ -33,6 +37,13 @@ BLOCKED_ENDINGS = (
 DATA_ENDINGS = (".csv", ".tsv", ".json", ".jsonl", ".ndjson")
 RICH_TEXT_ENDINGS = (".svg", ".pptx")
 ASSET_ENDINGS = DATA_ENDINGS + RICH_TEXT_ENDINGS
+ASSET_KINDS = frozenset({
+    "literature",
+    "public scientific or methodological metadata",
+    "public teaching visual; text-layer review only",
+    "repository navigation, task, or math metadata",
+    "synthetic teaching or validation metadata",
+})
 IDENTIFIER_FIELDS = frozenset({
     "full_name", "first_name", "last_name", "patient_name",
     "subject_name", "medical_record_number", "mrn", "ssn",
@@ -198,7 +209,7 @@ def registered_assets(staged):
         if not isinstance(entry, dict) or set(entry) != {"path", "kind"}:
             raise ValueError("Invalid asset registry entry")
         path, kind = entry["path"], entry["kind"]
-        if not isinstance(path, str) or not isinstance(kind, str) or not kind:
+        if not isinstance(path, str) or not isinstance(kind, str) or kind not in ASSET_KINDS:
             raise ValueError("Invalid registered asset")
         if PurePosixPath(path).is_absolute() or ".." in PurePosixPath(path).parts or path in allowed:
             raise ValueError("Duplicate/invalid registered asset path")

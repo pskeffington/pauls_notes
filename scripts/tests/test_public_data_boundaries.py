@@ -1,6 +1,7 @@
 """Tests for blocked commits and false-positive-resistant public examples."""
 import importlib.util
 import io
+import json
 import unittest
 import zipfile
 from unittest import mock
@@ -24,7 +25,9 @@ class PublicDataBoundaryTests(unittest.TestCase):
                      "model_weights.onnx", "sample.fastq.gz", "clinical.project-tcga-brca.tar.gz",
                      "other_tumor_slide.ndpi", "brain_tumor.nii.gz", "unknown_scan.nrrd",
                      "medical_images/scan.png", "patient_images/tile.jpg",
-                     "local/gdc-token-2026.txt"):
+                     "local/gdc-token-2026.txt", "export.csv.gz", "records.jsonl.gz",
+                     "clinical.xlsx", "clinical.xls", "cohort.ods", "draft.docx",
+                     "slides.pptm", "submission.pdf"):
             with self.subTest(path=path):
                 self.assertTrue(guard.inspect(path, b"file contents"))
 
@@ -113,6 +116,18 @@ class PublicDataBoundaryTests(unittest.TestCase):
             "04_machine_learning/gallery/example/calibration.svg", registered))
         self.assertIsNotNone(guard.registration_problem("new/chart.svg", registered))
         self.assertIsNotNone(guard.registration_problem("new/lesson.pptx", registered))
+
+    def test_unknown_registry_kind_fails_closed(self):
+        policy = {
+            "schema_version": 1,
+            "assets": [
+                {"path": "scripts/public_data_assets.json", "kind": "literature"},
+                {"path": "new.csv", "kind": "unreviewed"},
+            ],
+        }
+        with mock.patch.object(guard, "git_output", return_value=json.dumps(policy).encode()):
+            with self.assertRaises(ValueError):
+                guard.registered_assets(staged=True)
 
 if __name__ == "__main__":
     unittest.main()
