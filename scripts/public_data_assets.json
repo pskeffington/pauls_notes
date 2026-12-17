@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "purpose": "Inventory of tracked structured metadata and rich teaching assets included in the public repository. Each entry records its intended repository use; it does not certify absence of all personal data, establish licensing, or authorize data access.",
+  "assets": [
+    {
+      "path": "02_biomedical_coding/biomedical_coding_literature_matrix.csv",
+      "kind": "repository navigation, task, or math metadata"
+    },
+    {
+      "path": "02_biomedical_coding/biostat_6e_chapter_registry.csv",
+      "kind": "repository navigation, task, or math metadata"
+    },
+    {
+      "path": "02_biomedical_coding/biostat_8e_complete_chapter_alignment.csv",
+      "kind": "repository navigation, task, or math metadata"
+    },
+    {
+      "path": "02_biomedical_coding/official_methods_register.csv",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "02_biomedical_coding/rust_coding_best_practices_sources.csv",
+      "kind": "literature"
+    },
+    {
+      "path": "03_learning/bio_stats/biomedical_decision_matrix.csv",
+      "kind": "repository navigation, task, or math metadata"
+    },
+    {
+      "path": "03_learning/bio_stats/biomedical_gate_dictionary.csv",
+      "kind": "repository navigation, task, or math metadata"
+    },
+    {
+      "path": "03_learning/bio_stats/biostat_method_registry.csv",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "03_learning/bio_stats/decision-tree-evidence.json",
+      "kind": "repository navigation, task, or math metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/breast-cancer-studies.csv",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/comparison-validation-2026-10-16.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/g4-validation-2026-12-16.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/gallery-validation-2026-10-16.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/paper-review.csv",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/phase4-baseline-validation-2026-10-16.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/replication-contract-v1.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/replication-validation-2026-10-16.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/rust-literature-validation-2026-10-16.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/rust-ml-sources.csv",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/rust-python-validation-2026-10-16.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/rust-training-contract-v1.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/rust-training-validation-2026-10-16.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/rust-validation-2026-10-16.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/survival-contract-v1.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/uncertainty-contract-v1.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/uncertainty-input-v1.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/uncertainty-validation-2026-10-16.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/evidence/validation-2026-10-16.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "04_machine_learning/gallery/example/allocation-missingness.svg",
+      "kind": "public teaching visual; text-layer review only"
+    },
+    {
+      "path": "04_machine_learning/gallery/example/brier-comparison.svg",
+      "kind": "public teaching visual; text-layer review only"
+    },
+    {
+      "path": "04_machine_learning/gallery/example/calibration.svg",
+      "kind": "public teaching visual; text-layer review only"
+    },
+    {
+      "path": "04_machine_learning/gallery/example/candidate-scores.svg",
+      "kind": "public teaching visual; text-layer review only"
+    },
+    {
+      "path": "04_machine_learning/gallery/example/display-inputs.json",
+      "kind": "synthetic teaching or validation metadata"
+    },
+    {
+      "path": "04_machine_learning/gallery/example/feature-contrasts.svg",
+      "kind": "public teaching visual; text-layer review only"
+    },
+    {
+      "path": "04_machine_learning/gallery/example/manifest.json",
+      "kind": "synthetic teaching or validation metadata"
+    },
+    {
+      "path": "04_machine_learning/gallery/example/person-errors.svg",
+      "kind": "public teaching visual; text-layer review only"
+    },
+    {
+      "path": "04_machine_learning/gallery/example/plot-data.json",
+      "kind": "synthetic teaching or validation metadata"
+    },
+    {
+      "path": "04_machine_learning/gallery/example/predictions.csv",
+      "kind": "synthetic teaching or validation metadata"
+    },
+    {
+      "path": "04_machine_learning/gallery/example/report.json",
+      "kind": "synthetic teaching or validation metadata"
+    },
+    {
+      "path": "04_machine_learning/gallery/example/selection-frequency.svg",
+      "kind": "public teaching visual; text-layer review only"
+    },
+    {
+      "path": "04_machine_learning/gallery/example/versions.json",
+      "kind": "synthetic teaching or validation metadata"
+    },
+    {
+      "path": "04_machine_learning/research_toolkit/synthetic_brca_config.json",
+      "kind": "synthetic teaching or validation metadata"
+    },
+    {
+      "path": "04_machine_learning/rust/example/all_features.json",
+      "kind": "synthetic teaching or validation metadata"
+    },
+    {
+      "path": "04_machine_learning/rust/example/export.json",
+      "kind": "synthetic teaching or validation metadata"
+    },
+    {
+      "path": "04_machine_learning/rust/example/reference-probabilities.csv",
+      "kind": "synthetic teaching or validation metadata"
+    },
+    {
+      "path": "04_machine_learning/rust/example/selected.json",
+      "kind": "synthetic teaching or validation metadata"
+    },
+    {
+      "path": "04_machine_learning/rust/example/sha256.json",
+      "kind": "synthetic teaching or validation metadata"
+    },
+    {
+      "path": "04_machine_learning/rust/example/specimens.csv",
+      "kind": "synthetic teaching or validation metadata"
+    },
+    {
+      "path": "06_RESOURCES/Literature/biostatistics_r_literature_2021_2026.csv",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "06_RESOURCES/Literature/study_design_paper_examples.csv",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "docs/agent-tasks.json",
+      "kind": "repository navigation, task, or math metadata"
+    },
+    {
+      "path": "docs/agentic-skills-literature-registry.json",
+      "kind": "repository navigation, task, or math metadata"
+    },
+    {
+      "path": "docs/math-render-acceptance.json",
+      "kind": "repository navigation, task, or math metadata"
+    },
+    {
+      "path": "docs/navigation-routes.json",
+      "kind": "repository navigation, task, or math metadata"
+    },
+    {
+      "path": "docs/research-method-map.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "history_of_breast_cancer_detection/History_of_Breast_Cancer_Detection.pptx",
+      "kind": "public teaching visual; text-layer review only"
+    },
+    {
+      "path": "oncology/book-manifest.json",
+      "kind": "repository navigation, task, or math metadata"
+    },
+    {
+      "path": "oncology/evidence/chapter-evidence-report-2026-12-16.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "oncology/evidence/section-citations.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "oncology/evidence/source-registry.json",
+      "kind": "public scientific or methodological metadata"
+    },
+    {
+      "path": "scripts/public_data_assets.json",
+      "kind": "repository navigation, task, or math metadata"
+    }
+  ]
+}

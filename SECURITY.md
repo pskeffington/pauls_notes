@@ -15,6 +15,12 @@ Treat a committed or publicly transmitted credential as compromised, even if the
 
 Removing a secret from the current tree does not remove it from Git history or copies. Coordinate any history rewrite, branch replacement, or force-push with the repository maintainer; do not assume history cleanup substitutes for credential rotation.
 
+## Public data boundary screening
+
+The `Public repository data safety` workflow proposed in PR #45 is configured to run the fail-closed scanner and its regression tests on pull requests, pushes to `main` and `codex/**`, and manual dispatch. The scanner rejects restricted data paths and raw-data/model formats, unregistered structured or rich teaching assets, suspicious identifier fields/access metadata in CSV/TSV/JSON/JSONL/NDJSON, and identifier or credential patterns in SVG text and PowerPoint XML text layers. Staged mode reads the Git index and rejects symlinks and submodules before reading content. Run `python3 scripts/check_public_data_boundaries.py --tracked` for the complete tracked-tree check and `python3 scripts/check_public_data_boundaries.py --staged` before committing.
+
+This is heuristic screening, not privacy or licensing clearance. It does not inspect pixels or embedded media inside PPTX files, perform OCR, identify every indirect identifier, inspect every prose file for personal data, or scan Git history. The asset registry records repository purpose and must be reviewed; registration does not authorize real-data use. Gitleaks supplies a separate credential-pattern/history check. Real-data admission still requires study-specific permission, data governance and independent review.
+
 ## Vulnerability reports
 
 Report the affected path or component, relevant version, reproduction conditions, and impact through the private channel where available. Share only redacted evidence. Do not publish an exploitable report before the maintainer has had an opportunity to assess and address it.
