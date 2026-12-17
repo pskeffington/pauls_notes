@@ -32,4 +32,8 @@ END { if (bad || NR == 0) exit 2 }
   fail 'input violates the TSV contract'
 fi
 [[ ! -e "$target_file" && ! -L "$target_file" ]] || fail 'output appeared during processing'
-mv -- "$staged" "$target_file"
+if ! mv -n -- "$staged" "$target_file"; then
+  fail 'could not publish new output'
+fi
+[[ ! -e "$staged" && ! -L "$staged" ]] || fail 'output appeared during processing'
+[[ -f "$target_file" && ! -L "$target_file" ]] || fail 'output path changed during processing'

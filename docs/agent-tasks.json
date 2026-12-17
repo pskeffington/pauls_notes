@@ -59,7 +59,8 @@
       "summary": "Public repository private-key controls and bounded history review",
       "acceptance_source": "docs/agent-tasking.md",
       "evidence": [
-        "docs/agent-tasking.md#2026-12-16-securitykey-material-checkpoint-sec-01"
+        "docs/agent-tasking.md#2026-12-16-securitykey-material-checkpoint-sec-01",
+        "docs/agent-tasking.md#2026-12-16-local-output-publication-race-sec-01"
       ]
     },
     {
