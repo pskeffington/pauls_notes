@@ -37,6 +37,12 @@ BLOCKED_ENDINGS = (
 DATA_ENDINGS = (".csv", ".tsv", ".json", ".jsonl", ".ndjson")
 RICH_TEXT_ENDINGS = (".svg", ".pptx")
 ASSET_ENDINGS = DATA_ENDINGS + RICH_TEXT_ENDINGS
+REVIEWED_TEXT_ENDINGS = frozenset({
+    ".bib", ".csv", ".json", ".jsonl", ".lock", ".markdown", ".md",
+    ".ndjson", ".py", ".qmd", ".r", ".rmd", ".rs", ".sh", ".svg",
+    ".tex", ".toml", ".tsv", ".txt", ".yaml", ".yml", ".pptx",
+})
+REVIEWED_EXTENSIONLESS = frozenset({".editorconfig", ".gitignore", "license"})
 ASSET_KINDS = frozenset({
     "literature",
     "public scientific or methodological metadata",
@@ -105,7 +111,7 @@ def inspect(path, blob):
     p = PurePosixPath(path)
     lower = str(p).lower()
     errors = []
-    if p.is_absolute() or ".." in p.parts or set(part.lower() for part in p.parts) & BLOCKED_DIRS:
+    if "\\" in path or p.is_absolute() or ".." in p.parts or set(part.lower() for part in p.parts) & BLOCKED_DIRS:
         errors.append("restricted directory/path")
     if lower.endswith(BLOCKED_ENDINGS) or (
         p.name.lower().startswith(("clinical.project-tcga-", "biospecimen.project-tcga-"))
@@ -115,6 +121,8 @@ def inspect(path, blob):
         any(word in p.name.lower() for word in ("gdc-token", "dbgap-token", "patient-export"))
     ):
         errors.append("credentials or participant export filename")
+    if p.suffix.lower() not in REVIEWED_TEXT_ENDINGS and p.name.lower() not in REVIEWED_EXTENSIONLESS:
+        errors.append("unreviewed file format")
     if len(blob) > 5_000_000 and lower.endswith(DATA_ENDINGS):
         errors.append("large tabular data in Git")
     searchable = blob
@@ -211,7 +219,7 @@ def registered_assets(staged):
         path, kind = entry["path"], entry["kind"]
         if not isinstance(path, str) or not isinstance(kind, str) or kind not in ASSET_KINDS:
             raise ValueError("Invalid registered asset")
-        if PurePosixPath(path).is_absolute() or ".." in PurePosixPath(path).parts or path in allowed:
+        if "\\" in path or PurePosixPath(path).is_absolute() or ".." in PurePosixPath(path).parts or path in allowed:
             raise ValueError("Duplicate/invalid registered asset path")
         if not path.lower().endswith(ASSET_ENDINGS):
             raise ValueError("Registered asset must be structured or rich teaching data")

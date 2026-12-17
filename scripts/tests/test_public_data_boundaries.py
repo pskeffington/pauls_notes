@@ -27,9 +27,16 @@ class PublicDataBoundaryTests(unittest.TestCase):
                      "medical_images/scan.png", "patient_images/tile.jpg",
                      "local/gdc-token-2026.txt", "export.csv.gz", "records.jsonl.gz",
                      "clinical.xlsx", "clinical.xls", "cohort.ods", "draft.docx",
-                     "slides.pptm", "submission.pdf"):
+                     "slides.pptm", "submission.pdf", "opaque.bin", "private.der"):
             with self.subTest(path=path):
                 self.assertTrue(guard.inspect(path, b"file contents"))
+        self.assertIn("restricted directory/path", guard.inspect(r"..\patient.csv", b"synthetic"))
+
+    def test_unreviewed_format_fails_closed(self):
+        self.assertIn("unreviewed file format", guard.inspect("cohort.unknown", b"opaque payload"))
+        self.assertIn("unreviewed file format", guard.inspect("image.png", b"opaque payload"))
+        self.assertEqual(guard.inspect("notes.qmd", b"synthetic text"), [])
+        self.assertEqual(guard.inspect("LICENSE", b"license text"), [])
 
     def test_identifier_patterns_and_columns_denied(self):
         cases = [

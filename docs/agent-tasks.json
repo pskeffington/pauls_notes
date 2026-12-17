@@ -14,7 +14,7 @@
     "P1",
     "P2"
   ],
-  "notes": "IDX-01/IDX-02 have bounded historic evidence at commit b8a9d1cf210ba77b5860a62cf91d688a45f7326a. DOC-01 structural navigation evidence is recorded at current main review commit d6e257e. This does not assert hosted CI, full peer review, clinical validation or publication readiness. SEC-01 remains in_progress because the whole-repository security scan is incomplete, the D0/data-boundary check and an independent human approval path remain open. Graph-gallery visual evidence is source-hash-bound in docs/math-render-acceptance.json. CO-07's latest bounded independent scientific review and hosted checks are recorded in its validation record; clinical/editorial and corpus-wide reference review remain open. CO-08 is in progress on draft PR #42 with local Python/R and PDF checks plus passing hosted checks; independent scientific/editorial review and consolidation remain pending.",
+  "notes": "IDX-01/IDX-02 have bounded historic evidence at commit b8a9d1cf210ba77b5860a62cf91d688a45f7326a. DOC-01 structural navigation evidence is recorded at current main review commit d6e257e. This does not assert hosted CI, full peer review, clinical validation or publication readiness. SEC-01 remains in_progress: the corrected D0 scanner passes on draft PR #45, but its workflow is not yet available as an effective required check on main; whole-repository security review and an independent privacy approval path remain open. Graph-gallery visual evidence is source-hash-bound in docs/math-render-acceptance.json. CO-07's latest bounded independent scientific review and hosted checks are recorded in its validation record; clinical/editorial and corpus-wide reference review remain open. CO-08 is in progress on draft PR #42 with local Python/R and PDF checks plus passing hosted checks; independent scientific/editorial review and consolidation remain pending.",
   "tasks": [
     {
       "id": "IDX-01",
@@ -72,7 +72,10 @@
         "docs/agent-tasking.md#2026-12-17-pull-request-example-execution-boundary",
         "docs/agent-tasking.md#2026-12-17-pr-44-biomedical-r-consolidation",
         "docs/agent-tasking.md#2026-12-17-rust-and-python-dependency-audit",
-        "docs/agent-tasking.md#2026-12-17-exact-head-secret-scan-and-remaining-security-gates"
+        "docs/agent-tasking.md#2026-12-17-exact-head-secret-scan-and-remaining-security-gates",
+        "docs/agent-tasking.md#2026-12-17-d0-data-boundary-guard-prototype",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49980458147",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49980458733"
       ]
     },
     {
