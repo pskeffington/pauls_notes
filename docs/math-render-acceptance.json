@@ -129,11 +129,11 @@
     },
     {
       "path": "oncology/chapters/CO-08-discrete-outcomes.md",
-      "source_sha256": "135fac10d02370b9973de7803b8daa17822608a4edda0aa651428eba9e5fd8a8",
-      "html_sha256": "20743e1859779ee42cd6615fed33f41a88728aa391a38573aa62cea9e07b647e",
-      "pdf_sha256": "a5f969f24f4118412de8699c488b4328e6acea63720559db4ba44b05a72fb6af",
+      "source_sha256": "14bae68e312318a5b3b40927691c136183a97200b3f541c911dc7b26bfb0cbca",
+      "html_sha256": "9b4ba38b09699a63f0f8fc2e56c6b4a2d5f81a5461960b69bf2b77e32bf6dcec",
+      "pdf_sha256": "9fe9451bc8d272be10147b8cbe4e232c938417e1781b7520e26cf881a6efee46",
       "mathml_nodes": 27,
-      "pdf_pages": 3,
+      "pdf_pages": 4,
       "pdf_visual_review": "passed"
     },
     {
@@ -189,6 +189,6 @@
   "summary": {
     "math_bearing_markdown_files": 15,
     "mathml_nodes": 496,
-    "pdf_pages_visually_reviewed": 87
+    "pdf_pages_visually_reviewed": 88
   }
 }
