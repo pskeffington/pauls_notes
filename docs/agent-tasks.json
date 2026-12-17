@@ -14,7 +14,7 @@
     "P1",
     "P2"
   ],
-  "notes": "IDX-01/IDX-02 have bounded historic evidence at commit b8a9d1cf210ba77b5860a62cf91d688a45f7326a. DOC-01 structural navigation evidence is recorded at current main review commit d6e257e. This does not assert hosted CI, full peer review, clinical validation or publication readiness. SEC-01 remains in_progress because the whole-repository security scan is incomplete, the D0/data-boundary check and an independent human approval path remain open. Graph-gallery visual evidence is source-hash-bound in docs/math-render-acceptance.json. CO-07's latest bounded independent scientific review and hosted checks are recorded in its validation record; clinical/editorial and corpus-wide reference review remain open.",
+  "notes": "IDX-01/IDX-02 have bounded historic evidence at commit b8a9d1cf210ba77b5860a62cf91d688a45f7326a. DOC-01 structural navigation evidence is recorded at current main review commit d6e257e. This does not assert hosted CI, full peer review, clinical validation or publication readiness. SEC-01 remains in_progress because the whole-repository security scan is incomplete, the D0/data-boundary check and an independent human approval path remain open. Graph-gallery visual evidence is source-hash-bound in docs/math-render-acceptance.json. CO-07's latest bounded independent scientific review and hosted checks are recorded in its validation record; clinical/editorial and corpus-wide reference review remain open. CO-08 is in progress on draft PR #42 with local Python/R and PDF checks plus passing hosted checks; independent scientific/editorial review and consolidation remain pending.",
   "tasks": [
     {
       "id": "IDX-01",
@@ -91,13 +91,22 @@
     {
       "id": "CO-08",
       "priority": "P1",
-      "state": "planned",
+      "state": "in_progress",
       "depends_on": [
         "CO-07"
       ],
       "summary": "Discrete distributions chapter",
       "acceptance_source": "docs/agent-tasking.md",
-      "evidence": []
+      "evidence": [
+        "https://github.com/pskeffington/pauls_notes/pull/42",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49969389645",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49969389623",
+        "oncology/chapters/CO-08-discrete-outcomes.md",
+        "oncology/examples/oncology_discrete.py",
+        "oncology/examples/oncology_discrete.R",
+        "scripts/test_oncology_discrete.py",
+        "oncology/evidence/CO-08-VALIDATION-2026-12-16.md"
+      ]
     },
     {
       "id": "CO-09",
