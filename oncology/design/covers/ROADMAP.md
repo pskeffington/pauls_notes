@@ -16,7 +16,7 @@ Depict one illustrative trajectory of breast carcinoma development and computati
 | AC-09 | REVIEW | AC-08 | Invasive and stromal groups; localized boundary breach; heterogeneous microenvironment; existing spheroid illustration not misrepresented as universal histology. |
 | AC-10 | REVIEW | AC-09 | Analytical contours; clearly illustrative, not measured or inferred clinical data. |
 | AC-11 | REVIEW | AC-06–10 | Separate candidate SVG and deterministic generator; 24-second loop; stationary typography; static fallback; visual reset rather than reverse biological progression. |
-| AC-12 | NOT STARTED | AC-11 | Evidence report: reproducible builds, XML/ID checks, sampled frame renders, browser autoplay/replay, reduced motion, readability, scientific review and performance comparison against baseline. |
+| AC-12 | IN PROGRESS | AC-11 | Evidence report: reproducible builds, XML/ID checks, sampled frame renders, browser autoplay/replay, reduced motion, readability, scientific review and performance comparison against baseline. |
 | AC-13 | NOT STARTED | AC-12 | Update preview and README after acceptance; retain baseline via Git; merge/release only after authorization. |
 
 ## Proposed timeline
@@ -48,4 +48,14 @@ From `evolution`, use the [AC-06 test environment](evolution/AC-06.md) with SciP
 
 AC-11 assembled the [24-second candidate](evolution/evolution.svg), [offline preview](evolution/preview.html) and [video proof](evolution/evolution-proof.mp4) in [67decde](https://github.com/pskeffington/pauls_notes/commit/67decde979fca2ff89766bf52f512a58a322ab0e). All 15 local tests passed. The [verification record](evolution/AC-11.md) separates sampled rendering from live browser testing.
 
-AC-12 is next. Check live autoplay, replay, motion preferences, controls, performance, readability and scientific accuracy. Keep the working cover in place pending acceptance.
+AC-12 is in progress. Owner reports the AC-11 candidate is working; independent browser checks remain open.
+
+### AC-12A — Morphology review and revision gate
+
+The owner supplied TACS-1/2/3 microscopy panels for visual comparison. TACS-3 shows collagen oriented approximately normal to the tumor–stroma interface; TACS-2 shows tangential alignment and TACS-1 local collagen accumulation. These images do not establish a ductal basement-membrane breach or a temporal mechanism. Exact image provenance and reuse rights remain unverified; do not commit the supplied images.
+
+Primary reference for follow-up: Provenzano et al., Collagen reorganization at the tumor-stromal interface facilitates local invasion, BMC Medicine 4:38 (2006), https://doi.org/10.1186/1741-7015-4-38. Verify figure identity before attribution.
+
+Source inspection of `evolution/build_invasion.py` finds 11 similarly curved stromal paths and 12 invasive epithelial sites. The current paths do not explicitly distinguish tangential and radial collagen sectors. Next revision: preserve the focal opening and existing cell geometry; add separately editable, heterogeneous collagen orientation sectors, with radial alignment near the invasive front and tangential fibers elsewhere. Depict local invasion without implying obligatory detachment, distant metastasis, or a palpability threshold. Keep the analytical overlay explicitly synthetic.
+
+Acceptance: compare original and revised static frames, inspect fiber orientation relative to local interface normals, check cell/nuclear visibility and unchanged typography, regenerate downstream pinned inputs and candidate in isolation, rerun regression and browser gates. Independent pathology review and image provenance remain open. Do not replace working playback before acceptance.
