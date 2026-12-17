@@ -53,13 +53,15 @@ jobs:
         run: |
           "$RUNNER_TEMP/native-env/bin/python" -m unittest discover -s 04_machine_learning/tests -p test_native_frozen_inference.py -v
           "$RUNNER_TEMP/native-env/bin/python" 04_machine_learning/validation/validate_native_frozen_inference.py "$RUNNER_TEMP/native-comparison" "$ASSAY_NATIVE_PREDICT_BINARY" "$RUNNER_TEMP/g3-frozen-parity"
-      # The parity bundle includes synthetic row-level model/prediction files.
-      # Do not add this directory to upload-artifact: retain only CI summary.
-      - name: Preserve complete or failed native training evidence
+      # Both generated bundles contain row-level synthetic data and predictions.
+      # Upload only aggregate success/failure summaries, never either bundle.
+      - name: Preserve summary-only native training evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: native-rust-training
-          path: ${{ runner.temp }}/native-comparison/
+          name: native-rust-training-summary
+          path: |
+            ${{ runner.temp }}/native-comparison/report.json
+            ${{ runner.temp }}/native-comparison/failure.json
           if-no-files-found: warn
           retention-days: 90
