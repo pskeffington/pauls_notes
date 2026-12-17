@@ -16,7 +16,7 @@ def request_json(url, payload=None, method=None):
     try:
         with urlopen(request, timeout=60) as response:
             body = response.read()
-    except (HTTPError, URLError) as exc:
+    except (HTTPError, URLError, TimeoutError) as exc:
         raise RuntimeError(f"WebDriver request failed: {method or 'GET'} {url}: {exc}") from exc
     return json.loads(body) if body else {}
 
@@ -42,6 +42,7 @@ def main():
     session = value(request_json(driver + "/session", {
         "capabilities": {"alwaysMatch": {
             "browserName": "chrome",
+            "pageLoadStrategy": "eager",
             "goog:chromeOptions": {"args": ["--headless=new", "--window-size=1440,1200", "--force-device-scale-factor=1"]},
         }}
     }))
@@ -49,6 +50,7 @@ def main():
     base = f"{driver}/session/{session_id}"
     report = {"repo": args.repo, "ref": args.ref, "pages": []}
     try:
+        value(request_json(base + "/timeouts", {"implicit": 0, "pageLoad": 45000, "script": 30000}, "POST"))
         for record in manifest["math_documents"]:
             source = (root / record["path"]).resolve()
             if not source.is_relative_to(root) or hashlib.sha256(source.read_bytes()).hexdigest() != record["source_sha256"]:
@@ -58,15 +60,26 @@ def main():
 
             deadline = time.monotonic() + 60
             state = None
+            stable_layout_samples = 0
+            previous_height = None
             while time.monotonic() < deadline:
                 state = value(request_json(base + "/execute/sync", {
-                    "script": "return {ready: document.readyState, count: document.querySelectorAll('.markdown-body math-renderer').length};",
+                    "script": "return {ready: document.readyState, count: document.querySelectorAll('.markdown-body math-renderer').length, height: document.documentElement.scrollHeight};",
                     "args": [],
                 }))
-                if state and state["ready"] == "complete" and state["count"] == record["mathml_nodes"]:
-                    break
+                if (state and state["ready"] in {"interactive", "complete"}
+                        and state["count"] == record["mathml_nodes"]):
+                    stable_layout_samples = (stable_layout_samples + 1
+                                             if state["height"] == previous_height else 1)
+                    previous_height = state["height"]
+                    if stable_layout_samples >= 3:
+                        break
+                else:
+                    stable_layout_samples = 0
+                    previous_height = None
                 time.sleep(1)
-            if not state or state["ready"] != "complete" or state["count"] != record["mathml_nodes"]:
+            if (not state or state["ready"] not in {"interactive", "complete"}
+                    or state["count"] != record["mathml_nodes"] or stable_layout_samples < 3):
                 raise RuntimeError(f"GitHub math-renderer mismatch for {record['path']}: expected {record['mathml_nodes']} expressions, got {state}")
 
             visible = value(request_json(base + "/execute/sync", {
@@ -95,11 +108,15 @@ def main():
                 y += step
             report["pages"].append({"path": record["path"], "url": url,
                                     "expected_expressions": record["mathml_nodes"],
+                                    "document_ready_state": state["ready"],
                                     "observed_github_math_renderers": state["count"], "visible_renderers": visible,
                                     "segments": segment})
             print(f"Captured {record['path']}: {visible} GitHub math-renderer elements, {segment} segments")
     finally:
-        request_json(base, method="DELETE")
+        try:
+            request_json(base, method="DELETE")
+        except RuntimeError as exc:
+            print(f"Warning: ChromeDriver session cleanup failed: {exc}")
 
     report["status"] = "captured_pending_human_visual_inspection"
     (args.output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
