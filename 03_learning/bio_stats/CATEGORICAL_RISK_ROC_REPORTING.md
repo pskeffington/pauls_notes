@@ -1,6 +1,6 @@
 # Categorical outcomes, effect measures, and ROC reporting
 
-This chapter follows the breast-cancer research narrative from a two-by-two table through comparative effects to diagnostic discrimination. It synthesizes standard reporting practice consistent with Bernard Rosner, *Fundamentals of Biostatistics*; verify section/page references against the edition assigned in class. Worked counts below are **synthetic teaching data**, not observed patients.
+This chapter follows the breast-cancer research narrative from a two-by-two table through comparative effects to diagnostic discrimination. It synthesizes standard reporting practice consistent with the assigned edition of *Fundamentals of Biostatistics* listed in the [methodology-source bibliography](../../02_biomedical_coding/METHODOLOGY_SOURCE_REFERENCES.md); verify section/page references against the edition assigned in class. Worked counts below are **synthetic teaching data**, not observed patients.
 
 For the shared structure of Methods, Results, tables, plots, precision, and report-type guidelines, see [Scientific statistical reporting standards](SCIENTIFIC_STATISTICAL_REPORTING_STANDARDS.md). The following worked example supplies the underlying 2×2 and ROC mechanics.
 
@@ -50,9 +50,9 @@ Report the positive outcome definition, score direction, threshold and how it wa
 
 **Results template:** “On the prespecified held-out patient set (N = [N], [events] pCR events), the [model/biomarker] yielded an AUC of [estimate] (95% CI [lower–upper], [method]). At the development-selected threshold of [value], sensitivity was [x]% ([TP]/[TP+FN]) and specificity was [y]% ([TN]/[TN+FP]).”
 
-## 3A. Empirical ROC graph coding standard (Rosner-aligned)
+## 3A. Empirical ROC graph coding standard
 
-**Source and scope.** Rosner, *Fundamentals of Biostatistics*, 8th ed., section 3.9 and Figure 3.7 (printed p. 63) establishes the threshold-coordinate geometry: x = 1 - specificity (false-positive rate) and y = sensitivity (true-positive rate). It does not prescribe R software syntax. The implementation rules below follow the official [pROC ROC documentation](https://search.r-project.org/CRAN/refmans/pROC/help/roc_.html), [plot documentation](https://cran.r-project.org/web/packages/pROC/refman/pROC.html), [axis FAQ](https://cran.r-project.org/web/packages/pROC/vignettes/FAQ.html), and [STARD 2015 diagnostic-accuracy reporting guidance](https://pmc.ncbi.nlm.nih.gov/articles/PMC5128957/). No copyrighted figure is copied.
+**Source and scope.** The cited eighth-edition source, section 3.9 and Figure 3.7 (printed p. 63), establishes the threshold-coordinate geometry: x = 1 - specificity (false-positive rate) and y = sensitivity (true-positive rate). Full bibliographic attribution is in the [methodology-source bibliography](../../02_biomedical_coding/METHODOLOGY_SOURCE_REFERENCES.md). The textbook does not prescribe R software syntax. The implementation rules below follow the official [pROC ROC documentation](https://search.r-project.org/CRAN/refmans/pROC/help/roc_.html), [plot documentation](https://cran.r-project.org/web/packages/pROC/refman/pROC.html), [axis FAQ](https://cran.r-project.org/web/packages/pROC/vignettes/FAQ.html), and [STARD 2015 diagnostic-accuracy reporting guidance](https://pmc.ncbi.nlm.nih.gov/articles/PMC5128957/). No copyrighted figure is copied.
 
 ### Coding and reporting requirements
 
@@ -233,7 +233,7 @@ c(sensitivity = tp/(tp+fn), specificity = tn/(tn+fp),
 
 ## References and further reading
 
-- Rosner B. *Fundamentals of Biostatistics*. Refer to the assigned edition for exact chapter and page mapping.
+- *Fundamentals of Biostatistics*. Refer to the [methodology-source bibliography](../../02_biomedical_coding/METHODOLOGY_SOURCE_REFERENCES.md) for edition attribution and exact chapter/page scope.
 - Kim H-Y. Statistical notes for clinical researchers: Chi-squared test and Fisher's exact test. *Restor Dent Endod*. 2017. https://doi.org/10.5395/rde.2017.42.2.152
 - Fagerland MW, Lydersen S, Laake P. The McNemar test for binary matched-pairs data. *BMC Med Res Methodol*. 2013. https://doi.org/10.1186/1471-2288-13-91
 - STARD 2015 diagnostic accuracy reporting: https://www.equator-network.org/reporting-guidelines/stard/
