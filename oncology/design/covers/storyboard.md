@@ -9,7 +9,7 @@ Scope: one illustrative ductal breast carcinoma trajectory, not a universal sequ
 | 6–10 s | expansion | Increasing intraductal occupancy with illustrative subpopulations; preserve external boundary. Colors do not encode measured genotypes. | S1 Fig. 1; S3 highlights, S9 Fig. 2 |
 | 10–13 s | in-situ | Extensive intraductal proliferation, retained basement membrane; myoepithelial layer may be heterogeneous. | S1, S3 introduction, S10 |
 | 13–17 s | invasion | Localized boundary discontinuity with epithelial clusters extending into stroma; fibroblasts and immune cells already present, with altered spatial organization. | S2, S4, S5, S11 |
-| 17–22 s | analysis | Synthetic contours over invasive tissue; no measured density, oxygen or prognostic interpretation. | Design convention, not empirical claim |
+| 17–22 s | analysis | Mint exterior contours and a proximity graph over the invasive focus. | Design convention, not empirical claim |
 | 22–24 s | reset | Fade to neutral background then restart; never reverse biological growth. | Design convention |
 
 ## Sources
@@ -47,6 +47,18 @@ Keep `atypia` and `expansion` visible over the `in-situ` layer. Hiding only `in-
 [Compare the two frames and enlarged interface](evolution/invasion-proof.png). In the [13–17 second study](evolution/invasion.svg), follow the cream boundary to the lower right. A gold epithelial cluster extends beyond a short interruption in both the basement membrane and coral myoepithelial layer. Fibroblasts, immune cells and fibers are present before invasion. The local changes in position and density are illustrative. Neither a boundary gap alone nor stromal cell counts establish invasion. The sequence does not predict whether a particular lesion will progress.
 
 Use the separate AC-08 source for the intact frame. AC-09 combines the `focal-opening` clip on both boundary layers, the `invasion` group, two repositioned stromal cells and the `periductal-response` group. Switch these changes together during animation.
+
+## Computational overlay
+
+[Compare AC-09 and AC-10](evolution/analysis-proof.png). Toggle the [analysis layer](evolution/analysis.svg) to alternate between the tissue drawing and the overlay. During seconds 17–22 the tissue stays fixed. Reveal the exterior curves, then the centers and links.
+
+| Editable group | Drawing rule |
+| --- | --- |
+| `illustrative-contours` | Sample the underlying duct outline and the 12 added cell perimeters. Compute nearest-point distances on a one-unit grid. Keep the outer loop at 7, 13, 20, 28 and 37 SVG units and smooth each for display. |
+| `nucleus-centers` | Place a mint dot at the center of each of the 12 illustrated nuclei in the invasive focus. |
+| `proximity-links` | Join pairs at most 23 SVG units apart, giving 16 undirected links. |
+
+The offsets and threshold are artistic choices in a 600 × 900 drawing. The curves describe the illustration only. They carry no clinical margin, density, oxygen or prognostic interpretation. Proximity does not establish physical contact, signaling or lineage. No patient data enter this overlay.
 
 ## Review
 Source records and relevant excerpts inspected 2026-12-17. Independent oncology review and rendered morphology validation pending. This document establishes construction constraints, not clinical validation.

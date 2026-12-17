@@ -421,3 +421,7 @@ On `design/oncology-cover-samples`, the [AC-08 cover study](../oncology/design/c
 ## 2026-12-17 AC-09 localized invasion
 
 The [AC-09 cover study](../oncology/design/covers/ROADMAP.md) on `design/oncology-cover-samples` is in review at `d7c1fd8957f7696908f2f1f19c15ea9cf053a427`. Nine local tests passed. Scientific review remains pending. AC-10 covers illustrative contours.
+
+## 2026-12-17 AC-10 computational overlay
+
+The [AC-10 cover study](../oncology/design/covers/ROADMAP.md) on `design/oncology-cover-samples` is in review at `f7ef89bd80b75636094c7feca75f28f5df2918f5`. Twelve local tests passed. Scientific review remains open. AC-11 covers animation assembly.
