@@ -20,11 +20,11 @@ class HeadingTests(unittest.TestCase):
 class ReportTests(unittest.TestCase):
     def test_current_manifest_report_is_complete_and_never_promotes_status(self):
         result = report.inspect()
-        self.assertEqual(result["summary"]["chapters_in_scope"], 7)
-        self.assertEqual(result["summary"]["chapters_with_manuscripts"], 7)
-        self.assertEqual(result["summary"]["chapters_with_all_h2_h3_mapped"], 7)
-        self.assertEqual(result["summary"]["chapters_with_manifested_labs"], 3)
-        self.assertEqual(result["summary"]["chapters_with_manifested_tests"], 3)
+        self.assertEqual(result["summary"]["chapters_in_scope"], 8)
+        self.assertEqual(result["summary"]["chapters_with_manuscripts"], 8)
+        self.assertEqual(result["summary"]["chapters_with_all_h2_h3_mapped"], 8)
+        self.assertEqual(result["summary"]["chapters_with_manifested_labs"], 4)
+        self.assertEqual(result["summary"]["chapters_with_manifested_tests"], 4)
         self.assertEqual({c["status"] for c in result["chapters"]}, {"draft"})
         self.assertTrue(all(not c["unmapped_sections"] and not c["stale_citation_mappings"] for c in result["chapters"]))
 
