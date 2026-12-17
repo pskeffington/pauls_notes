@@ -63,4 +63,4 @@ G4. Compare HTML visually for caption/readability, overplotting, legends, charac
 
 G5. Run existing `06_RESOURCES/tests/test_*.R` and book/report CI without changing existing types or scientific outcomes. Do not promote completion statuses before execution and visual review are proven.
 
-**Current outcome:** original R functions, tests, gallery, and full-workbook plotting changes are authored; numerical runtime, knit and visual acceptance **remain pending**.
+**Current outcome (2026-12-17):** the R helper and graph contracts passed in the hosted `Biomedical learning case` workflow on PR #45 head `7ef54d1` ([run 49940184545](https://github.com/pskeffington/pauls_notes/actions/runs/49940184545)). The full-study workbook and synthetic gallery HTML renders also passed in that run. This establishes numerical test execution and successful HTML rendering for that head. Visual acceptance remains partial: the gallery's eight-page alternate PDF has not been inspected page by page, and the hosted HTML artifact was checked for content markers rather than full visual layout. Do not promote the graph-method gate to complete until the outstanding visual review is recorded.
