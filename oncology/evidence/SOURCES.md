@@ -115,6 +115,17 @@ The following records support the [probability chapter](../chapters/CO-07-random
 | `OS-PROB-RULES` | [OpenStax: Two Basic Rules of Probability](https://openstax.org/books/introductory-statistics/pages/3-3-two-basic-rules-of-probability) | Addition and multiplication rules, independence and mutually exclusive events |
 | `OS-PROB-TERMS` | [OpenStax: Introductory Statistics Probability Terminology](https://openstax.org/books/introductory-statistics-2e/pages/3-key-terms) | Sample spaces, events, complements, conditional probability and independence |
 
+The following sources support the [discrete outcomes chapter](../chapters/CO-08-discrete-outcomes.md), which is a synthetic teaching draft. Its verification record separates executable reference checks from clinical or scientific review.
+
+## Discrete distributions and computational references
+
+| Reference ID | Direct linked source | Relevance |
+| --- | --- | --- |
+| `OS-DISCRETE` | [OpenStax: Discrete Distributions Review](https://openstax.org/books/introductory-statistics-2e/pages/4-chapter-review) | Binomial, hypergeometric and Poisson model summaries |
+| `OS-BINOMIAL` | [OpenStax: Binomial Distribution](https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution) | Binomial assumptions, mass function and moments |
+| `NIST-BINOMIAL` | [NIST/SEMATECH: Binomial Distribution](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm) | Binomial mass and cumulative functions |
+| `R-DISCRETE` | [R Stats: Hypergeometric Distribution](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Hypergeometric.html) | R mass/CDF functions for three discrete distributions |
+
 ## Cancer screening and diagnostic evidence
 
 | Reference ID | Direct linked source | Relevance |

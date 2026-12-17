@@ -10,7 +10,7 @@ A ten-part, 60-chapter independent learning architecture spanning cancer biology
 
 Read the original [Introduction — Why Cancer Research Matters](INTRODUCTION.md), then follow the drafted opening sequence.
 
-For an active breast cancer study, use the [investigator pathway](../docs/NAVIGATION.md#breast-cancer-investigator-pathway). The expanded [clinical-data chapter](chapters/CO-02-clinical-oncology-data.md) covers patient/specimen lineage, receptor and molecular labels, breast-specific endpoints, TCGA/WDBC source selection and analysis denominators. The [applied data-science opening](../03_learning/INTRODUCTION_TO_DATA_SCIENCE.md) supplies a worked introduction to the question-to-result reasoning. Continue with the [data dictionary and join exercise](chapters/CO-04-data-literacy.md) to preserve record units and denominators, then the [probability and Bayes chapter](chapters/CO-07-randomness-and-probability.md) to distinguish conditioning, predictive values and uncertainty.
+For an active breast cancer study, use the [investigator pathway](../docs/NAVIGATION.md#breast-cancer-investigator-pathway). The expanded [clinical-data chapter](chapters/CO-02-clinical-oncology-data.md) covers patient/specimen lineage, receptor and molecular labels, breast-specific endpoints, TCGA/WDBC source selection and analysis denominators. The [applied data-science opening](../03_learning/INTRODUCTION_TO_DATA_SCIENCE.md) supplies a worked introduction to the question-to-result reasoning. Continue with the [data dictionary and join exercise](chapters/CO-04-data-literacy.md) to preserve record units and denominators, then the [probability and Bayes chapter](chapters/CO-07-randomness-and-probability.md) and [discrete-outcomes chapter](chapters/CO-08-discrete-outcomes.md) to connect model assumptions to counts and exposure.
 
 | Chapter | Clinical and scientific question | Manuscript status |
 | --- | --- | --- |
@@ -21,12 +21,13 @@ For an active breast cancer study, use the [investigator pathway](../docs/NAVIGA
 | [CO-05: Essential Mathematics I](chapters/CO-05-essential-mathematics-i.md) | Which quantities, denominators, units and logarithms make oncology calculations meaningful? | Draft; section-linked evidence and executable labs |
 | [CO-06: Essential Mathematics II](chapters/CO-06-essential-mathematics-ii.md) | How do derivatives, matrices and optimization explain statistical models? | Draft; [historical verification record](evidence/CO-06-VALIDATION-2026-10-27.md) and executable labs |
 | [CO-07: Randomness and Probability](chapters/CO-07-randomness-and-probability.md) | How do conditioning, prevalence and test assumptions determine predictive values? | Draft; [Python/R execution and review scope](evidence/CO-07-VALIDATION-2026-11-21.md) |
+| [CO-08: Discrete Outcomes](chapters/CO-08-discrete-outcomes.md) | How do fixed trials, finite sampling and exposure select a count model? | Draft; synthetic Python/R fixtures; [validation record](evidence/CO-08-VALIDATION-2026-12-16.md) |
 
-Continue with the [complete 60-chapter roadmap](ROADMAP.md). Chapters CO-08 through CO-60 remain planned; do not assume that a roadmap title is an authored chapter.
+Continue with the [complete 60-chapter roadmap](ROADMAP.md). Chapters CO-09 through CO-60 remain planned; do not assume that a roadmap title is an authored chapter.
 
 ## References and evidence
 
-Every H2/H3 section in the **current introduction and CO-01 through CO-07 drafts** has directly clickable source references. The [linked bibliography](evidence/SOURCES.md) and [curated source registry](evidence/source-registry.json) records titles, URLs, roles and source context. The [section citation crosswalk](evidence/section-citations.json) supports machine retrieval, and the [evidence policy](evidence/README.md) describes the scientific review requirements. A [citation validator](../scripts/validate_oncology_citations.py) checks that every drafted section retains those links.
+Every H2/H3 section in the **current introduction and CO-01 through CO-08 drafts** has directly clickable source references. The [linked bibliography](evidence/SOURCES.md) and [curated source registry](evidence/source-registry.json) records titles, URLs, roles and source context. The [section citation crosswalk](evidence/section-citations.json) supports machine retrieval, and the [evidence policy](evidence/README.md) describes the scientific review requirements. A [citation validator](../scripts/validate_oncology_citations.py) checks that every drafted section retains those links.
 
 **Citation coverage is not equivalent to scientific peer review.** Linked sources should be checked against the particular claim and intended research context before a chapter is marked reviewed or released. Original numerical examples use invented teaching data.
 

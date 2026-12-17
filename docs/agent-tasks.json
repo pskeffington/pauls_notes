@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot_date": "2026-11-21",
+  "snapshot_date": "2026-12-16",
   "source": "docs/agent-tasking.md",
   "states": [
     "ready",
@@ -83,13 +83,19 @@
     {
       "id": "CO-08",
       "priority": "P1",
-      "state": "planned",
+      "state": "in_progress",
       "depends_on": [
         "CO-07"
       ],
       "summary": "Discrete distributions chapter",
       "acceptance_source": "docs/agent-tasking.md",
-      "evidence": []
+      "evidence": [
+        "oncology/chapters/CO-08-discrete-outcomes.md",
+        "oncology/examples/oncology_discrete.py",
+        "oncology/examples/oncology_discrete.R",
+        "scripts/test_oncology_discrete.py",
+        "oncology/evidence/CO-08-VALIDATION-2026-12-16.md"
+      ]
     },
     {
       "id": "CO-09",

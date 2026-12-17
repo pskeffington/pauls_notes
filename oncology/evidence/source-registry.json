@@ -316,6 +316,38 @@
       "verification": "Source URL and topical relevance inspected 2026-10-27; chapter-level scientific review pending"
     },
     {
+      "id": "OS-DISCRETE",
+      "title": "OpenStax: Discrete Distributions Review",
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/4-chapter-review",
+      "kind": "open-textbook",
+      "supports": "Binomial, hypergeometric and Poisson probability models, support and summary statistics",
+      "verification": "Source URL and relevant sections inspected 2026-12-16; chapter-level scientific review pending"
+    },
+    {
+      "id": "OS-BINOMIAL",
+      "title": "OpenStax: Binomial Distribution",
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution",
+      "kind": "open-textbook",
+      "supports": "Binomial assumptions, probability mass formula, mean, variance and cumulative probability interpretation",
+      "verification": "Source URL and relevant sections inspected 2026-12-16; chapter-level scientific review pending"
+    },
+    {
+      "id": "NIST-BINOMIAL",
+      "title": "NIST/SEMATECH: Binomial Distribution",
+      "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm",
+      "kind": "technical-reference",
+      "supports": "Binomial mass function, cumulative distribution and moments",
+      "verification": "Official reference page inspected 2026-12-16; application-specific assumptions remain to be assessed"
+    },
+    {
+      "id": "R-DISCRETE",
+      "title": "R Stats: Hypergeometric Distribution",
+      "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Hypergeometric.html",
+      "kind": "technical-specification",
+      "supports": "R d/p functions for discrete binomial, hypergeometric and Poisson probabilities",
+      "verification": "Official R manual inspected 2026-12-16; exact runtime version is recorded by CI"
+    },
+    {
       "id": "NCI-SCREEN-HCP",
       "title": "NCI PDQ: Cancer Screening Overview for Health Professionals",
       "url": "https://www.cancer.gov/about-cancer/screening/hp-screening-overview-pdq",
@@ -542,5 +574,5 @@
       "verification_date": "2026-11-21"
     }
   ],
-  "latest_additions_date": "2026-11-21"
+  "latest_additions_date": "2026-12-16"
 }

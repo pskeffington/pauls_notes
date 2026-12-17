@@ -205,7 +205,7 @@ For coverage verification only, check that the finished manuscript teaches mathe
 
 ## Draft publication and citation coverage snapshot — 2026-10-27
 
-The introduction and CO-01 through CO-06 are drafted and carry direct section-level evidence links; chapters CO-07 through CO-60 remain planned. This is **B1 authoring in progress**, not a completed or peer-reviewed book.
+The introduction and CO-01 through CO-08 are drafted and carry direct section-level evidence links; chapters CO-09 through CO-60 remain planned. This is **B1 authoring in progress**, not a completed or peer-reviewed book.
 
 - [Reader navigation](README.md) lists the actual authored chapters rather than placeholder links.
 - [Source register](evidence/source-registry.json) records curated primary and authoritative evidence URLs; the [readable bibliography](evidence/SOURCES.md) groups those links by scientific role.
@@ -223,10 +223,14 @@ The October 27 read-back found **60 registered chapters, six drafts, seven citat
 
 **Next manuscript gate: CO-07 — Randomness and Probability.** Develop sample spaces and events, conditional probability, Bayes' theorem, independence, disease-screening base-rate examples, reproducible discrete simulations, and method-aware citations. Link those foundations to CO-08 binomial and Poisson outcomes and retain the same synthetic-data, independent-review and validation boundaries.
 
+## CO-08 discrete outcomes checkpoint — 2026-12-16
+
+The current manifest now contains **eight draft chapters and 52 planned chapters**. [CO-08](chapters/CO-08-discrete-outcomes.md) develops binomial, hypergeometric and Poisson model selection with explicit trial denominators, finite-population sampling and person-time exposure. Paired Python and base-R fixtures, independent numerical references, source-linked sections, and workflow checks are present. Five Python tests and base-R assertions passed locally; equations were rendered and visually inspected in a four-page PDF. Hosted CI and independent scientific/editorial review remain pending. The chapter is educational and synthetic, not patient-data validation or clinical guidance.
+
 ## Data linkage and probability authoring checkpoint — 2026-11-21
 
 The [CO-04 data-literacy draft](chapters/CO-04-data-literacy.md) now includes a worked dictionary and specimen/visit join exercise using the existing six-person fixture. It demonstrates a 16-row person-only join, preserves the nine specimen records under a validated match, and reconciles missing links and baseline selection to the participant roster. The [existing lab](examples/observation_grain.py) carries executable checks and the [dictionary worksheet](../templates/data-dictionary.md) records the corresponding source, key, timing and denominator contracts.
 
 [CO-07 — Randomness and Probability](chapters/CO-07-randomness-and-probability.md) is now a substantive draft with 16 source-linked sections and nine exercises with answer reasoning. Its existing Python and base-R laboratories have [observed execution evidence](evidence/CO-07-VALIDATION-2026-11-21.md), independent rational references and a completed AI editorial/method review. The manuscript remains subject to external scientific and visual publication review.
 
-The current manifest therefore contains **seven draft chapters and 53 planned chapters**. Earlier dated snapshots above retain their historical counts. The next manuscript target is CO-08: connect the existing distribution laboratories to original binomial, hypergeometric and Poisson teaching cases, with explicit denominators, tail directions and model assumptions. Reuse the current probability definitions and source/fixture gates.
+The current manifest therefore contains **eight draft chapters and 52 planned chapters**. Earlier dated snapshots above retain their historical counts. [CO-08](chapters/CO-08-discrete-outcomes.md) connects binomial, hypergeometric and Poisson models to explicit denominators, exposure, tail directions and synthetic executable fixtures. It remains a draft pending observed R/CI execution, independent scientific review and publication review.

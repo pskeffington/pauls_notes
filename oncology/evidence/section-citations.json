@@ -544,6 +544,22 @@
           "OS-PROB"
         ]
       }
+    },
+    {
+      "path": "oncology/chapters/CO-08-discrete-outcomes.md",
+      "citations": {
+        "Why the outcome scale determines the model": ["OS-DISCRETE", "NIST-BINOMIAL"],
+        "Learning objectives and prerequisites": ["OS-BINOMIAL", "OS-DISCRETE"],
+        "1. Choose the model from the mechanism": ["OS-BINOMIAL", "OS-DISCRETE"],
+        "2. Probability mass, intervals and tails": ["OS-DISCRETE", "NIST-BINOMIAL"],
+        "3. A fixed-trial response-count illustration": ["OS-BINOMIAL"],
+        "4. A finite-population sampling illustration": ["OS-DISCRETE"],
+        "5. A rate and exposure illustration": ["CDC-PERSONTIME", "OS-DISCRETE"],
+        "6. Reproducible numerical lab": ["R-DISCRETE", "NIST-BINOMIAL"],
+        "7. Original practice problems": ["OS-DISCRETE"],
+        "8. Worked answers with interpretation": ["OS-DISCRETE", "CDC-PERSONTIME"],
+        "9. Mastery gate and the road to inference": ["OS-DISCRETE"]
+      }
     }
   ]
 }

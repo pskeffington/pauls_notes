@@ -262,6 +262,21 @@
         "acceptance"
       ],
       "boundary": "Hypothetical prevalence and test properties illustrate probability identities; executable calculations are separate from measured diagnostic accuracy"
+    },
+    {
+      "id": "discrete_outcomes",
+      "label": "Select and calculate discrete outcome models",
+      "audience": [
+        "reader",
+        "agent"
+      ],
+      "entry": "oncology/chapters/CO-08-discrete-outcomes.md",
+      "next": [
+        "biostatistics",
+        "scientific_reporting",
+        "acceptance"
+      ],
+      "boundary": "Synthetic binomial, hypergeometric and Poisson fixtures illustrate assumptions and denominators; they are not clinical estimates"
     }
   ]
 }
