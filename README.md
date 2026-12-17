@@ -4,6 +4,8 @@
 
 [Start reading: Introduction](oncology/INTRODUCTION.md) · [Book overview](oncology/README.md) · [Full roadmap](oncology/ROADMAP.md)
 
+The methods address research **across all cancer types**; breast cancer is the **current worked case**, with **synthetic** examples. TCGA-BRCA is one source example under evaluation. See the [cancer research scope](docs/cancer-research-scope.md).
+
 ## Start here
 
 ### Part 1 · Clinical and computational foundations
