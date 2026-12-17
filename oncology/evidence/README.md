@@ -43,6 +43,7 @@ This book connects foundational scientific explanations to the actual publicatio
 ## Current technical validation records
 
 - [CO-06: Python numerical replay and repository citation audit (2026-10-27)](CO-06-VALIDATION-2026-10-27.md) — includes exact source hashes, five passing local tests, and explicit R/CI limits. Chapter remains a draft.
+- [CO-08: Discrete outcomes local validation (2026-12-16)](CO-08-VALIDATION-2026-12-16.md) — records synthetic Python/R execution, independent reference checks, and local equation rendering; CI and independent review remain pending.
 
 ## Research boundaries
 

@@ -113,12 +113,21 @@
         {
           "id": "CO-08",
           "title": "Discrete outcomes",
-          "status": "planned",
+          "status": "draft",
           "prerequisites": [
             "CO-07"
           ],
-          "evidence_status": "not-reviewed",
-          "chapter_path": null
+          "evidence_status": "section-linked-unreviewed",
+          "chapter_path": "oncology/chapters/CO-08-discrete-outcomes.md",
+          "lab_paths": [
+            "oncology/examples/oncology_discrete.py",
+            "oncology/examples/oncology_discrete.R"
+          ],
+          "test_paths": [
+            "scripts/test_oncology_discrete.py"
+          ],
+          "execution_status": "python-and-base-r-local-pdf-reviewed-ci-pending",
+          "validation_record": "oncology/evidence/CO-08-VALIDATION-2026-12-16.md"
         },
         {
           "id": "CO-09",

@@ -12,14 +12,14 @@
   },
   "github_browser_capture": {
     "required": "Render each public GitHub blob page at the pinned branch revision, verify one GitHub math-renderer element per manifest expression, capture scrolling page segments, and inspect screenshots.",
-    "status": "passed",
-    "capture_commit": "f91b590f5dc3d649b48bc00f201bc372a242329a",
-    "workflow_run_id": 49965703116,
-    "artifact_id": 17075917329,
-    "pages_visually_reviewed": 9,
-    "expressions_verified": 391,
-    "segments_captured": 79,
-    "visual_review": "On the exact PR #45 head, all nine GitHub blob pages and all 79 current-head screenshot segments were inspected. The 391 expected math-renderer nodes were visible and rendered as mathematics; no raw-TeX fallback or mathematical clipping was observed."
+    "status": "pending",
+    "capture_commit": null,
+    "workflow_run_id": null,
+    "artifact_id": null,
+    "pages_visually_reviewed": 0,
+    "expressions_verified": 0,
+    "segments_captured": 0,
+    "visual_review": "The prior capture covers the earlier nine-page source set only. Rerun exact-head GitHub browser capture for all current math documents and visually inspect its screenshots."
   },
   "graph_gallery_visual_review": {
     "status": "passed",
@@ -29,11 +29,23 @@
     "pdf_sha256": "ab5720085eb784826c0547d63b801337212f00d1070482a07dc074bf6ef89419",
     "renderer": "R Markdown html_document with Pandoc 3.11; headless Google Chrome 158.0.8127.109",
     "screenshot_sha256": "c17461ecb7378ab70b73f765be757526017ea74a30c08e71ad20c3b55023021f",
-    "screenshot_dimensions": [1600, 9000],
+    "screenshot_dimensions": [
+      1600,
+      9000
+    ],
     "screenshot_local_path": "/private/tmp/pauls-notes-gallery-render/gallery-browser.png",
     "visual_review": "Inspected the full browser screenshot and the source-matched eight-page XeLaTeX proof. Dark observation points are distinct over both blue and orange box fills. Axis labels, whiskers, mean/median marks, captions, tables, legends and figure bounds are visible without clipping. The chart values, type-2 quartiles, whiskers, outlier definitions and statistical interpretation were not changed."
   },
   "math_documents": [
+    {
+      "path": "03_learning/INTRODUCTION_TO_DATA_SCIENCE.md",
+      "source_sha256": "8238c6b3d6dd2c59014d1ff9dab492948c0aea20a0ce8b465cf00a1e764f90b7",
+      "html_sha256": "c55508f15a7203e303751fb36c2c34c23e3e91d36e0c7c3c55697c3f0c73f4da",
+      "pdf_sha256": "f4dbc67981cc783e0f8d1c0775d052dbc3d8eadf19f21bc74ed4a397c87eaf44",
+      "mathml_nodes": 15,
+      "pdf_pages": 6,
+      "pdf_visual_review": "passed"
+    },
     {
       "html_sha256": "07316545a2d484f7287c77cb26d31ab65a76ac037ac3b988185e8703de78dee6",
       "mathml_nodes": 24,
@@ -53,13 +65,13 @@
       "source_sha256": "db97c385ae14bf0ef42ffc785f8bc9b02e7459a04a2cc072864a4da34b98aebc"
     },
     {
-      "html_sha256": "f1daebdfa6559d8bca579b34bd5299064dfa0e470173b1642240f979f3c6950d",
-      "mathml_nodes": 30,
       "path": "03_learning/bio_stats/CANCER_STUDY_DESIGN.md",
-      "pdf_pages": 7,
-      "pdf_sha256": "df493b401ec28208955148e251cce9b816084461570e88857cd76a76ed30fb83",
-      "pdf_visual_review": "passed",
-      "source_sha256": "fadd4524decb114bd26365c8eda1ca83ed1a208e156ec026611b5498e6e9514d"
+      "source_sha256": "1eabcbd1916a6b61af8a671f5e096912713daf573fdebd37e527f645fde07566",
+      "html_sha256": "20c9145b6b7db14f52903d35f0b056444a8c5e463ca72b659587a9146d1a4a24",
+      "pdf_sha256": "2c67f33b51877764e78200918176037e4ed6db806742226ed02b354d111c7a49",
+      "mathml_nodes": 45,
+      "pdf_pages": 6,
+      "pdf_visual_review": "passed"
     },
     {
       "html_sha256": "ee05a70d12739dcfb4e424e64ae3457e5c421045ba1c8f0d0e057a07e1f35dce",
@@ -114,24 +126,69 @@
       "pdf_sha256": "c90df554758dfae891900a0de719c59e1d82af5a4583a052483114927278f2fa",
       "pdf_visual_review": "passed",
       "source_sha256": "c3e51dd2d02cbb257e12605201e67dc1375846c062ae1fd35e3bc8c25a87863c"
+    },
+    {
+      "path": "oncology/chapters/CO-08-discrete-outcomes.md",
+      "source_sha256": "135fac10d02370b9973de7803b8daa17822608a4edda0aa651428eba9e5fd8a8",
+      "html_sha256": "20743e1859779ee42cd6615fed33f41a88728aa391a38573aa62cea9e07b647e",
+      "pdf_sha256": "a5f969f24f4118412de8699c488b4328e6acea63720559db4ba44b05a72fb6af",
+      "mathml_nodes": 27,
+      "pdf_pages": 3,
+      "pdf_visual_review": "passed"
+    },
+    {
+      "path": "oncology/evidence/CO-08-VALIDATION-2026-12-16.md",
+      "source_sha256": "6477c043ae9ef698b29c2c672606f0664f4bd1943a5a39f08cc3b07d4dae6911",
+      "html_sha256": "c6675cdfaae1534fc8297acff36bdcdb43635ff91002de40d10b9ee430d4f7c8",
+      "pdf_sha256": "28dc5e33b8ee0cea1d7a3a504adc94e2cbb8c04d27e57479a8f6431b5f7db97b",
+      "mathml_nodes": 11,
+      "pdf_pages": 2,
+      "pdf_visual_review": "passed"
+    },
+    {
+      "path": "oncology/chapters/CO-02-clinical-oncology-data.md",
+      "source_sha256": "aa0b764090e0f6185fdf7ad4168ef213c54e0df25854ad246f016609cbec0eee",
+      "html_sha256": "bb54a8c3451ef4f00c3226e66721611b439da948f9bd19f8d7b7c33b12c566b5",
+      "pdf_sha256": "f0d3a6bf684b726f26196d7ba0e8364a87a918c46c84c47e3161c64078f9840a",
+      "mathml_nodes": 3,
+      "pdf_pages": 8,
+      "pdf_visual_review": "passed"
+    },
+    {
+      "path": "oncology/chapters/CO-04-data-literacy.md",
+      "source_sha256": "b8a646ba963d11a1d498368aa34e6efc44b77d6c3839cd8dbba6bea3f99f3d5f",
+      "html_sha256": "6e262160d5ffd2bd317a01db5a0f394af4dbcb1eff003dc59508270a0c54309d",
+      "pdf_sha256": "5dcc5e173d2b59ca65f7e0874143ef34ae2e14641845621a194f9ee86a604096",
+      "mathml_nodes": 27,
+      "pdf_pages": 8,
+      "pdf_visual_review": "passed"
+    },
+    {
+      "path": "oncology/evidence/CO-07-VALIDATION-2026-11-21.md",
+      "source_sha256": "ca341ed0cb5b6e9b2e71fceb23173c6b400b23bbbdaee0187b85e55bf1b5cb4b",
+      "html_sha256": "fc7054cb4582f960072232e7cb8b9905d6997c4d0dfc02f5a01b65d6493cc8a4",
+      "pdf_sha256": "d7a8b156d27388762a2b66ee81726402394dc5f38151f41d116598e5738c7458",
+      "mathml_nodes": 7,
+      "pdf_pages": 2,
+      "pdf_visual_review": "passed"
     }
   ],
   "purpose": "Source-bound visual acceptance evidence for prose math in Markdown-family documentation.",
   "schema_version": 1,
   "source_inventory": {
     "extensions": {
+      ".md": 170,
       ".markdown": 0,
-      ".md": 166,
-      ".qmd": 0,
       ".rmd": 3,
+      ".qmd": 0,
       ".tex": 1
     },
-    "file_count": 170,
+    "file_count": 174,
     "source_inspection": "All enumerated Markdown, R Markdown, Quarto, and TeX files passed control-byte checks; Markdown-family sources passed GitHub delimiter and brace regression checks. Code fences and inline code are excluded from the prose-math census."
   },
   "summary": {
-    "math_bearing_markdown_files": 9,
-    "mathml_nodes": 391,
-    "pdf_pages_visually_reviewed": 59
+    "math_bearing_markdown_files": 15,
+    "mathml_nodes": 496,
+    "pdf_pages_visually_reviewed": 87
   }
 }

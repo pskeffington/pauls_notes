@@ -37,6 +37,7 @@ Begin with **IDX-01 + DOC-01 as a documentation-only audit**. Inventory the trac
 - CO-07 establishes chapter format for CO-08/CO-09; CO-07–09 → CO-10; content chapters do not require G4 research success.
 - G4-01 follows its frozen synthetic survival protocol; G5-01 follows an independently selected method/result.
 - GOV-01 blocks all proposed admission of real participant-linked data, **not** synthetic textbook development.
+- DOC-02 uses synthetic and source-verified breast-cancer examples; chapter integration does not depend on admitting real participant data.
 - No task is complete from AI-generated text alone: demand tests or checkable review evidence matching its scope.
 - Keep broad cancer scope; use breast cancer as an explicit example rather than defaulting every chapter to BRCA.
 - For each pass, update this queue, affected navigation and documented evidence together. Annotate the actual date, branch/PR and observed checks rather than changing historical gate snapshots without verification.

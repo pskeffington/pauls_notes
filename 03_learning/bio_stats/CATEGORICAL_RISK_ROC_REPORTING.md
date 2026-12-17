@@ -52,7 +52,7 @@ Report the positive outcome definition, score direction, threshold and how it wa
 
 ## 3A. Empirical ROC graph coding standard
 
-**Source and scope.** Rosner, *Fundamentals of Biostatistics*, 8th ed., section 3.9 and Figure 3.7 (printed p. 63) establishes the threshold-coordinate geometry: x = 1 - specificity (false-positive rate) and y = sensitivity (true-positive rate). It does not prescribe R software syntax. The implementation rules below follow the official [pROC ROC documentation](https://search.r-project.org/CRAN/refmans/pROC/help/roc_.html), [plot documentation](https://cran.r-project.org/web/packages/pROC/refman/pROC.html), [axis FAQ](https://cran.r-project.org/web/packages/pROC/vignettes/FAQ.html), and [STARD 2015 diagnostic-accuracy reporting guidance](https://pmc.ncbi.nlm.nih.gov/articles/PMC5128957/). No copyrighted figure is copied.
+**Source and scope.** The cited eighth-edition source, section 3.9 and Figure 3.7 (printed p. 63), establishes the threshold-coordinate geometry: x = 1 - specificity (false-positive rate) and y = sensitivity (true-positive rate). Full bibliographic attribution is in the [methodology-source bibliography](../../02_biomedical_coding/METHODOLOGY_SOURCE_REFERENCES.md). The textbook does not prescribe R software syntax. The implementation rules below follow the official [pROC ROC documentation](https://search.r-project.org/CRAN/refmans/pROC/help/roc_.html), [plot documentation](https://cran.r-project.org/web/packages/pROC/refman/pROC.html), [axis FAQ](https://cran.r-project.org/web/packages/pROC/vignettes/FAQ.html), and [STARD 2015 diagnostic-accuracy reporting guidance](https://pmc.ncbi.nlm.nih.gov/articles/PMC5128957/). No copyrighted figure is copied.
 
 ### Coding and reporting requirements
 
@@ -233,7 +233,7 @@ c(sensitivity = tp/(tp+fn), specificity = tn/(tn+fp),
 
 ## References and further reading
 
-- Rosner B. *Fundamentals of Biostatistics*. Refer to the assigned edition for exact chapter and page mapping.
+- *Fundamentals of Biostatistics*. Refer to the [methodology-source bibliography](../../02_biomedical_coding/METHODOLOGY_SOURCE_REFERENCES.md) for edition attribution and exact chapter/page scope.
 - Kim H-Y. Statistical notes for clinical researchers: Chi-squared test and Fisher's exact test. *Restor Dent Endod*. 2017. https://doi.org/10.5395/rde.2017.42.2.152
 - Fagerland MW, Lydersen S, Laake P. The McNemar test for binary matched-pairs data. *BMC Med Res Methodol*. 2013. https://doi.org/10.1186/1471-2288-13-91
 - STARD 2015 diagnostic accuracy reporting: https://www.equator-network.org/reporting-guidelines/stard/
