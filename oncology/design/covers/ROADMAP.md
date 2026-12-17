@@ -13,7 +13,7 @@ Depict one illustrative trajectory of breast carcinoma development and computati
 | AC-06 | REVIEW | AC-05 | Editable normal mammary duct SVG group; lumen, epithelial organization, myoepithelial boundary and basement membrane visually distinguished. |
 | AC-07 | REVIEW | AC-06 | Atypia and clonal expansion groups; heterogeneous morphology, coherent spatial transitions, no claim that morphology alone proves mutation. |
 | AC-08 | REVIEW | AC-07 | In situ lesion group; preserved boundary before invasion; no claim that all lesions progress. |
-| AC-09 | NOT STARTED | AC-08 | Invasive and stromal groups; localized boundary breach; heterogeneous microenvironment; existing spheroid illustration not misrepresented as universal histology. |
+| AC-09 | REVIEW | AC-08 | Invasive and stromal groups; localized boundary breach; heterogeneous microenvironment; existing spheroid illustration not misrepresented as universal histology. |
 | AC-10 | NOT STARTED | AC-09 | Analytical contours; clearly illustrative, not measured or inferred clinical data. |
 | AC-11 | NOT STARTED | AC-06–10 | Separate candidate SVG and deterministic generator; 24-second loop; stationary typography; static fallback; visual reset rather than reverse biological progression. |
 | AC-12 | NOT STARTED | AC-11 | Evidence report: reproducible builds, XML/ID checks, sampled frame renders, browser autoplay/replay, reduced motion, readability, scientific review and performance comparison against baseline. |
@@ -38,4 +38,8 @@ AC-08 added the [in situ study](evolution/in-situ.svg) and [four-frame proof](ev
 
 From `evolution`, use the [AC-06 environment](evolution/AC-06.md). Run `python3 -B build_insitu.py --proof` to regenerate both files. The shared proof renderer now accepts the fourth frame. The byte comparison with `python3 -B build_insitu.py --check` and all seven tests with `python3 -B -m unittest -v test_duct test_expansion test_insitu` passed. The checks include restoration of AC-07 and sampled containment of 69 intraluminal nuclei. Inkscape rendered at 380 and 1800 px wide with GTK and Pango wrapper warnings. At 1800 px, a Pillow RGB comparison against AC-07 found zero changed pixels outside the membrane. The first three proof panels differed only along the new divider at column 1499.
 
-AC-09 will depict one possible localized invasion into the surrounding stroma. Keep the intact AC-08 frame available for comparison.
+AC-09 added a [localized invasive focus](evolution/invasion.svg) and [comparison with AC-08](evolution/invasion-proof.png) on 2026-12-17. The [artwork commit](https://github.com/pskeffington/pauls_notes/commit/d7c1fd8957f7696908f2f1f19c15ea9cf053a427) extends `7ebbed84b736197ff639f95829078c3a3a0655aa`. The [storyboard](storyboard.md) describes the synthetic scene and its limitations. Scientific review remains open. No change to playback or indexing.
+
+From `evolution` in the [AC-06 environment](evolution/AC-06.md), run `python3 -B build_invasion.py --proof` to regenerate both files. The byte check `python3 -B build_invasion.py --check` and all nine tests in `python3 -B -m unittest -v test_duct test_expansion test_insitu test_invasion` passed. The final clip intersects the sampled membrane at two ends of one gap. The 12 new cell shapes clear the duct lining and each other. Inkscape rendered at 380 and 1800 px wide with GTK and Pango wrapper warnings. At 1800 px, outside the lower-right edit region (x ≥ 1250, y 1790–2309), 719 pixels differed by one RGB level at most.
+
+AC-10 will add a separate layer of illustrative analytical contours without implying measured tissue properties.

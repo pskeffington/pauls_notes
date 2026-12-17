@@ -417,3 +417,7 @@ The [cover study](../oncology/design/covers/ROADMAP.md) on `design/oncology-cove
 ## 2026-12-17 AC-08 in situ study
 
 On `design/oncology-cover-samples`, the [AC-08 cover study](../oncology/design/covers/ROADMAP.md) is in review at `9d01adfbbce758169835c42219504873b0a700c0`. Seven local tests passed. Scientific review is pending. AC-09 covers localized invasion.
+
+## 2026-12-17 AC-09 localized invasion
+
+The [AC-09 cover study](../oncology/design/covers/ROADMAP.md) on `design/oncology-cover-samples` is in review at `d7c1fd8957f7696908f2f1f19c15ea9cf053a427`. Nine local tests passed. Scientific review remains pending. AC-10 covers illustrative contours.

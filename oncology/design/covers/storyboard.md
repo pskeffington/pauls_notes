@@ -8,7 +8,7 @@ Scope: one illustrative ductal breast carcinoma trajectory, not a universal sequ
 | 3–6 s | atypia | Localized atypical epithelial population; subtle nuclear and organizational changes; no visible mutation claim. | S1 Fig. 1, S9 Fig. 2 |
 | 6–10 s | expansion | Increasing intraductal occupancy with illustrative subpopulations; preserve external boundary. Colors do not encode measured genotypes. | S1 Fig. 1; S3 highlights, S9 Fig. 2 |
 | 10–13 s | in-situ | Extensive intraductal proliferation, retained basement membrane; myoepithelial layer may be heterogeneous. | S1, S3 introduction, S10 |
-| 13–17 s | invasion | Localized boundary discontinuity with epithelial clusters extending into stroma; fibroblasts and immune cells already present, with altered spatial organization. | S2 abstract; S4 abstract; S5 |
+| 13–17 s | invasion | Localized boundary discontinuity with epithelial clusters extending into stroma; fibroblasts and immune cells already present, with altered spatial organization. | S2, S4, S5, S11 |
 | 17–22 s | analysis | Synthetic contours over invasive tissue; no measured density, oxygen or prognostic interpretation. | Design convention, not empirical claim |
 | 22–24 s | reset | Fade to neutral background then restart; never reverse biological growth. | Design convention |
 
@@ -23,6 +23,7 @@ Scope: one illustrative ductal breast carcinoma trajectory, not a universal sequ
 - S8. Place, Huh and Polyak (2011). [The microenvironment in breast cancer progression: biology and implications for treatment](https://pmc.ncbi.nlm.nih.gov/articles/PMC3326543/). *Breast Cancer Res* 13, 227. [DOI](https://doi.org/10.1186/bcr2912). Figure 1A places fibroblasts and immune cells in the normal periductal stroma.
 - S9. [Atypical ductal hyperplasia: update on diagnosis, management, and molecular landscape](https://pmc.ncbi.nlm.nih.gov/articles/PMC5932853/). The definition and Figure 2 inform the limited duct involvement, relatively uniform nuclei and secondary opening. The drawing does not establish a diagnostic threshold.
 - S10. Sanati S. [Morphologic and Molecular Features of Breast Ductal Carcinoma in Situ](https://doi.org/10.1016/j.ajpath.2018.07.031). *Am J Pathol*. 2019, 189(5), 946–955. The description of cribriform architecture informs the round secondary spaces and orientation of nearby cells.
+- S11. [From ductal carcinoma in situ to invasive breast cancer](https://pmc.ncbi.nlm.nih.gov/articles/PMC11664872/). See the section on cellular composition of DCIS stroma and Figure 1 for immune cells in the preinvasive setting and the role of the ductal boundary.
 
 ## Construction constraints
 Use a common coordinate system and stable duct boundary across stages. Separate lumen, epithelium, myoepithelium, basement membrane, stroma, atypical cells, invasive cells and analytical overlays into editable groups. Do not depict all atypia as malignant or imply all DCIS progresses. Boundary loss alone is not a diagnostic test. Do not present the existing avascular spheroid as a histologic duct or mandatory invasive architecture. Keep typography fixed. No metastasis or molecular subtype inference. Preserve existing cover until acceptance.
@@ -40,6 +41,12 @@ The [AC-06 proof](evolution/normal-duct-proof.png) uses a transverse section of 
 [Compare the first four frames](evolution/in-situ-proof.png). The [10–13 second study](evolution/in-situ.svg) illustrates one cribriform pattern of ductal carcinoma in situ (DCIS). The expanding epithelium surrounds round openings. The original focus stays visible and the myoepithelial layer and basement membrane remain intact. Five openings and the fixed duct outline are drawing choices. Neither the number of openings nor the amount of filling establishes a diagnosis. DCIS can have other architectures and may never become invasive.
 
 Keep `atypia` and `expansion` visible over the `in-situ` layer. Hiding only `in-situ` restores the AC-07 composition. The next frame must introduce any boundary change separately.
+
+## Localized invasion
+
+[Compare the two frames and enlarged interface](evolution/invasion-proof.png). In the [13–17 second study](evolution/invasion.svg), follow the cream boundary to the lower right. A gold epithelial cluster extends beyond a short interruption in both the basement membrane and coral myoepithelial layer. Fibroblasts, immune cells and fibers are present before invasion. The local changes in position and density are illustrative. Neither a boundary gap alone nor stromal cell counts establish invasion. The sequence does not predict whether a particular lesion will progress.
+
+Use the separate AC-08 source for the intact frame. AC-09 combines the `focal-opening` clip on both boundary layers, the `invasion` group, two repositioned stromal cells and the `periductal-response` group. Switch these changes together during animation.
 
 ## Review
 Source records and relevant excerpts inspected 2026-12-17. Independent oncology review and rendered morphology validation pending. This document establishes construction constraints, not clinical validation.
