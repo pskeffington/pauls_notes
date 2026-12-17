@@ -262,3 +262,9 @@ After the one-time workflow completes, review its success/partial-failure receip
 
 
 **2026-12-16 live-head refresh:** `git ls-remote --heads origin` reconfirmed nine remote branch heads; only the consolidation ref advanced from the earlier inventory. PR #45 reports 22 triggered checks successful at `6b2806ef`, with the conditional full Codex Security job skipped. PR #42 remains a separate open draft because its CO-07 content differs materially and has not been reconciled. The current inventory yields no safe retirement candidate: open PR heads, closed-unmerged security/research work, frozen protocol and divergent legacy commits remain held. No branch was deleted.
+
+### Repository branch rulesets — 2026-12-17
+
+Read back the live repository rulesets on 2026-12-17. The existing active ruleset [`29759393`](https://github.com/pskeffington/pauls_notes/rules/29759393) applies to `main`: pull requests, up-to-date `check-docs`, secret scanning and `data-boundary` checks are required; deletion and non-fast-forward updates are blocked. It requires zero approving reviews because the repository has one collaborator.
+
+Added active ruleset [`29777482`](https://github.com/pskeffington/pauls_notes/rules/29777482), **Prevent force pushes across all branches**, scoped to `~ALL`, with no bypass actors. It blocks non-fast-forward updates across branch refs while allowing normal fast-forward pushes and intentional branch deletion. A `git push --dry-run origin HEAD` on the active consolidation branch reported `Everything up-to-date`, confirming the rule does not obstruct its ordinary push path. The all-branch rule complements the main-specific PR/check requirements; it does not require reviews or status checks on working branches. Re-read both live rulesets after any repository settings change because GitHub ruleset state is hosted configuration, not enforced by this documentation file.
