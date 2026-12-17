@@ -38,6 +38,16 @@ class PublicDataBoundaryTests(unittest.TestCase):
         self.assertEqual(guard.inspect("notes.qmd", b"synthetic text"), [])
         self.assertEqual(guard.inspect("LICENSE", b"license text"), [])
 
+    def test_yaml_and_toml_identifier_and_access_fields_are_checked(self):
+        self.assertEqual(guard.inspect("workflow.yml", b"access: open\nname: safe\n"), [])
+        self.assertTrue(guard.inspect("export.yaml", b"patient_id: 123\n"))
+        self.assertTrue(guard.inspect("export.yaml", b"access: controlled\n"))
+        self.assertTrue(guard.inspect("export.yaml", b"- participant.patient_id: 123\n"))
+        self.assertTrue(guard.inspect("study.toml", b"case_submitter_id = 'abc'\n"))
+        self.assertTrue(guard.inspect("study.toml", b"access = 'restricted'\n"))
+        self.assertTrue(guard.inspect("study.toml", b"participant = { patient_id = 123 }\n"))
+        self.assertEqual(guard.inspect("config.toml", b"access = 'open'\nname = 'demo'\n"), [])
+
     def test_identifier_patterns_and_columns_denied(self):
         cases = [
             ("colorectal_registry.csv", b"patient_id,measurement\nExample1,3\n"),

@@ -35,8 +35,10 @@ BLOCKED_ENDINGS = (
     ".pth", ".safetensors", ".onnx", ".pem", ".p12", ".key",
 )
 DATA_ENDINGS = (".csv", ".tsv", ".json", ".jsonl", ".ndjson")
+KEY_VALUE_DATA_ENDINGS = (".yaml", ".yml", ".toml")
 RICH_TEXT_ENDINGS = (".svg", ".pptx")
 ASSET_ENDINGS = DATA_ENDINGS + RICH_TEXT_ENDINGS
+STRUCTURED_TEXT_ENDINGS = DATA_ENDINGS + KEY_VALUE_DATA_ENDINGS
 REVIEWED_TEXT_ENDINGS = frozenset({
     ".bib", ".csv", ".json", ".jsonl", ".lock", ".markdown", ".md",
     ".ndjson", ".py", ".qmd", ".r", ".rmd", ".rs", ".sh", ".svg",
@@ -82,6 +84,36 @@ def json_keys_and_access(value):
                 return True
     elif isinstance(value, list):
         return any(json_keys_and_access(item) for item in value)
+    return False
+
+def key_value_fields_and_access(blob):
+    """Conservatively screen simple YAML/TOML field lines without a parser dependency."""
+    names = b"|".join(re.escape(name.encode("ascii")) for name in sorted(IDENTIFIER_FIELDS))
+    identifier_key = re.compile(rb"(?i)(?<![A-Za-z0-9_])(?:" + names + rb")(?![A-Za-z0-9_])[\"']?\s*[:=]")
+    access_key = re.compile(rb"(?i)(?<![A-Za-z0-9_])access(?![A-Za-z0-9_])\s*[:=]\s*[\"']?([A-Za-z0-9_-]*)")
+    for line in blob.decode("utf-8-sig", errors="replace").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        line = line.split("#", 1)[0].strip()
+        line_bytes = line.encode("utf-8")
+        if identifier_key.search(line_bytes):
+            return True
+        access_match = access_key.search(line_bytes)
+        if access_match and access_match.group(1).lower() != b"open":
+            return True
+        if line.startswith("- "):
+            line = line[2:].lstrip()
+        separator = "=" if "=" in line and (":" not in line or line.index("=") < line.index(":")) else ":"
+        if separator not in line:
+            continue
+        key, _, value = line.partition(separator)
+        key = key.strip().strip("'\"[]")
+        value = value.strip().strip("'\"").lower()
+        if norm(key) in IDENTIFIER_FIELDS:
+            return True
+        if norm(key) == "access" and value != "open":
+            return True
     return False
 
 def extract_reviewable_text(path, blob):
@@ -133,13 +165,15 @@ def inspect(path, blob):
             errors.append("invalid or oversized rich teaching asset")
     if SECRET.search(searchable):
         errors.append("private key or credential signature")
-    if SSN.search(searchable) and lower.endswith(ASSET_ENDINGS):
+    if SSN.search(searchable) and lower.endswith(ASSET_ENDINGS + KEY_VALUE_DATA_ENDINGS):
         errors.append("direct identifier pattern in reviewed asset")
-    if lower.endswith(ASSET_ENDINGS):
+    if lower.endswith(ASSET_ENDINGS + KEY_VALUE_DATA_ENDINGS):
         if EMAIL.search(searchable):
             errors.append("email-like identifier in reviewed asset")
         if BARCODE.search(searchable):
             errors.append("TCGA case/sample barcode in reviewed asset")
+    if lower.endswith(KEY_VALUE_DATA_ENDINGS) and key_value_fields_and_access(blob):
+        errors.append("identifier field or non-open access metadata")
     if lower.endswith(DATA_ENDINGS):
         if lower.endswith((".csv", ".tsv")):
             text = blob.decode("utf-8-sig", errors="replace")
