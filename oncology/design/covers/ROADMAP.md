@@ -9,7 +9,7 @@ Depict one illustrative trajectory of breast carcinoma development and computati
 | ID | Status | Dependency | Deliverable and acceptance gate |
 |---|---|---|---|
 | AC-04 | REVIEW | Existing implementation | User-confirmed autoplay; independent browser and generator checks outstanding. |
-| AC-05 | READY | AC-04 baseline | storyboard.md and source crosswalk; primary/authoritative evidence for each depicted feature; distinguish in situ and invasive disease, and avoid universal progression claims. |
+| AC-05 | REVIEW | AC-04 baseline | storyboard.md and source crosswalk; primary/authoritative evidence for each depicted feature; distinguish in situ and invasive disease, and avoid universal progression claims. |
 | AC-06 | NOT STARTED | AC-05 | Editable normal mammary duct SVG group; lumen, epithelial organization, myoepithelial boundary and basement membrane visually distinguished. |
 | AC-07 | NOT STARTED | AC-06 | Atypia and clonal expansion groups; heterogeneous morphology, coherent spatial transitions, no claim that morphology alone proves mutation. |
 | AC-08 | NOT STARTED | AC-07 | In situ lesion group; preserved boundary before invasion; no claim that all lesions progress. |
@@ -26,4 +26,4 @@ Depict one illustrative trajectory of breast carcinoma development and computati
 Implementation owner: cover engineering role. Scientific reviewer: oncology subject-matter reviewer (not yet assigned). Acceptance authority: repository owner. No independent review is claimed. Record exact source links, commits, render outputs and test results per pass. Keep the existing artwork and README playback unchanged until AC-12 passes. On failure, retain the working baseline and log defects. No new clinical claims or publication authorization implied.
 
 ## Active pass
-AC-05: establish source-linked storyboard and morphology constraints before drawing new layers.
+AC-05: storyboard and evidence crosswalk drafted in [storyboard.md](storyboard.md), commit c448246a5a40a3f96f9b6ac9e0d2c9c0f38e810e. Independent scientific review pending. AC-06 is the next construction pass after gate review.
