@@ -41,12 +41,16 @@ class PublicDataBoundaryTests(unittest.TestCase):
     def test_yaml_and_toml_identifier_and_access_fields_are_checked(self):
         self.assertEqual(guard.inspect("workflow.yml", b"access: open\nname: safe\n"), [])
         self.assertTrue(guard.inspect("export.yaml", b"patient_id: 123\n"))
+        self.assertTrue(guard.inspect("export.yaml", b"patient-id: 123\n"))
+        self.assertTrue(guard.inspect("export.yaml", b"'case submitter id': abc\n"))
         self.assertTrue(guard.inspect("export.yaml", b"access: controlled\n"))
+        self.assertTrue(guard.inspect("export.yaml", b"access_level: private\n"))
         self.assertTrue(guard.inspect("export.yaml", b"- participant.patient_id: 123\n"))
         self.assertTrue(guard.inspect("study.toml", b"case_submitter_id = 'abc'\n"))
         self.assertTrue(guard.inspect("study.toml", b"access = 'restricted'\n"))
         self.assertTrue(guard.inspect("study.toml", b"participant = { patient_id = 123 }\n"))
         self.assertEqual(guard.inspect("config.toml", b"access = 'open'\nname = 'demo'\n"), [])
+        self.assertTrue(guard.inspect("config.json", b'{"data_access_level":"controlled"}'))
 
     def test_identifier_patterns_and_columns_denied(self):
         cases = [

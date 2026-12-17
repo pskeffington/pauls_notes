@@ -60,6 +60,7 @@ IDENTIFIER_FIELDS = frozenset({
     "phone", "phone_number", "patient_id", "case_id",
     "case_submitter_id", "submitter_id",
 })
+ACCESS_FIELDS = frozenset({"access", "access_level", "access_type", "data_access", "data_access_level"})
 SSN = re.compile(rb"\b\d{3}-\d{2}-\d{4}\b")
 EMAIL = re.compile(rb"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 BARCODE = re.compile(rb"\bTCGA-[A-Z0-9]{2}-[A-Z0-9]{4}(?:-[A-Z0-9]{2,4})?\b", re.I)
@@ -77,7 +78,7 @@ def json_keys_and_access(value):
         for key, item in value.items():
             if norm(key) in IDENTIFIER_FIELDS:
                 return True
-            if norm(key) == "access" and isinstance(item, str) and item.lower() != "open":
+            if norm(key) in ACCESS_FIELDS and isinstance(item, str) and item.lower() != "open":
                 # Reject controlled/unknown metadata when a data object claims access.
                 return True
             if json_keys_and_access(item):
@@ -88,9 +89,13 @@ def json_keys_and_access(value):
 
 def key_value_fields_and_access(blob):
     """Conservatively screen simple YAML/TOML field lines without a parser dependency."""
-    names = b"|".join(re.escape(name.encode("ascii")) for name in sorted(IDENTIFIER_FIELDS))
+    names = b"|".join(
+        rb"[_ -]+".join(re.escape(part.encode("ascii")) for part in name.split("_"))
+        for name in sorted(IDENTIFIER_FIELDS)
+    )
     identifier_key = re.compile(rb"(?i)(?<![A-Za-z0-9_])(?:" + names + rb")(?![A-Za-z0-9_])[\"']?\s*[:=]")
-    access_key = re.compile(rb"(?i)(?<![A-Za-z0-9_])access(?![A-Za-z0-9_])\s*[:=]\s*[\"']?([A-Za-z0-9_-]*)")
+    access_names = b"|".join(re.escape(name.encode("ascii")) for name in sorted(ACCESS_FIELDS))
+    access_key = re.compile(rb"(?i)(?<![A-Za-z0-9_])(?:" + access_names + rb")(?![A-Za-z0-9_])\s*[:=]\s*[\"']?([A-Za-z0-9_-]*)")
     for line in blob.decode("utf-8-sig", errors="replace").splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
@@ -112,7 +117,7 @@ def key_value_fields_and_access(blob):
         value = value.strip().strip("'\"").lower()
         if norm(key) in IDENTIFIER_FIELDS:
             return True
-        if norm(key) == "access" and value != "open":
+        if norm(key) in ACCESS_FIELDS and value != "open":
             return True
     return False
 
