@@ -46,10 +46,14 @@ class TestBiomedicalMatrix(unittest.TestCase):
                 writer = csv.DictWriter(f, fieldnames=list(rows[0]))
                 writer.writeheader()
                 writer.writerows(rows)
-            with self.assertRaisesRegex(MatrixValidationError, "Missing/empty values"):
+            with self.assertRaisesRegex(
+                MatrixValidationError, "textbook coverage requires chapter attribution"
+            ):
                 validate_matrix(temp)
 
-    def mutate_matrix(self, mutate) -> None:
+    def mutate_matrix(
+        self, mutate, registry_name="biomedical_decision_matrix.csv"
+    ) -> None:
         with tempfile.TemporaryDirectory(prefix="biostat-matrix-") as tmp:
             temp = Path(tmp)
             base = temp / "03_learning/bio_stats"

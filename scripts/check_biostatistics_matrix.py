@@ -44,11 +44,7 @@ def read_rows(
         raise MatrixValidationError(f"Empty registry: {path}")
     for i, row in enumerate(rows, start=2):
         if None in row or any(
-            v is None or (not v.strip() and not (
-                expected_columns == BIOSTAT_COLUMNS
-                and row.get("coverage") in {"extension", "design_gate"}
-                and key == "biostat_chapters"
-            ))
+            v is None or (not v.strip() and key not in allow_empty)
             for key, v in row.items()
         ):
             raise MatrixValidationError(f"Missing/empty values in {path}:{i}")
