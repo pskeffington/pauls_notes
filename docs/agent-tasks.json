@@ -14,7 +14,7 @@
     "P1",
     "P2"
   ],
-  "notes": "IDX-01/IDX-02 have bounded historic evidence at commit b8a9d1cf210ba77b5860a62cf91d688a45f7326a. DOC-01 structural navigation evidence is recorded at current main review commit d6e257e. This does not assert hosted CI, peer review, clinical validation or publication readiness. SEC-01 and graph-gallery evidence refreshed at 4dd411c606369f8170363d9a6069b34639e27940; task remains in_progress because full review, required secret/data-boundary checks, and independent approval remain open.",
+  "notes": "IDX-01/IDX-02 have bounded historic evidence at commit b8a9d1cf210ba77b5860a62cf91d688a45f7326a. DOC-01 structural navigation evidence is recorded at current main review commit d6e257e. This does not assert hosted CI, full peer review, clinical validation or publication readiness. SEC-01 remains in_progress because the whole-repository security scan is incomplete, required secret/data-boundary checks and an independent human approval path remain open. Graph-gallery visual evidence is source-hash-bound in docs/math-render-acceptance.json. CO-07's latest bounded independent scientific review and hosted checks are recorded in its validation record; clinical/editorial and corpus-wide reference review remain open.",
   "tasks": [
     {
       "id": "IDX-01",
@@ -63,7 +63,9 @@
         "docs/agent-tasking.md#2026-12-16-local-output-publication-race-sec-01",
         "https://github.com/pskeffington/pauls_notes/actions/runs/49956891525",
         "https://github.com/pskeffington/pauls_notes/actions/runs/49956884594",
-        "docs/agent-tasking.md#2026-12-17-current-head-gitleaks-verification",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49958530301",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49958538479",
+        "docs/agent-tasking.md#2026-12-17-gitleaks-verification",
         "docs/agent-tasking.md#2026-12-17-dependency-advisory-refresh",
         "docs/agent-tasking.md#2026-12-17-pull-request-example-execution-boundary"
       ]
@@ -76,7 +78,9 @@
       "summary": "Probability and Bayesian oncology chapter draft",
       "acceptance_source": "docs/agent-tasking.md",
       "evidence": [
-        "oncology/chapters/CO-07-randomness-and-probability.md"
+        "oncology/chapters/CO-07-randomness-and-probability.md",
+        "oncology/evidence/CO-07-VALIDATION-2026-12-16.md",
+        "docs/agent-tasking.md#2026-12-17-co-07-bounded-scientific-review-and-current-ci"
       ]
     },
     {

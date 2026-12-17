@@ -107,7 +107,7 @@
           "test_paths": [
             "scripts/test_oncology_probability.py"
           ],
-          "execution_status": "local-python-and-r-checks-passed;rendered-and-visually-inspected;ci-independent-review-pending",
+          "execution_status": "local-python-and-r-checks-passed;rendered-and-visually-inspected;hosted-checks-passed-at-7fbdf01;bounded-independent-scientific-review-complete;full-clinical-editorial-review-pending",
           "validation_record": "oncology/evidence/CO-07-VALIDATION-2026-12-16.md"
         },
         {
