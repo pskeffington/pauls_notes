@@ -46,6 +46,11 @@ def union(p_a: float, p_b: float, p_intersection: float) -> float:
     return min(1.0, a + b - i)
 
 
+def union_probability(p_a: float, p_b: float, p_joint: float) -> float:
+    """Compatibility name retained for earlier CO-07 consumers."""
+    return union(p_a, p_b, p_joint)
+
+
 def screening_probabilities(prevalence: float, sensitivity: float, specificity: float) -> dict[str, float]:
     """Test-characteristic identity under fixed prevalence and test properties."""
     pi = probability(prevalence, "prevalence")

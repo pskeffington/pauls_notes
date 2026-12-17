@@ -9,11 +9,11 @@ probability <- function(value, label="value") {
   as.numeric(value)
 }
 
-positive_size <- function(value, label="n") {
-  if (!is.numeric(value) || is.logical(value) || length(value)!=1L ||
-      !is.finite(value) || value!=floor(value) || value<1 || value>1000000)
-    stop(sprintf("%s must be an integer between 1 and 1000000",label),call.=FALSE)
-  as.integer(value)
+positive_size <- function(n) {
+  if (!is.numeric(n) || is.logical(n) || length(n)!=1L ||
+      !is.finite(n) || n!=floor(n) || n<1 || n>1000000)
+    stop("n must be an integer between 1 and 1000000",call.=FALSE)
+  as.integer(n)
 }
 
 conditional <- function(joint,given) {
@@ -22,9 +22,9 @@ conditional <- function(joint,given) {
   a/b
 }
 
-union <- function(p_a,p_b,p_intersection) {
+union_probability <- function(p_a,p_b,p_joint) {
   a<-probability(p_a,"P(A)"); b<-probability(p_b,"P(B)")
-  i<-probability(p_intersection,"P(A and B)")
+  i<-probability(p_joint,"P(A and B)")
   if(i>min(a,b) || i<max(0,a+b-1))
     stop("intersection is incompatible with marginal probabilities",call.=FALSE)
   a+b-i
@@ -38,18 +38,18 @@ screening_probabilities <- function(prevalence,sensitivity,specificity) {
   positive<-tp+fp; negative<-tn+fn
   if(positive==0 || negative==0)
     stop("PPV or NPV undefined when one test-result group is empty",call.=FALSE)
-  list(p_true_positive=tp,p_false_positive=fp,p_false_negative=fn,
-       p_true_negative=tn,p_test_positive=positive,p_test_negative=negative,
-       ppv=tp/positive,npv=tn/negative)
+  c(p_true_positive=tp,p_false_positive=fp,p_false_negative=fn,
+    p_true_negative=tn,p_test_positive=positive,p_test_negative=negative,
+    ppv=tp/positive,npv=tn/negative)
 }
 
 expected_screening_counts <- function(n,prevalence,sensitivity,specificity) {
-  n<-positive_size(n)
+  size<-positive_size(n)
   p<-screening_probabilities(prevalence,sensitivity,specificity)
-  n*c(expected_true_positive=p$p_true_positive,
-            expected_false_positive=p$p_false_positive,
-            expected_false_negative=p$p_false_negative,
-            expected_true_negative=p$p_true_negative)
+  counts<-size*p[c("p_true_positive","p_false_positive",
+                   "p_false_negative","p_true_negative")]
+  names(counts)<-sub("^p_","expected_",names(counts))
+  counts
 }
 
 probabilities_from_table <- function(tp,fp,fn,tn) {
@@ -94,19 +94,26 @@ expect_error <- function(expr) {
 
 if(sys.nframe()==0L) {
   a<-fixture()
-  stopifnot(isTRUE(all.equal(a$low_prevalence$ppv,90/585)),
-            isTRUE(all.equal(a$low_prevalence$npv,9405/9415)),
-            isTRUE(all.equal(a$higher_prevalence$ppv,450/925)),
+  stopifnot(isTRUE(all.equal(a$low_prevalence[["ppv"]],90/585)),
+            isTRUE(all.equal(a$low_prevalence[["npv"]],9405/9415)),
+            isTRUE(all.equal(a$higher_prevalence[["ppv"]],450/925)),
             isTRUE(all.equal(unname(a$expected_screening_counts),c(90,495,10,9405))),
             isTRUE(all.equal(unname(a$table_check),c(.9,.95,90/585,9405/9415))),
             isTRUE(all.equal(conditional(.1,.25),.4)),
-            isTRUE(all.equal(union(.2,.25,.1),.35)),
+            is.numeric(a$low_prevalence),
+            !is.list(a$low_prevalence),
+            identical(names(a$expected_screening_counts),
+                      c("expected_true_positive","expected_false_positive",
+                        "expected_false_negative","expected_true_negative")),
+            isTRUE(all.equal(union_probability(.2,.25,.1),.35)),
+            isTRUE(all.equal(union_probability(p_a=.2,p_b=.25,p_joint=.1),.35)),
+            identical(union(c("a"),c("b")),c("a","b")),
             sum(a$seeded_simulated_counts)==10000L)
   expect_error(probability(TRUE))
   expect_error(probability(NA_real_))
   expect_error(conditional(.2,0))
   expect_error(conditional(.6,.4))
-  expect_error(union(.2,.2,.3))
+  expect_error(union_probability(.2,.2,.3))
   expect_error(screening_probabilities(0,1,1))
   expect_error(expected_screening_counts(0,.01,.9,.95))
   tiny<-expected_screening_counts(1,1e-13,.9,.95)

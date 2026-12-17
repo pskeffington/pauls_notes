@@ -66,6 +66,8 @@ class ProbabilityTests(unittest.TestCase):
         self.assertAlmostEqual(r["npv"], 9405 / 9415)
         self.assertAlmostEqual(mod.conditional(.1, .25), .4)
         self.assertAlmostEqual(mod.conditional(.1, .2), .5)
+        self.assertAlmostEqual(mod.union_probability(.2, .25, .1), .35)
+        self.assertAlmostEqual(mod.union_probability(p_a=.2, p_b=.25, p_joint=.1), .35)
         self.assertAlmostEqual(mod.union(.2, .25, .1), .35)
         self.assertAlmostEqual(mod.union(.4, .3, .12), .58)
 
