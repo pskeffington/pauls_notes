@@ -59,3 +59,19 @@ Primary reference for follow-up: Provenzano et al., Collagen reorganization at t
 Source inspection of `evolution/build_invasion.py` finds 11 similarly curved stromal paths and 12 invasive epithelial sites. The current paths do not explicitly distinguish tangential and radial collagen sectors. Next revision: preserve the focal opening and existing cell geometry; add separately editable, heterogeneous collagen orientation sectors, with radial alignment near the invasive front and tangential fibers elsewhere. Depict local invasion without implying obligatory detachment, distant metastasis, or a palpability threshold. Keep the analytical overlay explicitly synthetic.
 
 Acceptance: compare original and revised static frames, inspect fiber orientation relative to local interface normals, check cell/nuclear visibility and unchanged typography, regenerate downstream pinned inputs and candidate in isolation, rerun regression and browser gates. Independent pathology review and image provenance remain open. Do not replace working playback before acceptance.
+
+### AC-12C — Collagen-sector source checkpoint (2026-12-17)
+
+The isolated `evolution/build_invasion_tacs.py` candidate retains the focal opening and 12 synthetic invasive cell sites of AC-09. It replaces the single family of similarly curved stromal lines with three separately editable groups: `tacs-1` (14 locally accumulated paths), `tacs-2` (8 tangential paths), and `tacs-3` (10 outward-oriented paths). These are design analogies to collagen orientation patterns, **not** quantified TACS measurements, confirmed pathologic grades, histologic tracings, or evidence of a particular invasion mechanism.
+
+A new `evolution/test_invasion_tacs.py` performs source-bound structural assertions on the unchanged in situ pin, opening geometry, invasive sites, candidate sector counts and ID uniqueness. The candidate generator remains isolated from `build_invasion.py`, `build_analysis.py`, `build_loop.py`, and the reader-facing cover. The candidate SVG and comparison PNG are **not present** in this branch as of this checkpoint; the regression test was committed but not executed in this connector session.
+
+Next acceptance execution, from `oncology/design/covers/evolution`:
+
+```sh
+python3 -B build_invasion_tacs.py --proof
+python3 -B build_invasion_tacs.py --check
+python3 -B -m unittest -v test_invasion_tacs test_invasion test_analysis test_loop
+```
+
+The generator needs Python and the existing pinned AC-08 source; the `--proof` path additionally needs Inkscape. Review the generated image at both 380 and 1800 px and check orientation against the local tumor–stroma interface, including visibility of the breach, cell outlines, and nuclei. Then independently inspect the resulting SVG in a browser before updating downstream source pins. Do not replace the working AC-11 loop or publish the candidate without those checks, reduced-motion review, and scientific assessment. The cited Provenzano study supplies conceptual morphology context only; its photographs have not been copied into the repository.
