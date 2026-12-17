@@ -212,6 +212,22 @@ class OncologyMathTests(unittest.TestCase):
         self.assertEqual(sum(item["pdf_pages"] for item in documents),
                          evidence["summary"]["pdf_pages_visually_reviewed"])
 
+        gallery = evidence["graph_gallery_visual_review"]
+        gallery_source = (root / gallery["path"]).resolve()
+        self.assertTrue(gallery_source.is_relative_to(root.resolve()),
+                        f"unsafe graph-gallery evidence path: {gallery['path']}")
+        self.assertEqual(gallery["status"], "passed")
+        self.assertEqual(hashlib.sha256(gallery_source.read_bytes()).hexdigest(),
+                         gallery["source_sha256"],
+                         "graph-gallery visual review is stale; rerender and reinspect it")
+        for key in ("html_sha256", "pdf_sha256", "screenshot_sha256"):
+            self.assertRegex(gallery[key], r"^[0-9a-f]{64}$",
+                             f"invalid {key} for graph-gallery visual evidence")
+        self.assertEqual(len(gallery["screenshot_dimensions"]), 2)
+        self.assertTrue(all(isinstance(value, int) and value > 0
+                            for value in gallery["screenshot_dimensions"]))
+        self.assertTrue(gallery["visual_review"].strip())
+
     def _assert_balanced_math_braces(self, expression, location):
         depth = 0
         for char in expression:

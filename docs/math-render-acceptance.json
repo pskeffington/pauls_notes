@@ -21,6 +21,18 @@
     "segments_captured": 79,
     "visual_review": "All nine current-head GitHub blob pages and 79 screenshot segments were inspected. The 391 expected math-renderer nodes were visible and rendered as mathematics; no raw-TeX fallback or obvious clipping was observed."
   },
+  "graph_gallery_visual_review": {
+    "status": "passed",
+    "path": "03_learning/bio_stats/GRAPH_METHODS_SYNTHETIC_GALLERY.Rmd",
+    "source_sha256": "0339d0d291b74de756658a95f6cf6888970124bbbd3ac744a54bf1c9fb78e53b",
+    "html_sha256": "b69f3ce7521a10bcef78ce04bb24129412f51b86890b7f8649fb6f5dc1efcba5",
+    "pdf_sha256": "ab5720085eb784826c0547d63b801337212f00d1070482a07dc074bf6ef89419",
+    "renderer": "R Markdown html_document with Pandoc 3.11; headless Google Chrome 158.0.8127.109",
+    "screenshot_sha256": "c17461ecb7378ab70b73f765be757526017ea74a30c08e71ad20c3b55023021f",
+    "screenshot_dimensions": [1600, 9000],
+    "screenshot_local_path": "/private/tmp/pauls-notes-gallery-render/gallery-browser.png",
+    "visual_review": "Inspected the full browser screenshot and the source-matched eight-page XeLaTeX proof. Dark observation points are distinct over both blue and orange box fills. Axis labels, whiskers, mean/median marks, captions, tables, legends and figure bounds are visible without clipping. The chart values, type-2 quartiles, whiskers, outlier definitions and statistical interpretation were not changed."
+  },
   "math_documents": [
     {
       "html_sha256": "07316545a2d484f7287c77cb26d31ab65a76ac037ac3b988185e8703de78dee6",

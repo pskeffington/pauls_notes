@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot_date": "2026-12-16",
+  "snapshot_date": "2026-12-17",
   "source": "docs/agent-tasking.md",
   "states": [
     "ready",
@@ -14,7 +14,7 @@
     "P1",
     "P2"
   ],
-  "notes": "IDX-01/IDX-02 have bounded historic evidence at commit b8a9d1cf210ba77b5860a62cf91d688a45f7326a. DOC-01 structural navigation evidence is recorded at current main review commit d6e257e. This does not assert hosted CI, peer review, clinical validation or publication readiness.",
+  "notes": "IDX-01/IDX-02 have bounded historic evidence at commit b8a9d1cf210ba77b5860a62cf91d688a45f7326a. DOC-01 structural navigation evidence is recorded at current main review commit d6e257e. This does not assert hosted CI, peer review, clinical validation or publication readiness. SEC-01 evidence refreshed at 79d2d8b609e8a17d690c7e095cd1902555f106ad; task remains in_progress because full review, required secret/data-boundary checks, and independent approval remain open.",
   "tasks": [
     {
       "id": "IDX-01",
@@ -60,7 +60,10 @@
       "acceptance_source": "docs/agent-tasking.md",
       "evidence": [
         "docs/agent-tasking.md#2026-12-16-securitykey-material-checkpoint-sec-01",
-        "docs/agent-tasking.md#2026-12-16-local-output-publication-race-sec-01"
+        "docs/agent-tasking.md#2026-12-16-local-output-publication-race-sec-01",
+        "docs/agent-tasking.md#current-head-gitleaks-verification-2026-12-17",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49955552873",
+        "https://github.com/pskeffington/pauls_notes/actions/runs/49955544632"
       ]
     },
     {
