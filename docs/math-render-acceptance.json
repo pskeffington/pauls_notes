@@ -66,9 +66,9 @@
     },
     {
       "path": "03_learning/bio_stats/CANCER_STUDY_DESIGN.md",
-      "source_sha256": "b7b27004c1f8c6fa94530d80908089b549cb25e44d1062746cdce9e8eb405b21",
-      "html_sha256": "10abad512241a6a8321be9fb45f76a25989ae056de467bc2ac4f3623f6eb078b",
-      "pdf_sha256": "7a67598f3e13da3e8c5d15aada7b4f736f1b4065fb3dae59a5eaffd17ad8529a",
+      "source_sha256": "344054a7e1084ff62ddc10e28581942ff8fe231bb0adb9a4210c9e5fb0536924",
+      "html_sha256": "dd56af2b72a42685cf57800d35652e9fb178fd8f60c0e20ac645cbcc96f1bfae",
+      "pdf_sha256": "eb0860ccde093a9a1a58ae6e040c97810acc4f312a25452b9bd9d9264e6f019e",
       "mathml_nodes": 45,
       "pdf_pages": 6,
       "pdf_visual_review": "passed"

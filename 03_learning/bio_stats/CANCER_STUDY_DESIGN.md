@@ -81,10 +81,10 @@ A well-documented plan specifies the primary effect size deemed clinically meani
 
 ### 6.1 Continuous endpoint, two independent groups
 
-Let $\Delta=\mu_T-\mu_C$ be the target treatment-minus-control mean difference, $\sigma$ a common **planning standard deviation**, $\alpha$ the two-sided Type I error probability, and $1-\beta$ the target power. Write $z_q=\Phi^{-1}(q)$ for the $q$th standard-normal quantile. With equal allocation and independent observations, $\mathrm{Var}(\bar X_T-\bar X_C)=2\sigma^2/n$; a normal approximation therefore gives the unrounded requirement per group:
+Let $\Delta=\mu_T-\mu_C$ be the target treatment-minus-control mean difference, $\sigma$ a common **planning standard deviation**, $\alpha$ the two-sided Type I error probability, and $1-\beta$ the target power. Write $z_q=\Phi^{-1}(q)$ for standard-normal quantile $q$. With equal allocation and independent observations, $\mathrm{Var}(\bar X_T-\bar X_C)=2\sigma^2/n$; a normal approximation therefore gives the unrounded requirement per group:
 
 $$
-n_{\mathrm{per\,group}}\approx
+n_{\text{per group}}\approx
 \frac{2(z_{1-\alpha/2}+z_{1-\beta})^2\sigma^2}{\Delta^2}.
 $$
 
