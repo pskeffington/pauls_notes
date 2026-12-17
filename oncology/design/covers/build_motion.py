@@ -18,6 +18,12 @@ def area(poly):
     return abs(sum(x*v - y*u for (x, y), (u, v) in zip(points, points[1:] + points[:1]))) / 2
 
 
+def loop_css(key, base, peak, start, duration):
+    a, b = float(start), float(duration)
+    return [f"@keyframes {key} {{0%,{a/4.8*100:.6f}% {{opacity:{base}}} {(a+b/2)/4.8*100:.6f}% {{opacity:{peak}}} {(a+b)/4.8*100:.6f}%,100% {{opacity:{base}}}}}",
+            f"#{key} {{animation:{key} 4.8s ease-in-out infinite}}"]
+
+
 def build(data):
     if sha256(data).hexdigest() != PIN:
         raise ValueError("R03 fingerprint changed. Review source before rebuilding.")
@@ -35,8 +41,7 @@ def build(data):
         key = f"curve{i}"
         curve.set("id", key)
         peak = float(curve.get("opacity")) + .18
-        css.extend([f"@keyframes {key} {{50% {{opacity:{peak:.3f}}}}}",
-                    f"#{key} {{animation:{key} .6s ease-in-out {(4+i)/10:.1f}s 1}}"])
+        css.extend(loop_css(key, curve.get("opacity"), f"{peak:.3f}", (4+i)/10, .6))
     # Reuse the source silhouettes below intact nuclei, without copying path data.
     for key, color, peak, start in [
         ("rim", "#adffdf", ".08", "2"),
@@ -50,8 +55,7 @@ def build(data):
         overlay = ET.Element("use", id=name, href="#"+key, opacity="0",
                              filter=f"url(#{key}Tint)")
         root.insert(list(root).index(layers["nuclei"]), overlay)
-        css.extend([f"@keyframes {name} {{50% {{opacity:{peak}}}}}",
-                    f"#{name} {{animation:{name} .9s ease-in-out {start}s 1}}"])
+        css.extend(loop_css(name, "0", peak, start, .9))
     css.append("}")
     ET.SubElement(defs, "style").text = "\n".join(css)
     ids = [e.get("id") for e in root.iter() if "id" in e.attrib]
