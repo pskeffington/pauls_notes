@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied Computational Oncology — Cover preview</title>
+<style>
+body{margin:0;background:#15191d;color:#f4f4f4;font:1rem system-ui,sans-serif}
+main{max-width:48rem;margin:auto;padding:1rem}
+img{display:block;width:100%;height:auto}
+.controls{display:flex;gap:.75rem;flex-wrap:wrap;margin:1rem 0}
+button{font:inherit;padding:.65rem 1rem;cursor:pointer}
+button:focus-visible{outline:3px solid #8ce6d1;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<h1>Applied Computational Oncology</h1>
+<p>Synthetic cellular illustration. Not a clinical image or simulation of tumor progression.</p>
+<div class="controls">
+<button id="play" type="button" disabled>Play / replay</button>
+<button id="stop" type="button" disabled>Stop motion</button>
+</div>
+<p id="status" role="status">Static cover.</p>
+<img id="cover" src="applied-computational-oncology.svg" alt="Applied Computational Oncology book cover with stylized cellular regions and nested contours.">
+<noscript>JavaScript is disabled. The static cover remains available.</noscript>
+</main>
+<script>
+"use strict";
+const cover=document.getElementById("cover");
+const play=document.getElementById("play");
+const stop=document.getElementById("stop");
+const status=document.getElementById("status");
+const preference=matchMedia("(prefers-reduced-motion: reduce)");
+let run=0;
+let timer;
+function reset(message){
+  clearTimeout(timer);
+  run++;
+  cover.src="applied-computational-oncology.svg";
+  play.disabled=preference.matches;
+  stop.disabled=true;
+  status.textContent=message;
+}
+function sync(){reset(preference.matches?"Reduced motion enabled. Static cover.":"Static cover. Select Play to animate.");}
+play.addEventListener("click",()=>{
+  if(preference.matches)return;
+  clearTimeout(timer);
+  const token=++run;
+  stop.disabled=false;
+  status.textContent="Loading animation.";
+  const image=new Image();
+  image.onload=()=>{
+    if(token!==run||preference.matches)return;
+    cover.src=image.src;
+    status.textContent="Animation playing.";
+    timer=setTimeout(()=>{if(token===run)reset("Animation finished. Static cover.");},4800);
+  };
+  image.onerror=()=>{if(token===run)reset("Animation could not load. Static cover.");};
+  image.src="applied-computational-oncology.motion.svg?play="+Date.now()+"-"+token;
+});
+stop.addEventListener("click",()=>reset("Animation stopped. Static cover."));
+preference.addEventListener("change",sync);
+sync();
+</script>
+</body></html>
