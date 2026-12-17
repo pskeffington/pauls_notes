@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Applied Computational Oncology — Cover study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#061925;color:#fff9ea;font:16px/1.5 system-ui,sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(18rem,1fr);align-items:center;gap:clamp(2rem,6vw,6rem);max-width:72rem;margin:auto;padding:4vh 5vw;min-height:100svh}
+svg{display:block;width:100%;height:auto;max-height:91vh;aspect-ratio:2/3}
+h1{font:500 clamp(2rem,4vw,3rem)/1.07 Georgia,serif;margin:.5em 0}
+p{color:#bad2d9}
+small,time{color:#70ead4;font-variant-numeric:tabular-nums}
+small{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase}
+ol{list-style:none;padding:0;margin:1.6rem 0}
+li{padding:.52em 0;border-top:1px solid #28414d}
+time{display:inline-block;min-width:6em}
+button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #70ead4;border-radius:.35rem;padding:.6em 1.2em;background:#70ead4;color:#092335}
+button+button{background:none;color:#70ead4;margin-left:.5em}
+button:focus-visible{outline:3px solid #fff9ea;outline-offset:4px}
+#still{display:none}
+@media(max-width:760px){main{display:flex;flex-direction:column;align-items:center;gap:1.5rem}svg{width:min(90vw,44vh)}section{max-width:29rem}#controls{position:fixed;bottom:0;left:0;width:100%;text-align:center;background:#061925;padding:.8rem}body{padding-bottom:5rem}}
+@media(prefers-reduced-motion:reduce),print{#controls{display:none}#still{display:block}}
+</style>
+<main>
+<!--COVER-->
+<section>
+<small>Cover study &nbsp; / &nbsp; 24 seconds</small>
+<h1>From tissue to geometry</h1>
+<p>Follow one possible course of breast carcinoma. The sequence illustrates changes in a duct. Its timing has no biological scale, and progression is not inevitable.</p>
+<ol>
+<li><time>0–3 s</time>Normal mammary duct</li>
+<li><time>3–6 s</time>Localized atypia</li>
+<li><time>6–10 s</time>Intraductal expansion</li>
+<li><time>10–13 s</time>Ductal carcinoma in situ</li>
+<li><time>13–17 s</time>Localized invasion</li>
+<li><time>17–22 s</time>Contours and nuclear proximity</li>
+<li><time>22–24 s</time>Fade and restart</li>
+</ol>
+<div id="controls"><button id="pause">Pause</button><button id="restart">Replay</button></div>
+<p id="still">Static view of the final overlay.</p>
+<p>Gold marks the illustrated focus. Mint lines trace the drawing and connect nearby nuclear centers. All geometry is synthetic.</p>
+</section>
+</main>
+<script>
+const cover = document.querySelector('svg');
+const pause = document.querySelector('#pause');
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+function updateControls() {
+  document.querySelector('#controls').hidden = !motion.matches;
+  pause.textContent = 'Pause';
+}
+function animations() { return cover.getAnimations({subtree:true}); }
+pause.onclick = () => {
+  const running = pause.textContent === 'Pause';
+  for (const a of animations()) running ? a.pause() : a.play();
+  pause.textContent = running ? 'Resume' : 'Pause';
+};
+document.querySelector('#restart').onclick = () => {
+  for (const a of animations()) { a.currentTime = 0; a.play(); }
+  pause.textContent = 'Pause';
+};
+motion.addEventListener('change', updateControls);
+updateControls();
+</script>
+</html>
