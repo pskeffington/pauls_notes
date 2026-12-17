@@ -4,7 +4,7 @@
 
 [Paul's Notes](../README.md) · [Task-first navigation](../docs/NAVIGATION.md) · [Chapter roadmap](ROADMAP.md) · [Biostatistics learning](../03_learning/bio_stats/README.md)
 
-A ten-part, 60-chapter independent learning architecture spanning cancer biology, quantitative reasoning, study design, clinical data engineering, genomics, imaging, machine learning, applied AI and reproducible research. Seven manuscript chapters and the introduction are drafted; **none are yet independently peer reviewed or released as final textbook chapters**.
+A ten-part, 60-chapter independent learning architecture spanning cancer biology, quantitative reasoning, study design, clinical data engineering, genomics, imaging, machine learning, applied AI and reproducible research. Eight manuscript chapters and the introduction are drafted; **no chapter has received external peer review or been released as a final textbook chapter**.
 
 ## Start reading
 
@@ -20,13 +20,14 @@ For an active breast cancer study, use the [investigator pathway](../docs/NAVIGA
 | [CO-04: Data Literacy](chapters/CO-04-data-literacy.md) | What does a row represent and which units are independent? | Draft; section-linked evidence |
 | [CO-05: Essential Mathematics I](chapters/CO-05-essential-mathematics-i.md) | Which quantities, denominators, units and logarithms make oncology calculations meaningful? | Draft; section-linked evidence and executable labs |
 | [CO-06: Essential Mathematics II](chapters/CO-06-essential-mathematics-ii.md) | How do derivatives, matrices and optimization explain statistical models? | Draft; [Python validation recorded](evidence/CO-06-VALIDATION-2026-10-27.md); R/CI pending |
-| [CO-07: Randomness and Probability](chapters/CO-07-randomness-and-probability.md) | How do event probabilities and test error rates combine? | Draft; [local synthetic validation recorded](evidence/CO-07-VALIDATION-2026-12-16.md); hosted CI passed on PR #45 head `f6df4d4`; independent scientific/editorial review pending |
+| [CO-07: Randomness and Probability](chapters/CO-07-randomness-and-probability.md) | How do event probabilities and test error rates combine? | Draft; local synthetic validation and bounded independent numerical/source-fit review recorded; external editorial and clinical review remain open |
+| [CO-08: Discrete Outcomes](chapters/CO-08-discrete-outcomes.md) | When are binomial, hypergeometric and Poisson models appropriate? | Draft; [Python/R validation and PDF inspection recorded](evidence/CO-08-VALIDATION-2026-12-16.md); bounded independent numerical review completed; editorial/source review remains open |
 
-Continue with the [complete 60-chapter roadmap](ROADMAP.md). Chapters CO-08 through CO-60 remain planned; do not assume that a roadmap title is an authored chapter.
+Continue with the [complete 60-chapter roadmap](ROADMAP.md). Chapters CO-09 through CO-60 remain planned; roadmap titles are navigation entries, not authored manuscripts.
 
 ## References and evidence
 
-Every H2/H3 section in the **current introduction and CO-01 through CO-07 drafts** has directly clickable source references. The [linked bibliography](evidence/SOURCES.md) and [curated source registry](evidence/source-registry.json) records titles, URLs, roles and source context. The [section citation crosswalk](evidence/section-citations.json) supports machine retrieval, and the [evidence policy](evidence/README.md) describes the scientific review requirements. A [citation validator](../scripts/validate_oncology_citations.py) checks that every drafted section retains those links.
+Every H2/H3 section in the **current introduction and CO-01 through CO-08 drafts** has directly clickable source references. The [linked bibliography](evidence/SOURCES.md) and [curated source registry](evidence/source-registry.json) record titles, URLs, roles and source context. The [section citation crosswalk](evidence/section-citations.json) supports machine retrieval, and the [evidence policy](evidence/README.md) describes the scientific review requirements. A [citation validator](../scripts/validate_oncology_citations.py) checks that every drafted section retains those links.
 
 **Citation coverage is not equivalent to scientific peer review.** Linked sources should be checked against the particular claim and intended research context before a chapter is marked reviewed or released. Original numerical examples use invented teaching data.
 

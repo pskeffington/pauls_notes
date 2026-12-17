@@ -98,7 +98,7 @@ def main():
         if not path.is_file():
             errors.append(f'Missing learning section: {name}')
     home = (ROOT / 'README.md').read_text()
-    if 'Authored by Paul Skeffington · Compiled with OpenAI' not in home:
+    if '**By Paul Skeffington · independent open textbook**' not in home:
         errors.append('Missing front-page attribution')
     if unsupported_front_page_claims(home):
         errors.append('Unexpected front-page identity or authenticity language')

@@ -1,5 +1,6 @@
 """Regressions for bounded biomedical documentation entrypoint hygiene."""
 import importlib.util
+import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -54,13 +55,30 @@ class NotesDocHygieneTests(unittest.TestCase):
         self.assertTrue(any("placeholder" in x for x in issues))
 
     def test_canonical_route_target_must_exist(self):
-        routes = module.REQUIRED_ROUTES["README.md"]
+        page = "03_learning/bio_stats/README.md"
+        routes = module.REQUIRED_ROUTES[page]
         with TemporaryDirectory() as empty, patch.object(module, "ROOT", Path(empty)):
-            issues = module.inspect_page("README.md", "\n".join(routes))
+            issues = module.inspect_page(page, "\n".join(routes))
         self.assertTrue(any("route target missing" in x for x in issues))
+
     def test_canonical_routes_required(self):
-        issues = module.inspect_page("README.md", "# Notes")
+        page = "03_learning/bio_stats/README.md"
+        issues = module.inspect_page(page, "# Biostatistics")
         self.assertTrue(any("canonical route" in x for x in issues))
+
+    def test_root_readme_is_literal_book_navigation(self):
+        manifest = json.loads((ROOT / "oncology/book-manifest.json").read_text())
+        readme = (ROOT / "README.md").read_text()
+        self.assertIn(f"# {manifest['title']}", readme)
+        for part in manifest["parts"]:
+            self.assertIn(f"### Part {part['part']} · {part['title']}", readme)
+            for chapter in part["chapters"]:
+                label = f"{chapter['id']} · {chapter['title']}"
+                if chapter.get("chapter_path"):
+                    self.assertIn(f"[{label}]({chapter['chapter_path']})", readme)
+                else:
+                    self.assertIn(label, readme)
+                self.assertIn(f"— {chapter['status']}", readme)
 
 
 if __name__ == "__main__":
