@@ -57,10 +57,12 @@ def stromal_changes(duct):
             fill="none", stroke="#7dc6bc", stroke_width=".85", opacity=".30")
     for i in range(8):
         x, y = 493+i*3.1, 612-i*2.0
+        # Tangential fibers follow the oblique duct interface near this sector.
         add(tangent, "path", d=f"M{x:.2f},{y:.2f} q20,15 31,40",
             fill="none", stroke="#7dc6bc", stroke_width="1.05", opacity=".38")
     for i in range(10):
         x, y = 546+i*2.1, 708-i*3.2
+        # Outward fibers are oriented away from the tumor-stroma boundary.
         dx, dy = rng.uniform(24, 39), rng.uniform(16, 30)
         add(radial, "path", d=f"M{x:.2f},{y:.2f} q{dx*.45:.2f},{dy*.6:.2f} {dx:.2f},{dy:.2f}",
             fill="none", stroke="#7dc6bc", stroke_width="1.15", opacity=".45")
