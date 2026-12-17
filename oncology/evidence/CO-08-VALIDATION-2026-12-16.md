@@ -28,6 +28,13 @@ The inclusive-tail values include their stated lower endpoint. No participant-le
 - `python3 oncology/examples/oncology_discrete.py` — completed; output parsed as valid JSON.
 - `Rscript --vanilla oncology/examples/oncology_discrete.R` — completed; all embedded assertions passed.
 - Rendered with Pandoc and XeLaTeX to a four-page PDF; all pages visually inspected on 2026-12-16. Equations rendered correctly and command lists remain legible.
-- Hosted CI is pending; source/blob hashes will be recorded after the integrating commit.
+- Hosted CI first ran at commit `c73efe54f12baea80811c25a4c9605d98b0c61d0`; source SHA-256 values below identify the executed and rendered materials at that commit. A separate preflight job exposed an existing author-attribution hygiene violation, now corrected and being rerun.
+
+| Artifact at `c73efe5` | SHA-256 |
+| --- | --- |
+| `oncology/chapters/CO-08-discrete-outcomes.md` | `135fac10d02370b9973de7803b8daa17822608a4edda0aa651428eba9e5fd8a8` |
+| `oncology/examples/oncology_discrete.py` | `efc9eceb31df47733cb35bdbc66bcbe22e5fdb337eb7ae8707128322ab000418` |
+| `oncology/examples/oncology_discrete.R` | `b266c5c6ce2990b4e6926e0fd17900ba781c8c598758dcf604eb4f1195366953` |
+| `scripts/test_oncology_discrete.py` | `214fa7763b6faf129b4deae64a22099155f3a2f3ca9dc2aaf094fca3966b8a92` |
 - Independent scientific/statistical and visual review are pending. Formula/source citation coverage is structural evidence, not review.
 - No claims are made about cancer incidence, response, recurrence, risk prediction, or model calibration.
