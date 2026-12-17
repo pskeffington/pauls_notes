@@ -28,7 +28,7 @@ The inclusive-tail values include their stated lower endpoint. No participant-le
 - `python3 oncology/examples/oncology_discrete.py` — completed; output parsed as valid JSON.
 - `Rscript --vanilla oncology/examples/oncology_discrete.R` — completed; all embedded assertions passed.
 - Rendered with Pandoc and XeLaTeX to a four-page PDF; all pages visually inspected on 2026-12-16. Equations rendered correctly and command lists remain legible.
-- Hosted CI first ran at commit `c73efe54f12baea80811c25a4c9605d98b0c61d0`; source SHA-256 values below identify the executed and rendered materials at that commit. A separate preflight job exposed an existing author-attribution hygiene violation, now corrected and being rerun.
+- Hosted CI first ran at commit `c73efe54f12baea80811c25a4c9605d98b0c61d0`; source SHA-256 values below identify the original executed and rendered materials at that commit; the test module was subsequently adjusted for cross-platform floating-point tolerance. The first synthetic merge also exposed an author-attribution hygiene violation in an upstream ROC section; its credit is now centralized in the bibliography. The next hosted run exposed platform-level `lgamma` variation of up to 9.4e-15 against 14-place assertions. Probability checks now use a 1e-13 absolute tolerance while retaining independent combination and tail-sum references; rerun pending.
 
 | Artifact at `c73efe5` | SHA-256 |
 | --- | --- |
