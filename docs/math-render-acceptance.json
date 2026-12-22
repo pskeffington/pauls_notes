@@ -11,7 +11,7 @@
     }
   },
   "github_browser_capture": {
-    "status": "pending",
+    "status": "passed",
     "required": "Render each public GitHub blob page at the pinned branch revision, verify one GitHub math-renderer element per manifest expression, capture scrolling page segments, and inspect screenshots.",
     "previous_capture": {
       "required": "Render each public GitHub blob page at the pinned branch revision, verify one GitHub math-renderer element per manifest expression, capture scrolling page segments, and inspect screenshots.",
@@ -23,7 +23,14 @@
       "expressions_verified": 496,
       "segments_captured": 123,
       "visual_review": "The exact-head capture report shows every expected expression matched an observed and visible GitHub math renderer across 15 pages. Inspected all five CO-08 chapter segments and all three refreshed validation-record segments; equations and probability notation are legible, with no raw TeX or clipping. Other sources match previously accepted source hashes."
-    }
+    },
+    "capture_commit": "89fef89c043e4892864ea70f90e9be05b4a68b2d",
+    "workflow_run_id": 51156484875,
+    "artifact_id": 17590090053,
+    "pages_visually_reviewed": 1,
+    "expressions_verified": 497,
+    "segments_captured": 123,
+    "visual_review": "All 15 pages matched expected visible renderer counts. Inspected all eight CO-07 segments, including the shared numerator in section 3 and the denominators in answer B. All 78 expressions rendered with no apparent clipping or raw TeX. The other 14 sources retain previously reviewed hashes. Hosted CO-07 Python and base R steps passed."
   },
   "graph_gallery_visual_review": {
     "status": "passed",
