@@ -52,7 +52,7 @@ P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad
 P(A\cap B)=P(A\mid B)P(B).
 $$
 
-Read $P(A\mid B)$ as “the probability of $A$ among cases where $B$ is known to hold.” Direction matters: $P(D\mid T^+)$ asks how often the condition is present among positive results; $P(T^+\mid D)$ asks how often the test is positive among people who have the condition. The numerators and denominators differ.
+Read $P(A\mid B)$ as “the probability of $A$ among cases where $B$ is known to hold.” Direction matters: $P(D\mid T^+)$ asks how often the condition is present among positive results; $P(T^+\mid D)$ asks how often the test is positive among people who have the condition. Both probabilities have the same numerator, $P(D\cap T^+)$. Positive predictive value divides it by $P(T^+)$, while sensitivity divides it by $P(D)$.
 
 Conditional probability also gives a test of independence: where $P(B)>0$, events are independent exactly when $P(A\mid B)=P(A)$. A probability conditioned on an impossible event is undefined. An empty table denominator therefore cannot be silently converted to zero.
 
@@ -157,7 +157,7 @@ Run from the repository root:
 
 ```sh
 python3 oncology/examples/oncology_probability.py
-python3 -m unittest discover -s scripts -p 'test_oncology_probability.py' -v
+python3 scripts/test_oncology_probability.py -v
 Rscript --vanilla oncology/examples/oncology_probability.R
 ```
 
@@ -185,7 +185,7 @@ Use only the definitions in each problem. Do not treat the numbers as clinical e
 
 **A:** $P(A\cup B)=0.20+0.25-0.10=0.35$; $P(A\mid B)=0.10/0.25=0.40$.
 
-**B:** Expected true positives are 90 and expected false positives are 495. Sensitivity conditions on $D$; PPV conditions on $T^+$. With a low prevalence, the non-condition group is large enough that its 5% false-positive fraction contributes many positive results.
+**B:** Expected true positives are 90 and expected false positives are 495. Both calculations count the same 90 true positives. Sensitivity is 90% (90 of 100) among people with the condition. PPV is approximately 15.38% (90 of 585) among people with positive results. With a low prevalence, the non-condition group is large enough that its 5% false-positive fraction contributes many positive results.
 
 **C:** Expected true positives are $10{,}000(0.05)(0.90)=450$. Expected false positives are $10{,}000(0.95)(0.05)=475$. PPV is $450/925=0.4865$, or 48.65%.
 
