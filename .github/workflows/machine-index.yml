@@ -101,6 +101,12 @@ jobs:
           python3 -m unittest discover -s scripts -p 'test_oncology_probability.py' -v
       - name: Verify CO-07 probability (base R)
         run: Rscript --vanilla oncology/examples/oncology_probability.R
+      - name: Verify CO-08 discrete outcomes (Python)
+        run: |
+          python3 oncology/examples/oncology_discrete.py
+          python3 -m unittest discover -s scripts -p 'test_oncology_discrete.py' -v
+      - name: Verify CO-08 discrete outcomes (base R)
+        run: Rscript --vanilla oncology/examples/oncology_discrete.R
       - name: Generate index
         run: python3 scripts/build_machine_index.py --output /tmp/pauls-notes-index.jsonl
       - name: Enrich and verify retrieval metadata
