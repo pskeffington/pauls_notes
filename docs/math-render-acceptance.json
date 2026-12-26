@@ -177,13 +177,13 @@
   "schema_version": 1,
   "source_inventory": {
     "extensions": {
-      ".md": 170,
+      ".md": 171,
       ".markdown": 0,
       ".rmd": 3,
       ".qmd": 0,
       ".tex": 1
     },
-    "file_count": 174,
+    "file_count": 175,
     "source_inspection": "All enumerated Markdown, R Markdown, Quarto, and TeX files passed control-byte checks; Markdown-family sources passed GitHub delimiter and brace regression checks. Code fences and inline code are excluded from the prose-math census."
   },
   "summary": {
